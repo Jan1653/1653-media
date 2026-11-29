@@ -196,6 +196,14 @@ No. IP addresses are only shown with playerstats1653.ip, which is op by default.
 
 Run /playerstats dump and send the link in our Discord.
 
+[B]Which player data leaves my server?[/B]
+
+With geoip-on-join (default on) the IP of every joining player is sent to ip-api.com, on the free tier over plain HTTP. Local and private IPs are never sent. Turn it off with features.geoip-on-join: false.
+
+[B]How long are IPs stored?[/B]
+
+The last IP per player, plus one activity log entry per join. New installs delete log entries after 90 days (data-retention.activity-log-days); older configs keep their value. Mention this in your privacy notice if your country requires it.
+
 
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]

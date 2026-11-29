@@ -75,6 +75,10 @@ features:
 <p style="">No. IP addresses are only shown with playerstats1653.ip, which is op by default.</p>
 <p style=""><strong>How do I report a bug?</strong></p>
 <p style="">Run /playerstats dump and send the link in our Discord.</p>
+<p style=""><strong>Which player data leaves my server?</strong></p>
+<p style="">With geoip-on-join (default on) the IP of every joining player is sent to ip-api.com, on the free tier over plain HTTP. Local and private IPs are never sent. Turn it off with features.geoip-on-join: false.</p>
+<p style=""><strong>How long are IPs stored?</strong></p>
+<p style="">The last IP per player, plus one activity log entry per join. New installs delete log entries after 90 days (data-retention.activity-log-days); older configs keep their value. Mention this in your privacy notice if your country requires it.</p>
 <br />
 <div style="text-align:center"><img src="img/sec_support.png" style="max-width:100%" /></div>
 <p style="text-align:center">Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.</p>
