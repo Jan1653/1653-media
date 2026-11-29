@@ -20,7 +20,7 @@
 
 [CENTER]UUID, location, join history, live health, food and level, Minecraft statistics and an activity log for every player.[/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/playerinfo.gif?v=f52df234[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/playerinfo.gif?v=7bc47eae[/IMG][/CENTER]
 
 
 
@@ -36,7 +36,7 @@
 
 [CENTER]Peak hours, dimensions, game modes, top countries and a graph of the online player count.[/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/serverstats.gif?v=64617aac[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/serverstats.gif?v=8b8b7c71[/IMG][/CENTER]
 
 
 
@@ -44,7 +44,7 @@
 
 [CENTER]Country, timezone, local time and ISP of a player. VPN, proxy and satellite connections are flagged.[/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/iplookup.gif?v=7827f461[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/iplookup.gif?v=83297fd2[/IMG][/CENTER]
 
 
 
@@ -95,6 +95,8 @@
 [TR][TD]/iplookup <player>[/TD][TD]Country, timezone and local time[/TD][TD]playerstats1653.iplookup[/TD][/TR]
 [TR][TD]/playerstats help | version[/TD][TD]Help and version[/TD][TD]playerstats1653.help[/TD][/TR]
 [TR][TD]/playerstats reload[/TD][TD]Reload config and language[/TD][TD]playerstats1653.admin[/TD][/TR]
+[TR][TD]/playerstats dump[/TD][TD]Upload a diagnostic report, link for support[/TD][TD]playerstats1653.dump[/TD][/TR]
+[TR][TD]/playerstats backup[/TD][TD]Copy the database to the backups folder[/TD][TD]playerstats1653.backup[/TD][/TR]
 [/TABLE]
 
 Aliases: /pinfo, /pi, /pt, /pttop, /topplaytime, /sstats, /serveranalytics, /porigin, /origins, /iplook, /geoip, /pstats, /ps1653, /ps
@@ -114,6 +116,8 @@ Aliases: /pinfo, /pi, /pt, /pttop, /topplaytime, /sstats, /serveranalytics, /por
 [TR][TD]playerstats1653.serverstats / playerorigin / iplookup[/TD][TD]Analytics and IP lookup[/TD][TD]op[/TD][/TR]
 [TR][TD]playerstats1653.admin[/TD][TD]Reload[/TD][TD]op[/TD][/TR]
 [TR][TD]playerstats1653.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[TR][TD]playerstats1653.dump[/TD][TD]Diagnostic report (/playerstats dump)[/TD][TD]op[/TD][/TR]
+[TR][TD]playerstats1653.backup[/TD][TD]Database backup (/playerstats backup)[/TD][TD]op[/TD][/TR]
 [/TABLE]
 
 
@@ -124,11 +128,14 @@ Aliases: /pinfo, /pi, /pt, /pttop, /topplaytime, /sstats, /serveranalytics, /por
 [TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
 [TR][TD]%playerstats1653_playtime%[/TD][TD]Total playtime, formatted[/TD][/TR]
 [TR][TD]%playerstats1653_playtime_hours% / _minutes% / _days%[/TD][TD]Playtime as a number[/TD][/TR]
+[TR][TD]%playerstats1653_playtime_today% / _week% / _month%[/TD][TD]Playtime today, this week, this month[/TD][/TR]
+[TR][TD]%playerstats1653_last_quit%[/TD][TD]Last quit date[/TD][/TR]
 [TR][TD]%playerstats1653_rank%[/TD][TD]Playtime rank[/TD][/TR]
 [TR][TD]%playerstats1653_sessions% / _avg_session% / _current_session%[/TD][TD]Session data[/TD][/TR]
 [TR][TD]%playerstats1653_first_join% / _last_join%[/TD][TD]Join dates[/TD][/TR]
-[TR][TD]%playerstats1653_top_<n>_name% / _playtime% / _hours%[/TD][TD]Leaderboard place n[/TD][/TR]
-[TR][TD]%playerstats1653_total_players% / _unique_today%[/TD][TD]Known players and joins today[/TD][/TR]
+[TR][TD]%playerstats1653_top_<n>_name% / _value% / _hours%[/TD][TD]Leaderboard place n[/TD][/TR]
+[TR][TD]%playerstats1653_top_<today|week|month>_<n>_name% / _value%[/TD][TD]Leaderboard place n of a period[/TD][/TR]
+[TR][TD]%playerstats1653_total_players% / _unique_today% / _unique_week%[/TD][TD]Known players, joins today and this week[/TD][/TR]
 [/TABLE]
 
 
@@ -184,6 +191,10 @@ No. Everything is stored in a local SQLite file.
 [B]Can players see IP addresses?[/B]
 
 No. IP addresses are only shown with playerstats1653.ip, which is op by default.
+
+[B]How do I report a bug?[/B]
+
+Run /playerstats dump and send the link in our Discord.
 
 
 
