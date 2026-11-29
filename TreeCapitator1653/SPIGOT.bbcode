@@ -58,9 +58,9 @@
 
 [CENTER][SIZE=5][B]Animations[/B][/SIZE][/CENTER]
 
-[CENTER]Optional crack preview on the logs and a falling tree animation on 1.19.4 and newer.[/CENTER]
+[CENTER]Optional crack preview on the logs. On 1.19.4 and newer the whole tree with its leaves tips over, lands with a bounce and crumbles.[/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/animation.gif?v=743c0794[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/animation.gif?v=fd934cdc[/IMG][/CENTER]
 
 
 
@@ -95,9 +95,13 @@
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
 [TR][TD]/treecap toggle[/TD][TD]TreeCap on or off for yourself[/TD][TD]treecap.toggle[/TD][/TR]
+[TR][TD]/treecap toggle <player>[/TD][TD]TreeCap on or off for another player[/TD][TD]treecap.toggle.others[/TD][/TR]
+[TR][TD]/treecap help[/TD][TD]List the commands you can use[/TD][TD][/TD][/TR]
+[TR][TD]/treecap version[/TD][TD]Version and server info[/TD][TD]treecap.version[/TD][/TR]
 [TR][TD]/treecap givebook <player> [main|replant] [level][/TD][TD]Give an enchanted book[/TD][TD]treecap.command[/TD][/TR]
 [TR][TD]/treecap giveaxe <player> [material] [level][/TD][TD]Give a TreeCap axe[/TD][TD]treecap.command[/TD][/TR]
 [TR][TD]/treecap reload[/TD][TD]Reload config and language[/TD][TD]treecap.command[/TD][/TR]
+[TR][TD]/treecap dump[/TD][TD]Upload a diagnosis for bug reports, prints a link[/TD][TD]treecap.dump[/TD][/TR]
 [/TABLE]
 
 
@@ -110,11 +114,15 @@
 [TR][TD]treecap.toggle[/TD][TD]Use /treecap toggle[/TD][TD]true[/TD][/TR]
 [TR][TD]treecap.replant / fastdecay[/TD][TD]Replant and fast leaf decay[/TD][TD]true[/TD][/TR]
 [TR][TD]treecap.command[/TD][TD]Admin command[/TD][TD]op[/TD][/TR]
-[TR][TD]treecap.startfromleaves / instantleaves[/TD][TD]Leaves trigger and instant leaves[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.startfromleaves[/TD][TD]Start felling from leaves[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.instantleaves[/TD][TD]Leaves break with the tree[/TD][TD]true[/TD][/TR]
 [TR][TD]treecap.bypassenchant[/TD][TD]No enchantment needed[/TD][TD]op[/TD][/TR]
 [TR][TD]treecap.bypass.cooldown / dailylimit / xpcost[/TD][TD]Skip costs and limits[/TD][TD]op[/TD][/TR]
 [TR][TD]treecap.bypass.protection / toolbreak[/TD][TD]Skip protection and tool safety[/TD][TD]op[/TD][/TR]
-[TR][TD]treecap.animation.falling[/TD][TD]See the falling tree animation[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.animation.falling[/TD][TD]See the falling tree animation[/TD][TD]true[/TD][/TR]
+[TR][TD]treecap.dump[/TD][TD]Use /treecap dump[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.toggle.others / version[/TD][TD]Toggle for others, version info[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.limit.<amount>[/TD][TD]Own daily log limit[/TD][TD]none[/TD][/TR]
 [TR][TD]treecap.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
 [/TABLE]
 
@@ -126,7 +134,10 @@
 [TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
 [TR][TD]%treecap_toggled_on%[/TD][TD]TreeCap on for this player[/TD][/TR]
 [TR][TD]%treecap_logs_felled%[/TD][TD]Logs felled in total[/TD][/TR]
-[TR][TD]%treecap_daily_used% / %treecap_daily_left%[/TD][TD]Daily limit used and left[/TD][/TR]
+[TR][TD]%treecap_daily_used% / %treecap_daily_left% / %treecap_daily_max%[/TD][TD]Daily limit used, left and maximum[/TD][/TR]
+[TR][TD]%treecap_cooldown_left% / %treecap_cooldown_active%[/TD][TD]Cooldown seconds left and active[/TD][/TR]
+[TR][TD]%treecap_can_use% / %treecap_world_enabled%[/TD][TD]Player can fell here, world allowed[/TD][/TR]
+[TR][TD]%treecap_logs_felled_<player>% / %treecap_toggled_on_<player>%[/TD][TD]Values of another online player[/TD][/TR]
 [TR][TD]%treecap_treecap_level% / %treecap_replant_level%[/TD][TD]Enchantment levels of the held tool[/TD][/TR]
 [TR][TD]%treecap_tool_can_treecap%[/TD][TD]Held tool can fell trees[/TD][/TR]
 [/TABLE]
@@ -184,6 +195,10 @@ No. Logs placed by players are remembered and skipped.
 [B]Can I require sneaking?[/B]
 
 Yes. Set trigger.sneak-mode to REQUIRE_SNEAK.
+
+[B]How do I report a bug?[/B]
+
+Run /treecap dump and send the link in our Discord.
 
 
 
