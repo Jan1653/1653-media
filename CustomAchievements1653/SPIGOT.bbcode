@@ -52,7 +52,7 @@
 
 [CENTER]Create and manage advancements in game with /ca admin, or write them in advancements.yml.[/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CustomAchievements1653/img/admin.gif?v=911731fe[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CustomAchievements1653/img/admin.gif?v=b50c88fe[/IMG][/CENTER]
 
 
 
@@ -106,6 +106,8 @@
 [TR][TD]/ca revoke <player> <advancement>[/TD][TD]Revoke an advancement[/TD][TD]customachievements.admin.revoke[/TD][/TR]
 [TR][TD]/ca reset <player> [advancement][/TD][TD]Reset progress[/TD][TD]customachievements.admin.reset[/TD][/TR]
 [TR][TD]/ca reload[/TD][TD]Reload config and language[/TD][TD]customachievements.admin.reload[/TD][/TR]
+[TR][TD]/ca version[/TD][TD]Plugin and server version[/TD][TD]customachievements.use[/TD][/TR]
+[TR][TD]/ca dump[/TD][TD]Upload a diagnostics link for bug reports[/TD][TD]customachievements.dump[/TD][/TR]
 [/TABLE]
 
 Aliases: /customachievements, /cach, /achievements
@@ -125,6 +127,7 @@ Aliases: /customachievements, /cach, /achievements
 [TR][TD]customachievements.admin.create[/TD][TD]Create advancements in the menu[/TD][TD]op[/TD][/TR]
 [TR][TD]customachievements.admin.grant / revoke / reset[/TD][TD]Change player progress[/TD][TD]op[/TD][/TR]
 [TR][TD]customachievements.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[TR][TD]customachievements.dump[/TD][TD]Diagnostics upload (/ca dump)[/TD][TD]op[/TD][/TR]
 [/TABLE]
 
 
@@ -133,12 +136,13 @@ Aliases: /customachievements, /cach, /achievements
 
 [TABLE]
 [TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
-[TR][TD]%ca_completed% / %ca_total%[/TD][TD]Completed and all advancements[/TD][/TR]
+[TR][TD]%ca_completed% / %ca_total% / %ca_remaining%[/TD][TD]Completed, all and missing advancements[/TD][/TR]
 [TR][TD]%ca_percentage%[/TD][TD]Overall progress in percent[/TD][/TR]
-[TR][TD]%ca_progress_<advancement>% / %ca_percentage_<advancement>%[/TD][TD]Progress of one advancement[/TD][/TR]
-[TR][TD]%ca_completed_<category>%[/TD][TD]Completed in a category[/TD][/TR]
-[TR][TD]%ca_top_<n>_name% / %ca_top_<n>_completed%[/TD][TD]Leaderboard place n[/TD][/TR]
-[TR][TD]%ca_login_streak% / %ca_play_time%[/TD][TD]Login streak and minutes played[/TD][/TR]
+[TR][TD]%ca_progress_<advancement>% / %ca_target_<advancement>% / %ca_percentage_<advancement>%[/TD][TD]Progress of one advancement[/TD][/TR]
+[TR][TD]%ca_done_<advancement>% / %ca_name_<advancement>%[/TD][TD]Completed yes or no, display name[/TD][/TR]
+[TR][TD]%ca_completed_<category>% / %ca_category_total_<category>% / %ca_category_percentage_<category>%[/TD][TD]Progress in a category[/TD][/TR]
+[TR][TD]%ca_top_<n>_name% / %ca_top_<n>_value%[/TD][TD]Leaderboard place n[/TD][/TR]
+[TR][TD]%ca_login_streak% / %ca_play_time% / %ca_play_time_formatted%[/TD][TD]Login streak and time played[/TD][/TR]
 [/TABLE]
 
 
@@ -194,6 +198,10 @@ No. The plugin uses the normal advancement screen of the game.
 [B]Can I keep the vanilla advancements?[/B]
 
 Yes. Your own advancements appear as extra tabs next to them.
+
+[B]How do I report a bug?[/B]
+
+Run /ca dump and send the link in our Discord.
 
 
 
