@@ -1,0 +1,181 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/hero.png?v=53369024[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]Stop lag machines without stopping creativity. Every plot gets a redstone budget per second, and only the plot that goes over it is paused.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3 and PlotSquared legacy up to v7.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Live load in the BossBar[/B][/SIZE][/CENTER]
+
+[CENTER]Players see the redstone load of their plot at any time, with colors from green to red.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/bossbar.gif?v=d9a948e8[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Fair automatic lock[/B][/SIZE][/CENTER]
+
+[CENTER]A plot over its budget has its redstone switched off for a minute. Everyone else keeps playing.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/lock.gif?v=51d50ec0[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Redstone boost[/B][/SIZE][/CENTER]
+
+[CENTER]Players raise the limit of their plot for a while with /redstoneboost. The quota is set per permission.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/boost.gif?v=54c5faf1[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Hopper limit[/B][/SIZE][/CENTER]
+
+[CENTER]A maximum number of hoppers per plot, with a bonus for merged plots.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/hopper.gif?v=1cb91a64[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Staff tools[/B][/SIZE][/CENTER]
+
+[CENTER]See the plots with the highest load, lift locks, exempt plots and set custom limits.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/staff.gif?v=dd811144[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Merged plots[/B]: the budget grows with the plot size, up to a set factor.
+[*][B]Hard cap[/B]: a lock never lasts longer than the configured time.
+[*][B]Pistons[/B]: optionally stop pistons on locked plots.
+[*][B]Alerts[/B]: notify staff and log every lock to the console.
+[*][B]Worlds[/B]: limit the plugin to chosen plot worlds.
+[*][B]Diagnostics[/B]: status, dump and a live debug view for admins.
+[*][B]Folia[/B]: ready, needs a PlotSquared build that runs on Folia.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_setup.png?v=be926dd3[/IMG][/CENTER]
+
+[LIST]
+[*]Install the PlotSquared version that fits your server.
+[*]Put PlotRedstone1653.jar into your plugins folder and restart the server.
+[*]Give players plotredstone.boost if they may boost their plot.
+[*]Adjust config.yml and the language file, then run /plotredstone reload.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_commands.png?v=ebea557b[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/redstoneboost[/TD][TD]Boost the plot you stand on[/TD][TD]plotredstone.boost[/TD][/TR]
+[TR][TD]/plotredstone top[/TD][TD]Plots with the highest load[/TD][TD]plotredstone.top[/TD][/TR]
+[TR][TD]/plotredstone status [world/id][/TD][TD]Lock state, load and limit[/TD][TD]plotredstone.admin[/TD][/TR]
+[TR][TD]/plotredstone unlock [world/id][/TD][TD]Lift a lock[/TD][TD]plotredstone.unlock[/TD][/TR]
+[TR][TD]/plotredstone unlockall[/TD][TD]Lift every lock[/TD][TD]plotredstone.unlock[/TD][/TR]
+[TR][TD]/plotredstone exempt [world/id][/TD][TD]Exempt a plot from locks[/TD][TD]plotredstone.exempt[/TD][/TR]
+[TR][TD]/plotredstone setlimit <n|reset> [world/id][/TD][TD]Custom limit for a plot[/TD][TD]plotredstone.setlimit[/TD][/TR]
+[TR][TD]/plotredstone dump | debug[/TD][TD]Diagnostics[/TD][TD]plotredstone.admin[/TD][/TR]
+[TR][TD]/plotredstone reload[/TD][TD]Reload config and language[/TD][TD]plotredstone.reload[/TD][/TR]
+[/TABLE]
+
+Aliases: /pr1653
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_permissions.png?v=5d3e9ff5[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]plotredstone.boost[/TD][TD]Boost with the default quota[/TD][TD]op[/TD][/TR]
+[TR][TD]plotredstone.boost.<number>[/TD][TD]Boosts per time window, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]plotredstone.admin[/TD][TD]Admin command[/TD][TD]op[/TD][/TR]
+[TR][TD]plotredstone.unlock / exempt / setlimit / top[/TD][TD]Staff tools[/TD][TD]op[/TD][/TR]
+[TR][TD]plotredstone.reload[/TD][TD]Reload[/TD][TD]op[/TD][/TR]
+[TR][TD]plotredstone.notify[/TD][TD]Message when a plot is locked[/TD][TD]op[/TD][/TR]
+[TR][TD]plotredstone.bypass[/TD][TD]Plot is never locked while the holder stands on it[/TD][TD]none[/TD][/TR]
+[TR][TD]plotredstone.bypass.trust[/TD][TD]Redstone runs when nobody trusted is online[/TD][TD]op[/TD][/TR]
+[TR][TD]plotredstone.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+baseLimit: 2000
+maxMergeScale: 10
+disableDurationSeconds: 60
+boost:
+  enabled: true
+  durationHours: 24
+  multiplier: 2.0
+  windowHours: 24
+  defaultUses: 1
+lock:
+  blockPistons: false
+  notifyStaff: false
+bossbar:
+  thresholds:
+    green: 0.6
+    yellow: 0.8
+    orange: 0.95
+hopperLimit:
+  base: 20
+  mergeBonusCap: 10
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_compatibility.png?v=b03dfa78[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Required[/TD][TD]PlotSquared legacy 3.x, v4, v5, v6 or v7[/TD][/TR]
+[TR][TD]BossBar[/TD][TD]1.9+, on 1.8.8 messages go to chat[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]Does a lock affect other plots?[/B]
+
+No. Only the plot over its budget is paused, every other plot keeps running.
+
+[B]Can I give big builders more room?[/B]
+
+Yes. Set a custom limit with /plotredstone setlimit or exempt the plot.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 29983 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]

@@ -1,0 +1,191 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/hero.png?v=b02756e3[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]Give every plot a welcome. Players set a title and subtitle for their plot, and everyone who walks in sees it on screen.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3 and PlotSquared legacy up to v7.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Titles on plot entry[/B][/SIZE][/CENTER]
+
+[CENTER]A title and subtitle with smooth fade in and out, also while riding. The same plot does not spam it again.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/enter.gif?v=55095227[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Set in seconds[/B][/SIZE][/CENTER]
+
+[CENTER]Right inside PlotSquared with /p title and /p subtitle, colors for players and MiniMessage for admins.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/set.gif?v=88b95b23[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Title, action bar or chat[/B][/SIZE][/CENTER]
+
+[CENTER]Choose how the title is shown and add an optional sound, also from resource packs.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/modes.gif?v=9bbbf406[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Preview and toggle[/B][/SIZE][/CENTER]
+
+[CENTER]See your title like a visitor with /plottitle preview. Players who want quiet hide titles with /plottitle toggle.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/toggle.gif?v=dea5cff1[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Admin tools and word filter[/B][/SIZE][/CENTER]
+
+[CENTER]List, inspect and remove titles of any plot. Titles with blocked words are refused.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/admin.gif?v=51b5d3c5[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Default title[/B]: a title like "{owner}'s plot" for plots without their own.
+[*][B]Placeholders[/B]: {player}, {owner}, {plot} and {world} in titles, PlaceholderAPI with permission.
+[*][B]Limits[/B]: maximum length and a cooldown between changes.
+[*][B]Cleanup[/B]: titles of deleted or unclaimed plots are removed automatically.
+[*][B]Merged plots[/B]: titles stay after plots are merged.
+[*][B]Worlds[/B]: no titles in disabled worlds.
+[*][B]Subcommands[/B]: add your own words for /p title in the config.
+[*][B]Text[/B]: MiniMessage and legacy colors, 19 languages, config auto update.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/sec_setup.png?v=be926dd3[/IMG][/CENTER]
+
+[LIST]
+[*]Install the PlotSquared version that fits your server.
+[*]Put PlotTitle1653.jar into your plugins folder and restart the server.
+[*]Stand on your plot and type /p title <text>.
+[*]Adjust config.yml and the language file, then run /plottitlereload.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/sec_commands.png?v=ebea557b[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/plottitle <text|clear>[/TD][TD]Set or remove the plot title[/TD][TD]plottitle1653.use[/TD][/TR]
+[TR][TD]/plotsubtitle <text|clear>[/TD][TD]Set or remove the subtitle[/TD][TD]plottitle1653.use[/TD][/TR]
+[TR][TD]/p title | /p subtitle[/TD][TD]Same inside PlotSquared[/TD][TD]plottitle1653.use[/TD][/TR]
+[TR][TD]/plottitle preview[/TD][TD]Show the title of this plot[/TD][TD]plottitle1653.preview[/TD][/TR]
+[TR][TD]/plottitle toggle[/TD][TD]Hide or show plot titles[/TD][TD]plottitle1653.toggle[/TD][/TR]
+[TR][TD]/plottitleadmin info [world/x;y][/TD][TD]Title of a plot[/TD][TD]plottitle1653.admin[/TD][/TR]
+[TR][TD]/plottitleadmin remove [world/x;y][/TD][TD]Remove a title[/TD][TD]plottitle1653.admin[/TD][/TR]
+[TR][TD]/plottitleadmin list [page][/TD][TD]All plots with a title[/TD][TD]plottitle1653.admin[/TD][/TR]
+[TR][TD]/plottitlereload[/TD][TD]Reload config and language[/TD][TD]plottitle1653.admin[/TD][/TR]
+[/TABLE]
+
+Aliases: /pt, /pst, /ptadmin, /ptreload
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/sec_permissions.png?v=5d3e9ff5[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]plottitle1653.use[/TD][TD]Titles on own plots[/TD][TD]true[/TD][/TR]
+[TR][TD]plottitle1653.preview[/TD][TD]Preview the title[/TD][TD]true[/TD][/TR]
+[TR][TD]plottitle1653.toggle[/TD][TD]Hide titles for yourself[/TD][TD]true[/TD][/TR]
+[TR][TD]plottitle1653.colors[/TD][TD]Legacy color codes in titles[/TD][TD]false[/TD][/TR]
+[TR][TD]plottitle1653.placeholders[/TD][TD]PlaceholderAPI in own titles[/TD][TD]op[/TD][/TR]
+[TR][TD]plottitle1653.filter.bypass[/TD][TD]Skip the word filter[/TD][TD]op[/TD][/TR]
+[TR][TD]plottitle1653.admin[/TD][TD]Any plot, MiniMessage and RGB, reload[/TD][TD]op[/TD][/TR]
+[TR][TD]plottitle1653.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/sec_placeholders.png?v=d7d8d5f4[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%plottitle_title%[/TD][TD]Title of the current plot[/TD][/TR]
+[TR][TD]%plottitle_subtitle%[/TD][TD]Subtitle of the current plot[/TD][/TR]
+[TR][TD]%plottitle_owner%[/TD][TD]Owner of the current plot[/TD][/TR]
+[TR][TD]%plottitle_plot%[/TD][TD]ID of the current plot[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+cooldown: 3
+max-length: 20
+title-animation:
+  fade-in: 300
+  stay: 3000
+  fade-out: 500
+  reshow-cooldown: 10
+display:
+  mode: title     # title, actionbar or chat
+sound:
+  enabled: false
+  name: "minecraft:block.note_block.pling"
+default-title:
+  enabled: false
+  title: "<gray>{owner}'s plot"
+disabled-worlds: []
+word-filter:
+  enabled: true
+  words: []
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/sec_compatibility.png?v=b03dfa78[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Required[/TD][TD]PlotSquared legacy 3.x, v4, v5, v6 or v7[/TD][/TR]
+[TR][TD]Optional[/TD][TD]PlaceholderAPI[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]Can players use colors?[/B]
+
+With plottitle1653.colors they can use & codes. Admins can use MiniMessage and RGB.
+
+[B]Will titles spam players who walk back and forth?[/B]
+
+No. The same plot shows its title again only after reshow-cooldown seconds.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 29982 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]

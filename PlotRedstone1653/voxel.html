@@ -1,0 +1,77 @@
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/hero.png?v=53369024" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:16px">Stop lag machines without stopping creativity. Every plot gets a redstone budget per second, and only the plot that goes over it is paused.</p>
+<p style="text-align:center;font-size:16px">One jar for every version from 1.8.8 to 26.3 and PlotSquared legacy up to v7.</p>
+<br />
+<div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/btn_discord.png?v=e8952e24" style="max-width:45%" /></a></div>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_features.png?v=62e5ec76" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Live load in the BossBar</strong></p>
+<p style="text-align:center">Players see the redstone load of their plot at any time, with colors from green to red.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/bossbar.gif?v=d9a948e8" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Fair automatic lock</strong></p>
+<p style="text-align:center">A plot over its budget has its redstone switched off for a minute. Everyone else keeps playing.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/lock.gif?v=51d50ec0" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Redstone boost</strong></p>
+<p style="text-align:center">Players raise the limit of their plot for a while with /redstoneboost. The quota is set per permission.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/boost.gif?v=54c5faf1" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Hopper limit</strong></p>
+<p style="text-align:center">A maximum number of hoppers per plot, with a bonus for merged plots.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/hopper.gif?v=1cb91a64" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Staff tools</strong></p>
+<p style="text-align:center">See the plots with the highest load, lift locks, exempt plots and set custom limits.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/staff.gif?v=dd811144" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>And more</strong></p>
+<ul><li><strong>Merged plots</strong>: the budget grows with the plot size, up to a set factor.</li><li><strong>Hard cap</strong>: a lock never lasts longer than the configured time.</li><li><strong>Pistons</strong>: optionally stop pistons on locked plots.</li><li><strong>Alerts</strong>: notify staff and log every lock to the console.</li><li><strong>Worlds</strong>: limit the plugin to chosen plot worlds.</li><li><strong>Diagnostics</strong>: status, dump and a live debug view for admins.</li><li><strong>Folia</strong>: ready, needs a PlotSquared build that runs on Folia.</li><li><strong>Text</strong>: MiniMessage and legacy colors, 21 languages, config auto update.</li></ul>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_setup.png?v=be926dd3" style="max-width:100%" /></div>
+<ul><li>Install the PlotSquared version that fits your server.</li><li>Put PlotRedstone1653.jar into your plugins folder and restart the server.</li><li>Give players plotredstone.boost if they may boost their plot.</li><li>Adjust config.yml and the language file, then run /plotredstone reload.</li></ul>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_commands.png?v=ebea557b" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Command</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Description</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Permission</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/redstoneboost</td><td style="border:1px solid #ccc;padding:4px 8px">Boost the plot you stand on</td><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.boost</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/plotredstone top</td><td style="border:1px solid #ccc;padding:4px 8px">Plots with the highest load</td><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.top</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/plotredstone status [world/id]</td><td style="border:1px solid #ccc;padding:4px 8px">Lock state, load and limit</td><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.admin</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/plotredstone unlock [world/id]</td><td style="border:1px solid #ccc;padding:4px 8px">Lift a lock</td><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.unlock</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/plotredstone unlockall</td><td style="border:1px solid #ccc;padding:4px 8px">Lift every lock</td><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.unlock</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/plotredstone exempt [world/id]</td><td style="border:1px solid #ccc;padding:4px 8px">Exempt a plot from locks</td><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.exempt</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/plotredstone setlimit &lt;n|reset&gt; [world/id]</td><td style="border:1px solid #ccc;padding:4px 8px">Custom limit for a plot</td><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.setlimit</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/plotredstone dump | debug</td><td style="border:1px solid #ccc;padding:4px 8px">Diagnostics</td><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.admin</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/plotredstone reload</td><td style="border:1px solid #ccc;padding:4px 8px">Reload config and language</td><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.reload</td></tr></table>
+<p style="">Aliases: /pr1653</p>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_permissions.png?v=5d3e9ff5" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Permission</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Description</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Default</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.boost</td><td style="border:1px solid #ccc;padding:4px 8px">Boost with the default quota</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.boost.&lt;number&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Boosts per time window, highest wins</td><td style="border:1px solid #ccc;padding:4px 8px">none</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.admin</td><td style="border:1px solid #ccc;padding:4px 8px">Admin command</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.unlock / exempt / setlimit / top</td><td style="border:1px solid #ccc;padding:4px 8px">Staff tools</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.reload</td><td style="border:1px solid #ccc;padding:4px 8px">Reload</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.notify</td><td style="border:1px solid #ccc;padding:4px 8px">Message when a plot is locked</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.bypass</td><td style="border:1px solid #ccc;padding:4px 8px">Plot is never locked while the holder stands on it</td><td style="border:1px solid #ccc;padding:4px 8px">none</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.bypass.trust</td><td style="border:1px solid #ccc;padding:4px 8px">Redstone runs when nobody trusted is online</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">plotredstone.update</td><td style="border:1px solid #ccc;padding:4px 8px">Update message on join</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr></table>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_configuration.png?v=0a47d325" style="max-width:100%" /></div>
+<details><summary>Spoiler: config.yml (short)</summary><pre>baseLimit: 2000
+maxMergeScale: 10
+disableDurationSeconds: 60
+boost:
+  enabled: true
+  durationHours: 24
+  multiplier: 2.0
+  windowHours: 24
+  defaultUses: 1
+lock:
+  blockPistons: false
+  notifyStaff: false
+bossbar:
+  thresholds:
+    green: 0.6
+    yellow: 0.8
+    orange: 0.95
+hopperLimit:
+  base: 20
+  mergeBonusCap: 10</pre></details>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_compatibility.png?v=b03dfa78" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Server</td><td style="border:1px solid #ccc;padding:4px 8px">Spigot, Paper, Purpur, Leaf, Folia, Arclight</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Versions</td><td style="border:1px solid #ccc;padding:4px 8px">1.8.8 to 26.3, one jar</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Java</td><td style="border:1px solid #ccc;padding:4px 8px">8 or newer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Required</td><td style="border:1px solid #ccc;padding:4px 8px">PlotSquared legacy 3.x, v4, v5, v6 or v7</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">BossBar</td><td style="border:1px solid #ccc;padding:4px 8px">1.9+, on 1.8.8 messages go to chat</td></tr></table>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_faq.png?v=42adcc46" style="max-width:100%" /></div>
+<p style=""><strong>Does a lock affect other plots?</strong></p>
+<p style="">No. Only the plot over its budget is paused, every other plot keeps running.</p>
+<p style=""><strong>Can I give big builders more room?</strong></p>
+<p style="">Yes. Set a custom limit with /plotredstone setlimit or exempt the plot.</p>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_support.png?v=43fc3537" style="max-width:100%" /></div>
+<p style="text-align:center">Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.</p>
+<div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/btn_discord.png?v=e8952e24" style="max-width:45%" /></a></div>
+<p style="text-align:center">[SIZE=2]bStats ID 29983 · Made by Jan1653 · 1653 Studios[/SIZE]</p>
