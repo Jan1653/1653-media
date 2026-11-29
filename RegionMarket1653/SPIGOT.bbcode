@@ -109,6 +109,8 @@
 [TR][TD]/rm snapshot | reset <region>[/TD][TD]Save or apply the reset state[/TD][TD]regionmarket.snapshot / reset[/TD][/TR]
 [TR][TD]/rm import <areashop|arm>[/TD][TD]Import regions[/TD][TD]regionmarket.import[/TD][/TR]
 [TR][TD]/rm reload[/TD][TD]Reload config and language[/TD][TD]regionmarket.reload[/TD][/TR]
+[TR][TD]/rm version[/TD][TD]Version, economy and storage[/TD][TD]regionmarket.version[/TD][/TR]
+[TR][TD]/rm dump[/TD][TD]Upload a diagnosis for bug reports[/TD][TD]regionmarket.dump[/TD][/TR]
 [/TABLE]
 
 Aliases: /regionmarket, /regionmarket1653
@@ -121,6 +123,7 @@ Aliases: /regionmarket, /regionmarket1653
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
 [TR][TD]regionmarket.player[/TD][TD]All player permissions[/TD][TD]true[/TD][/TR]
 [TR][TD]regionmarket.limit.<group>[/TD][TD]Limit group from config.yml[/TD][TD]false[/TD][/TR]
+[TR][TD]regionmarket.limit.<n> / limit.rent.<n> / limit.buy.<n>[/TD][TD]Number limits[/TD][TD]false[/TD][/TR]
 [TR][TD]regionmarket.exempt.inactivity[/TD][TD]Never freed for inactivity[/TD][TD]false[/TD][/TR]
 [TR][TD]regionmarket.admin[/TD][TD]All permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]regionmarket.create / delete / set / settp[/TD][TD]Create and edit regions[/TD][TD]op[/TD][/TR]
@@ -128,6 +131,7 @@ Aliases: /regionmarket, /regionmarket1653
 [TR][TD]regionmarket.limit.bypass[/TD][TD]No region limits[/TD][TD]op[/TD][/TR]
 [TR][TD]regionmarket.teleport.all / teleport.free[/TD][TD]Teleport anywhere, without cost[/TD][TD]op[/TD][/TR]
 [TR][TD]regionmarket.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[TR][TD]regionmarket.dump[/TD][TD]Bug report upload (/rm dump)[/TD][TD]op[/TD][/TR]
 [/TABLE]
 
 
@@ -141,6 +145,10 @@ Aliases: /regionmarket, /regionmarket1653
 [TR][TD]%regionmarket_total%[/TD][TD]All market regions[/TD][/TR]
 [TR][TD]%regionmarket_region_<name>_time%[/TD][TD]Time left of a region[/TD][/TR]
 [TR][TD]%regionmarket_region_<name>_owner% / _price% / _status%[/TD][TD]Owner, price and status[/TD][/TR]
+[TR][TD]%regionmarket_next_expiry% / _next_expiry_region%[/TD][TD]Rent of the player that ends first[/TD][/TR]
+[TR][TD]%regionmarket_member% / _rented%[/TD][TD]Member regions of the player, rented regions[/TD][/TR]
+[TR][TD]%regionmarket_limit_total% / _limit_rent% / _limit_buy%[/TD][TD]Limits of the player[/TD][/TR]
+[TR][TD]%regionmarket_top_<n>_name% / _top_<n>_value%[/TD][TD]Owners with the most regions[/TD][/TR]
 [/TABLE]
 
 
@@ -196,6 +204,10 @@ Keep AreaShop installed, run /rm import areashop and check the report. Its files
 [B]Do I need Vault?[/B]
 
 No. Players can pay with an item like emeralds, and free regions always work.
+
+[B]How do I report a bug?[/B]
+
+Run /rm dump and send the link in our Discord.
 
 
 
