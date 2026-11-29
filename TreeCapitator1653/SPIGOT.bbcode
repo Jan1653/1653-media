@@ -1,0 +1,196 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/hero.png[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]Chop one log and the whole tree comes down. Fast for players, and you decide the price: cooldowns, XP, durability and daily limits.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3. WorldGuard and PlaceholderAPI are optional.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/btn_discord.png[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/sec_features.png[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Fell the whole tree[/B][/SIZE][/CENTER]
+
+[CENTER]Break one log and the connected tree falls, all at once or log by log from top, bottom or the hit point.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/fell.gif[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Builds stay safe[/B][/SIZE][/CENTER]
+
+[CENTER]Only natural trees are felled. Logs placed by players are remembered and never cut, even when they touch a tree.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/house.gif[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Auto replant[/B][/SIZE][/CENTER]
+
+[CENTER]A new sapling is planted after felling, also for 2x2 trees. Optionally it needs a sapling from the inventory.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/replant.gif[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Enchantment and crafting[/B][/SIZE][/CENTER]
+
+[CENTER]Make TreeCap an enchantment from books, the anvil or the enchanting table, or a crafted axe with its own recipe.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/recipe.png[/IMG] [IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/enchant.gif[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Balance controls[/B][/SIZE][/CENTER]
+
+[CENTER]Cooldown with a bar on the item, XP cost per log, durability with Unbreaking, daily limits and reduced log drops.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/balance.gif[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Animations[/B][/SIZE][/CENTER]
+
+[CENTER]Optional crack preview on the logs and a falling tree animation on 1.19.4 and newer.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/animation.gif[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Player toggle[/B]: every player switches TreeCap on or off with /treecap toggle, saved across restarts.
+[*][B]Triggers[/B]: require sneaking or standing, or start from leaves with a permission.
+[*][B]Tools[/B]: axes only, any item or your own list of materials.
+[*][B]Drops[/B]: logs straight into the inventory, overflow drops to the ground.
+[*][B]Leaves[/B]: break leaves instantly or let them decay fast after felling.
+[*][B]Protection[/B]: WorldGuard 6 and 7, blocked worlds, tools never break.
+[*][B]Folia[/B]: every block is handled on the thread of its region.
+[*][B]Text[/B]: MiniMessage, legacy or both, 21 languages, config auto update.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/sec_setup.png[/IMG][/CENTER]
+
+[LIST]
+[*]Put TreeCapitator1653.jar into your plugins folder and restart the server.
+[*]Take an axe and break the bottom log of a tree.
+[*]Optional: switch on the enchantment or the recipe in config.yml.
+[*]Adjust config.yml and the language file, then run /treecap reload.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/sec_commands.png[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/treecap toggle[/TD][TD]TreeCap on or off for yourself[/TD][TD]treecap.toggle[/TD][/TR]
+[TR][TD]/treecap givebook <player> [main|replant] [level][/TD][TD]Give an enchanted book[/TD][TD]treecap.command[/TD][/TR]
+[TR][TD]/treecap giveaxe <player> [material] [level][/TD][TD]Give a TreeCap axe[/TD][TD]treecap.command[/TD][/TR]
+[TR][TD]/treecap reload[/TD][TD]Reload config and language[/TD][TD]treecap.command[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/sec_permissions.png[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]treecap.use[/TD][TD]Fell trees[/TD][TD]true[/TD][/TR]
+[TR][TD]treecap.toggle[/TD][TD]Use /treecap toggle[/TD][TD]true[/TD][/TR]
+[TR][TD]treecap.replant / fastdecay[/TD][TD]Replant and fast leaf decay[/TD][TD]true[/TD][/TR]
+[TR][TD]treecap.command[/TD][TD]Admin command[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.startfromleaves / instantleaves[/TD][TD]Leaves trigger and instant leaves[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.bypassenchant[/TD][TD]No enchantment needed[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.bypass.cooldown / dailylimit / xpcost[/TD][TD]Skip costs and limits[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.bypass.protection / toolbreak[/TD][TD]Skip protection and tool safety[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.animation.falling[/TD][TD]See the falling tree animation[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/sec_placeholders.png[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%treecap_toggled_on%[/TD][TD]TreeCap on for this player[/TD][/TR]
+[TR][TD]%treecap_logs_felled%[/TD][TD]Logs felled in total[/TD][/TR]
+[TR][TD]%treecap_daily_used% / %treecap_daily_left%[/TD][TD]Daily limit used and left[/TD][/TR]
+[TR][TD]%treecap_treecap_level% / %treecap_replant_level%[/TD][TD]Enchantment levels of the held tool[/TD][/TR]
+[TR][TD]%treecap_tool_can_treecap%[/TD][TD]Held tool can fell trees[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/sec_configuration.png[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+trigger:
+  sneak-mode: "IGNORE"     # IGNORE, REQUIRE_SNEAK, REQUIRE_STAND
+tool:
+  mode: "AXE_ONLY"         # AXE_ONLY, ANY_ITEM, MATERIAL_LIST
+break-order:
+  mode: "ALL_AT_ONCE"
+replant:
+  enabled: true
+cooldown:
+  enabled: false
+  ticks: 20
+  notify-mode: "NONE"      # NONE, CHAT, ACTION_BAR
+costs:
+  xp-points-per-log: 0
+drops:
+  logs-to-inventory: false
+limits:
+  daily:
+    enabled: false
+    max-logs-per-day: 2000
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/sec_compatibility.png[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Optional[/TD][TD]WorldGuard 6 or 7, PlaceholderAPI[/TD][/TR]
+[TR][TD]Animations[/TD][TD]1.19.4+, switched off before[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/sec_faq.png[/IMG][/CENTER]
+
+[B]Will players fell my log house when it touches a tree?[/B]
+
+No. Logs placed by players are remembered and skipped.
+
+[B]Can I require sneaking?[/B]
+
+Yes. Set trigger.sneak-mode to REQUIRE_SNEAK.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/sec_support.png[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/btn_discord.png[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 30098 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]

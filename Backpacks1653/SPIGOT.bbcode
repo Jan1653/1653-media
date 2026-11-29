@@ -1,0 +1,206 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/hero.png[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]More storage for every player. Open a virtual backpack with /bp or craft a backpack item, with pages and sizes set by permission.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3. SQLite, MySQL or Redis, ready for networks.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/btn_discord.png[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/sec_features.png[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Open anywhere[/B][/SIZE][/CENTER]
+
+[CENTER]Type /bp and your backpack opens. 9 to 54 slots and as many pages as the permission allows.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/open.gif[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Craftable backpacks[/B][/SIZE][/CENTER]
+
+[CENTER]A textured backpack item with its own recipe. Right click to open it, shaped and shapeless recipes are fully configurable.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/recipe.png[/IMG] [IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/item.gif[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Sort and privacy[/B][/SIZE][/CENTER]
+
+[CENTER]/backpack sort merges stacks and orders everything. Backpacks are private by default. Made public, others can look inside but not take anything.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/sort.gif[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Settings in game[/B][/SIZE][/CENTER]
+
+[CENTER]Change the most important options in a menu with /bpadmin settings, no file editing needed.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/settings.gif[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Safe storage[/B][/SIZE][/CENTER]
+
+[CENTER]Open backpacks are saved while they stay open. Automatic backups that you restore for everyone or for one player.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/restore.gif[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Switch in minutes[/B][/SIZE][/CENTER]
+
+[CENTER]Import data and config from Minepacks and BackpackPlus with one command, or use the Minepacks preset.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/migrate.gif[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Networks[/B]: MySQL or Redis with a cross server lock, a server switch waits until the old server saved.
+[*][B]Shortcut item[/B]: an item in a fixed slot that opens the virtual backpack.
+[*][B]Death[/B]: drop the item, drop the contents, keep or destroy, keep on death per permission.
+[*][B]Item filter[/B]: blacklist or whitelist, block shulker boxes, bundles and backpacks inside backpacks.
+[*][B]Restrictions[/B]: disabled worlds, blocked game modes, open cooldown and combat block.
+[*][B]Extras[/B]: link backpack items to share storage, combine a backpack with a chestplate in the anvil.
+[*][B]Free on join[/B]: give the backpack on the first or on every join.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/sec_setup.png[/IMG][/CENTER]
+
+[LIST]
+[*]Put Backpacks1653.jar into your plugins folder and restart the server.
+[*]Open your backpack with /bp or craft a backpack item.
+[*]Set sizes and pages with backpacks1653.size.<size> and backpacks1653.pages.<number>.
+[*]Adjust config.yml and the language file, then run /bpadmin reload.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/sec_commands.png[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/backpack [page][/TD][TD]Open your backpack[/TD][TD]backpacks1653.use[/TD][/TR]
+[TR][TD]/backpack shortcut [remove][/TD][TD]Get or remove the shortcut item[/TD][TD]backpacks1653.use[/TD][/TR]
+[TR][TD]/backpack private [on|off][/TD][TD]Make your backpack private or public[/TD][TD]backpacks1653.private.toggle[/TD][/TR]
+[TR][TD]/backpack sort[/TD][TD]Sort your backpack[/TD][TD]backpacks1653.sort[/TD][/TR]
+[TR][TD]/bpadmin view <player> [page][/TD][TD]Look into a backpack[/TD][TD]backpacks1653.admin.view[/TD][/TR]
+[TR][TD]/bpadmin edit <player> [page][/TD][TD]Edit a backpack[/TD][TD]backpacks1653.admin.edit[/TD][/TR]
+[TR][TD]/bpadmin give <player>[/TD][TD]Give a backpack item[/TD][TD]backpacks1653.admin.give[/TD][/TR]
+[TR][TD]/bpadmin link | unlink[/TD][TD]Link held backpack items[/TD][TD]backpacks1653.link[/TD][/TR]
+[TR][TD]/bpadmin settings[/TD][TD]Settings menu[/TD][TD]backpacks1653.admin.settings[/TD][/TR]
+[TR][TD]/bpadmin migrate <plugin> <data|config|all>[/TD][TD]Import from another plugin[/TD][TD]backpacks1653.admin.migrate[/TD][/TR]
+[TR][TD]/bpadmin backup[/TD][TD]Create a backup now[/TD][TD]backpacks1653.admin.backup[/TD][/TR]
+[TR][TD]/bpadmin restore [file] [player] [confirm][/TD][TD]List, preview and restore backups[/TD][TD]backpacks1653.admin.restore[/TD][/TR]
+[TR][TD]/bpadmin reload[/TD][TD]Reload config and language[/TD][TD]backpacks1653.admin.reload[/TD][/TR]
+[/TABLE]
+
+Aliases: /bp, /backpackadmin
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/sec_permissions.png[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]backpacks1653.use / item.use / craft[/TD][TD]Use and craft backpacks[/TD][TD]true[/TD][/TR]
+[TR][TD]backpacks1653.private.toggle / sort[/TD][TD]Privacy switch and sorting[/TD][TD]true[/TD][/TR]
+[TR][TD]backpacks1653.size.<size>[/TD][TD]Size 18, 27, 36, 45 or 54[/TD][TD]false[/TD][/TR]
+[TR][TD]backpacks1653.pages.<number>[/TD][TD]Pages, capped at max-pages[/TD][TD]false[/TD][/TR]
+[TR][TD]backpacks1653.keepondeath[/TD][TD]Keep the backpack on death[/TD][TD]false[/TD][/TR]
+[TR][TD]backpacks1653.admin[/TD][TD]Admin commands[/TD][TD]op[/TD][/TR]
+[TR][TD]backpacks1653.private.bypass / viewonly.bypass[/TD][TD]Open private backpacks of others[/TD][TD]op[/TD][/TR]
+[TR][TD]backpacks1653.bypass.restrictions[/TD][TD]Ignore worlds, game modes, cooldown and combat[/TD][TD]op[/TD][/TR]
+[TR][TD]backpacks1653.update.notify[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/sec_placeholders.png[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%backpacks1653_fill_slots% / _fill_items%[/TD][TD]Fill level in percent[/TD][/TR]
+[TR][TD]%backpacks1653_occupied_slots% / _total_slots%[/TD][TD]Used and total slots[/TD][/TR]
+[TR][TD]%backpacks1653_pages% / _max_pages%[/TD][TD]Pages and page limit[/TD][/TR]
+[TR][TD]%backpacks1653_count%[/TD][TD]Backpacks of the player[/TD][/TR]
+[TR][TD]%backpacks1653_private%[/TD][TD]true or false[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/sec_configuration.png[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+size:
+  default: 27
+  permission-based-size: true
+pages:
+  enabled: true
+  default-pages: 1
+  max-pages: 10
+crafting:
+  enabled: true
+death:
+  behavior: "DROP_ITEM"   # DROP_ITEM, DROP_CONTENTS, KEEP, DESTROY
+privacy:
+  default-private: true
+restrictions:
+  disabled-worlds: []
+  open-cooldown-seconds: 0
+auto-save:
+  interval-seconds: 60
+database:
+  type: "SQLITE"          # SQLITE, MYSQL or REDIS
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/sec_compatibility.png[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Optional[/TD][TD]PlaceholderAPI, MySQL or Redis[/TD][/TR]
+[TR][TD]Backpack heads[/TD][TD]Custom textures on 1.18.1+, plain head before[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/sec_faq.png[/IMG][/CENTER]
+
+[B]Can items get lost on a server switch?[/B]
+
+No. With MySQL or Redis the new server waits until the old one has saved the backpack.
+
+[B]Can I change the recipe?[/B]
+
+Yes. Shape and ingredients are in config.yml, more than one recipe is possible.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/sec_support.png[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/btn_discord.png[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 30017 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]

@@ -1,0 +1,81 @@
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/hero.png" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:16px">Every inventory stays tidy. Chests sort with a double click, /unload puts loot into the right chests and the best tool is ready when you start mining.</p>
+<p style="text-align:center;font-size:16px">The successor of ChestSort, InvUnload and BestTools. One jar for every version from 1.8.8 to 26.3.</p>
+<br />
+<div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/btn_discord.png" style="max-width:45%" /></a></div>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/sec_features.png" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Chest sorting</strong></p>
+<p style="text-align:center">Chests, barrels, shulker boxes and the ender chest sort on open or with a double click on an empty slot (middle click in creative). Partial stacks are merged.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/sort.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Inventory sorting</strong></p>
+<p style="text-align:center">Sort your own inventory with /invsort. Hotbar and armor stay where they are.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/invsort.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>/unload and /dump</strong></p>
+<p style="text-align:center">Put items into nearby chests that already hold them, or everything into chests with space. Particles show where it went.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/unload.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Hotbar refill</strong></p>
+<p style="text-align:center">Used up blocks, food, pearls, potions and arrows refill themselves. Broken tools are replaced from your inventory.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/refill.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Best tools</strong></p>
+<p style="text-align:center">The right tool is picked as soon as you start mining, optionally the best weapon when you attack.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/besttools.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Personal settings</strong></p>
+<p style="text-align:center">Every player switches each feature on or off in a menu, saved per player.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/settings.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>And more</strong></p>
+<ul><li><strong>Sort order</strong>: categories like tools, weapons, armor, food and ores in categories.yml.</li><li><strong>Items stay intact</strong>: names, enchantments and NBT are never changed.</li><li><strong>Protection aware</strong>: /unload only uses chests the player may open (WorldGuard, GriefPrevention, PlotSquared, Lands, Towny, LWC).</li><li><strong>Other plugins</strong>: menus and backpacks of other plugins are never sorted.</li><li><strong>Dupe safe</strong>: every action runs in one step on the right thread.</li><li><strong>Paper</strong>: best tool uses the real break speed including enchantments.</li><li><strong>Folia</strong>: region thread safe, crash safe saving.</li><li><strong>Text</strong>: MiniMessage and legacy colors, 21 languages, config auto update.</li></ul>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/sec_setup.png" style="max-width:100%" /></div>
+<ul><li>Put InventoryTools1653.jar into your plugins folder and restart the server.</li><li>Double click an empty slot in a chest to sort it, or type /unload near your chests.</li><li>Set the starting values for new players under defaults in config.yml.</li><li>Adjust config.yml, categories.yml and the language file, then run /invtools reload.</li></ul>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/sec_commands.png" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Command</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Description</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Permission</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/invtools settings</td><td style="border:1px solid #ccc;padding:4px 8px">Personal settings menu</td><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.settings</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/invtools toggle &lt;setting&gt; [on|off]</td><td style="border:1px solid #ccc;padding:4px 8px">Switch one setting</td><td style="border:1px solid #ccc;padding:4px 8px">permission of the setting</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/invtools help</td><td style="border:1px solid #ccc;padding:4px 8px">Help</td><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.help</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/sort [on|off]</td><td style="border:1px solid #ccc;padding:4px 8px">Automatic sorting on open</td><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.sort.auto</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/invsort</td><td style="border:1px solid #ccc;padding:4px 8px">Sort your inventory</td><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.sort.inventory</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/unload [radius]</td><td style="border:1px solid #ccc;padding:4px 8px">Into chests with the same items</td><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.unload</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/dump [radius]</td><td style="border:1px solid #ccc;padding:4px 8px">Into all nearby chests</td><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.dump</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/refill [on|off]</td><td style="border:1px solid #ccc;padding:4px 8px">Refill on or off</td><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.refill</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/besttools [on|off]</td><td style="border:1px solid #ccc;padding:4px 8px">Best tool on or off</td><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.besttools</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/besttools weapon [on|off]</td><td style="border:1px solid #ccc;padding:4px 8px">Best weapon on or off</td><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.besttools.weapon</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/invtools reload</td><td style="border:1px solid #ccc;padding:4px 8px">Reload config, categories and language</td><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.reload</td></tr></table>
+<p style="">Aliases: /inventorytools, /inventorytools1653, /it1653, /chestsort, /isort, /bt, /besttool</p>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/sec_permissions.png" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Permission</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Description</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Default</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.player</td><td style="border:1px solid #ccc;padding:4px 8px">All player permissions</td><td style="border:1px solid #ccc;padding:4px 8px">true</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.sort.auto / click / inventory</td><td style="border:1px solid #ccc;padding:4px 8px">Sorting</td><td style="border:1px solid #ccc;padding:4px 8px">true</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.unload / dump</td><td style="border:1px solid #ccc;padding:4px 8px">Unload and dump</td><td style="border:1px solid #ccc;padding:4px 8px">true</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.refill</td><td style="border:1px solid #ccc;padding:4px 8px">Refill</td><td style="border:1px solid #ccc;padding:4px 8px">true</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.besttools / besttools.weapon</td><td style="border:1px solid #ccc;padding:4px 8px">Best tool and weapon</td><td style="border:1px solid #ccc;padding:4px 8px">true</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.help / settings</td><td style="border:1px solid #ccc;padding:4px 8px">Help and settings menu</td><td style="border:1px solid #ccc;padding:4px 8px">true</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.admin</td><td style="border:1px solid #ccc;padding:4px 8px">All permissions</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.unload.anyradius</td><td style="border:1px solid #ccc;padding:4px 8px">Radius above the maximum</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">inventorytools.update</td><td style="border:1px solid #ccc;padding:4px 8px">Update message on join</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr></table>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/sec_configuration.png" style="max-width:100%" /></div>
+<details><summary>Spoiler: config.yml (short)</summary><pre>defaults:
+  auto-sort: false
+  click-sort: true
+  refill: true
+  best-tools: false
+sorting:
+  enabled: true
+  click:
+    middle-click: true
+    double-click-empty-slot: true
+unload:
+  default-radius: 8
+  max-radius: 16
+  check-protection: true
+refill:
+  blocks: true
+  tools: true
+best-tools:
+  weapon: true
+  min-durability-left: 3</pre></details>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/sec_compatibility.png" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Server</td><td style="border:1px solid #ccc;padding:4px 8px">Spigot, Paper, Purpur, Leaf, Folia, Arclight</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Versions</td><td style="border:1px solid #ccc;padding:4px 8px">1.8.8 to 26.3, one jar</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Java</td><td style="border:1px solid #ccc;padding:4px 8px">8 or newer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Optional</td><td style="border:1px solid #ccc;padding:4px 8px">None, no dependencies</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Best tool</td><td style="border:1px solid #ccc;padding:4px 8px">Paper 1.17+: real break speed, else built in tool rules</td></tr></table>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/sec_faq.png" style="max-width:100%" /></div>
+<p style=""><strong>How do I switch from ChestSort?</strong></p>
+<p style="">Remove ChestSort and install InventoryTools1653. /sort works like before, a double click on an empty slot sorts.</p>
+<p style=""><strong>Will it sort backpacks or menus of other plugins?</strong></p>
+<p style="">No. Only real container blocks and the own ender chest are sorted.</p>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/sec_support.png" style="max-width:100%" /></div>
+<p style="text-align:center">Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.</p>
+<div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/btn_discord.png" style="max-width:45%" /></a></div>
+<p style="text-align:center">[SIZE=2]bStats ID 35734 · Made by Jan1653 · 1653 Studios[/SIZE]</p>
