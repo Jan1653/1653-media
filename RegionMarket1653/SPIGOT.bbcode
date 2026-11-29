@@ -1,0 +1,208 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/hero.png?v=30426580[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]A real estate market for your server. Players click a sign, pay and the region is theirs. When a rent runs out, the region is freed and reset by itself.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]The modern successor of AreaShop and AdvancedRegionMarket. One jar for every version from 1.8.8 to 26.3.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Rent and buy with signs[/B][/SIZE][/CENTER]
+
+[CENTER]Put a [rent] or [buy] sign in front of a region. Signs show status, price, owner and time left.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/sign.gif?v=e34fcd3a[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Extend, refund and resell[/B][/SIZE][/CENTER]
+
+[CENTER]Extend a rent up to a maximum time, end it early with a refund, sell back to the server or resell to other players.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/extend.gif?v=633a30bc[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Automatic region reset[/B][/SIZE][/CENTER]
+
+[CENTER]A freed region returns to its snapshot. TPS friendly, only the region itself, resumed after a restart.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/reset.gif?v=1224a448[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Region browser[/B][/SIZE][/CENTER]
+
+[CENTER]Filter free, rent, buy and own regions, sort by price and click to teleport.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/gui.gif?v=0493a37f[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Works with your protection[/B][/SIZE][/CENTER]
+
+[CENTER]Owners and members go to WorldGuard or PlotSquared, or use the built in cuboid regions that also run on Folia.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/cuboid.gif?v=2ae8ac88[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Switch in one command[/B][/SIZE][/CENTER]
+
+[CENTER]Import regions, owners, time left, members and signs from AreaShop or AdvancedRegionMarket, with a report.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/import.gif?v=652a5629[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Members[/B]: add friends to a region, synced to WorldGuard and PlotSquared.
+[*][B]Limits[/B]: per permission group and per region group, total, rent and buy.
+[*][B]Reminders[/B]: chat and title before a rent runs out, warning on login.
+[*][B]Inactivity[/B]: free regions of players who were offline too long.
+[*][B]Economy[/B]: Vault, or a plain item like emeralds without Vault. Automatic extension with Vault.
+[*][B]Safe[/B]: confirmation bound to the shown price, no double buying, refunds capped by the price paid.
+[*][B]Storage[/B]: YAML or SQLite, crash safe, transaction log with rotation.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/sec_setup.png?v=be926dd3[/IMG][/CENTER]
+
+[LIST]
+[*]Put RegionMarket1653.jar into your plugins folder and restart the server.
+[*]Optional: install Vault with an economy plugin, WorldGuard or PlotSquared.
+[*]Place a sign: [rent] or [buy], region name, price, period (for example 1d).
+[*]Adjust config.yml and the language file, then run /rm reload.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/sec_commands.png?v=ebea557b[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/rm gui [mine][/TD][TD]Region browser[/TD][TD]regionmarket.gui[/TD][/TR]
+[TR][TD]/rm list [free|rent|buy|mine|all] [page][/TD][TD]List regions[/TD][TD]regionmarket.list[/TD][/TR]
+[TR][TD]/rm info [region][/TD][TD]Region details[/TD][TD]regionmarket.info[/TD][/TR]
+[TR][TD]/rm rent | buy [region][/TD][TD]Rent or buy a region[/TD][TD]regionmarket.rent / buy[/TD][/TR]
+[TR][TD]/rm extend | unrent [region][/TD][TD]Extend or end a rent[/TD][TD]regionmarket.extend / unrent[/TD][/TR]
+[TR][TD]/rm sell [region][/TD][TD]Sell to the server[/TD][TD]regionmarket.sell[/TD][/TR]
+[TR][TD]/rm resell <region> <price|cancel>[/TD][TD]Offer to other players[/TD][TD]regionmarket.resell[/TD][/TR]
+[TR][TD]/rm member <add|remove> <region> <player>[/TD][TD]Manage members[/TD][TD]regionmarket.member[/TD][/TR]
+[TR][TD]/rm autoextend <region> <on|off>[/TD][TD]Automatic extension[/TD][TD]regionmarket.autoextend[/TD][/TR]
+[TR][TD]/rm tp [region][/TD][TD]Teleport to a region[/TD][TD]regionmarket.teleport[/TD][/TR]
+[TR][TD]/rm wand | pos1 | pos2 | create[/TD][TD]Create cuboid market regions[/TD][TD]regionmarket.create[/TD][/TR]
+[TR][TD]/rm set <region> <setting> <value>[/TD][TD]Price, period, group and more[/TD][TD]regionmarket.set[/TD][/TR]
+[TR][TD]/rm snapshot | reset <region>[/TD][TD]Save or apply the reset state[/TD][TD]regionmarket.snapshot / reset[/TD][/TR]
+[TR][TD]/rm import <areashop|arm>[/TD][TD]Import regions[/TD][TD]regionmarket.import[/TD][/TR]
+[TR][TD]/rm reload[/TD][TD]Reload config and language[/TD][TD]regionmarket.reload[/TD][/TR]
+[/TABLE]
+
+Aliases: /regionmarket, /regionmarket1653
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/sec_permissions.png?v=5d3e9ff5[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]regionmarket.player[/TD][TD]All player permissions[/TD][TD]true[/TD][/TR]
+[TR][TD]regionmarket.limit.<group>[/TD][TD]Limit group from config.yml[/TD][TD]false[/TD][/TR]
+[TR][TD]regionmarket.exempt.inactivity[/TD][TD]Never freed for inactivity[/TD][TD]false[/TD][/TR]
+[TR][TD]regionmarket.admin[/TD][TD]All permissions[/TD][TD]op[/TD][/TR]
+[TR][TD]regionmarket.create / delete / set / settp[/TD][TD]Create and edit regions[/TD][TD]op[/TD][/TR]
+[TR][TD]regionmarket.forcefree / setowner[/TD][TD]Free or give regions[/TD][TD]op[/TD][/TR]
+[TR][TD]regionmarket.limit.bypass[/TD][TD]No region limits[/TD][TD]op[/TD][/TR]
+[TR][TD]regionmarket.teleport.all / teleport.free[/TD][TD]Teleport anywhere, without cost[/TD][TD]op[/TD][/TR]
+[TR][TD]regionmarket.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/sec_placeholders.png?v=d7d8d5f4[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%regionmarket_owned% / _owned_rent% / _owned_buy%[/TD][TD]Regions of the player[/TD][/TR]
+[TR][TD]%regionmarket_free% / _free_rent% / _free_buy%[/TD][TD]Free regions[/TD][/TR]
+[TR][TD]%regionmarket_total%[/TD][TD]All market regions[/TD][/TR]
+[TR][TD]%regionmarket_region_<name>_time%[/TD][TD]Time left of a region[/TD][/TR]
+[TR][TD]%regionmarket_region_<name>_owner% / _price% / _status%[/TD][TD]Owner, price and status[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+economy:
+  mode: AUTO              # Vault if installed, else the item below
+  item:
+    enabled: false
+    material: EMERALD
+rent:
+  default-period: 1d
+  default-max-rent-time: 30d
+  refund-mode: PRORATED   # PRORATED, FULL_PERIODS, NONE
+buy:
+  sell-back-percent: 50
+  allow-resell: true
+expiry:
+  reminders: [3d, 1d, 1h, 10m]
+inactivity:
+  enabled: false
+  rent-days: 14
+reset:
+  enabled: true
+  blocks-per-tick: 4000
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/sec_compatibility.png?v=b03dfa78[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Optional[/TD][TD]Vault, WorldGuard 6 or 7, PlotSquared v3 to v7, PlaceholderAPI[/TD][/TR]
+[TR][TD]Folia[/TD][TD]Built in cuboid regions, WorldGuard and PlotSquared do not run there[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]How do I switch from AreaShop?[/B]
+
+Keep AreaShop installed, run /rm import areashop and check the report. Its files are only read. Then remove AreaShop.
+
+[B]Do I need Vault?[/B]
+
+No. Players can pay with an item like emeralds, and free regions always work.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 35733 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]

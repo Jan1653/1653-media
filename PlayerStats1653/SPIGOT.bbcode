@@ -1,0 +1,196 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/hero.png?v=2860ec6b[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]Know your community. Player details, playtime leaderboards, peak hours and where your players come from, all in game.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3. Built in SQLite database, no setup needed.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Player analytics[/B][/SIZE][/CENTER]
+
+[CENTER]UUID, location, join history, live health, food and level, Minecraft statistics and an activity log for every player.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/playerinfo.gif?v=f52df234[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Playtime tracking[/B][/SIZE][/CENTER]
+
+[CENTER]Total playtime, sessions and rank. Leaderboards for all time, today, this week and this month.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/playtime.gif?v=b2f7fe52[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Server analytics[/B][/SIZE][/CENTER]
+
+[CENTER]Peak hours, dimensions, game modes, top countries and a graph of the online player count.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/serverstats.gif?v=64617aac[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]IP geolocation[/B][/SIZE][/CENTER]
+
+[CENTER]Country, timezone, local time and ISP of a player. VPN, proxy and satellite connections are flagged.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/iplookup.gif?v=7827f461[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Skins and names[/B][/SIZE][/CENTER]
+
+[CENTER]Known skins with NameMC and skin viewer links, and the full name history of every player.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/skins.gif?v=ad1c1508[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Player origins[/B]: /playerorigin shows where your players come from by country.
+[*][B]Sessions[/B]: average session length and current session per player.
+[*][B]Placeholders[/B]: playtime, rank and top lists for scoreboards and holograms.
+[*][B]Data retention[/B]: delete old log entries automatically, or keep them forever.
+[*][B]Feature switches[/B]: every kind of tracking can be turned off on its own.
+[*][B]Performance[/B]: all database work runs async.
+[*][B]Crash safe[/B]: sessions are saved every minute, atomic file writes.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_setup.png?v=be926dd3[/IMG][/CENTER]
+
+[LIST]
+[*]Put PlayerStats1653.jar into your plugins folder and restart the server.
+[*]Data is collected from the first join on, no setup needed.
+[*]Give your staff the permissions for /playerinfo, /iplookup and /serverstats.
+[*]Adjust config.yml and the language file, then run /playerstats reload.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_commands.png?v=ebea557b[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/playerinfo <player> [page][/TD][TD]Player details, stats and activity[/TD][TD]playerstats1653.playerinfo[/TD][/TR]
+[TR][TD]/playtime [player][/TD][TD]Playtime and rank[/TD][TD]playerstats1653.playtime[/TD][/TR]
+[TR][TD]/playtimetop [page][/TD][TD]Playtime leaderboard[/TD][TD]playerstats1653.playtimetop[/TD][/TR]
+[TR][TD]/playtimetop <today|week|month> [page][/TD][TD]Leaderboard for a period[/TD][TD]playerstats1653.playtimetop.period[/TD][/TR]
+[TR][TD]/serverstats[/TD][TD]Server analytics[/TD][TD]playerstats1653.serverstats[/TD][/TR]
+[TR][TD]/playerorigin[/TD][TD]Players by country[/TD][TD]playerstats1653.playerorigin[/TD][/TR]
+[TR][TD]/iplookup <player>[/TD][TD]Country, timezone and local time[/TD][TD]playerstats1653.iplookup[/TD][/TR]
+[TR][TD]/playerstats help | version[/TD][TD]Help and version[/TD][TD]playerstats1653.help[/TD][/TR]
+[TR][TD]/playerstats reload[/TD][TD]Reload config and language[/TD][TD]playerstats1653.admin[/TD][/TR]
+[/TABLE]
+
+Aliases: /pinfo, /pi, /pt, /pttop, /topplaytime, /sstats, /serveranalytics, /porigin, /origins, /iplook, /geoip, /pstats, /ps1653, /ps
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_permissions.png?v=5d3e9ff5[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]playerstats1653.playtime[/TD][TD]Own playtime[/TD][TD]true[/TD][/TR]
+[TR][TD]playerstats1653.playtimetop / .period[/TD][TD]Leaderboards[/TD][TD]true[/TD][/TR]
+[TR][TD]playerstats1653.help[/TD][TD]Help and version[/TD][TD]true[/TD][/TR]
+[TR][TD]playerstats1653.playtime.others[/TD][TD]Playtime of other players[/TD][TD]op[/TD][/TR]
+[TR][TD]playerstats1653.playerinfo[/TD][TD]Player details[/TD][TD]op[/TD][/TR]
+[TR][TD]playerstats1653.ip[/TD][TD]IP and geo data in player details[/TD][TD]op[/TD][/TR]
+[TR][TD]playerstats1653.serverstats / playerorigin / iplookup[/TD][TD]Analytics and IP lookup[/TD][TD]op[/TD][/TR]
+[TR][TD]playerstats1653.admin[/TD][TD]Reload[/TD][TD]op[/TD][/TR]
+[TR][TD]playerstats1653.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_placeholders.png?v=d7d8d5f4[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%playerstats1653_playtime%[/TD][TD]Total playtime, formatted[/TD][/TR]
+[TR][TD]%playerstats1653_playtime_hours% / _minutes% / _days%[/TD][TD]Playtime as a number[/TD][/TR]
+[TR][TD]%playerstats1653_rank%[/TD][TD]Playtime rank[/TD][/TR]
+[TR][TD]%playerstats1653_sessions% / _avg_session% / _current_session%[/TD][TD]Session data[/TD][/TR]
+[TR][TD]%playerstats1653_first_join% / _last_join%[/TD][TD]Join dates[/TD][/TR]
+[TR][TD]%playerstats1653_top_<n>_name% / _playtime% / _hours%[/TD][TD]Leaderboard place n[/TD][/TR]
+[TR][TD]%playerstats1653_total_players% / _unique_today%[/TD][TD]Known players and joins today[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+message-format: MINI_MESSAGE
+language: en_US
+playtime:
+  top-page-size: 10
+placeholders:
+  cache-seconds: 30
+  top-size: 10
+data-retention:
+  activity-log-days: 0     # 0 = keep forever
+  server-stats-days: 0
+geoip:
+  cache-duration-minutes: 1440
+features:
+  connection-tracking: true
+  world-change-tracking: true
+  geoip-on-join: true
+  name-history: true
+  server-stats: true
+  skin-tracking: true
+  vpn-detection: true
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_compatibility.png?v=b03dfa78[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Optional[/TD][TD]PlaceholderAPI[/TD][/TR]
+[TR][TD]Geolocation[/TD][TD]ip-api.com, results are cached[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]Do I need MySQL?[/B]
+
+No. Everything is stored in a local SQLite file.
+
+[B]Can players see IP addresses?[/B]
+
+No. IP addresses are only shown with playerstats1653.ip, which is op by default.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 29998 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]
