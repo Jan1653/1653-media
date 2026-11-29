@@ -20,7 +20,7 @@
 
 [CENTER]Title, subtitle, action bar and chat messages. {count} shows which player number the new player is.[/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/welcome.gif?v=adcf0b22[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/welcome.gif?v=eaa8d098[/IMG][/CENTER]
 
 
 
@@ -99,6 +99,7 @@
 [TR][TD]/newplayer1653 info[/TD][TD]Plugin information[/TD][TD]newplayer1653.admin[/TD][/TR]
 [TR][TD]/newplayer1653 help[/TD][TD]Help[/TD][TD]newplayer1653.admin[/TD][/TR]
 [TR][TD]/newplayer1653 reload[/TD][TD]Reload config and language[/TD][TD]newplayer1653.admin[/TD][/TR]
+[TR][TD]/newplayer1653 dump[/TD][TD]Upload a diagnostic report, link for support[/TD][TD]newplayer1653.dump[/TD][/TR]
 [/TABLE]
 
 Aliases: /np1653, /np
@@ -115,6 +116,7 @@ Aliases: /np1653, /np
 [TR][TD]newplayer1653.test[/TD][TD]Preview the first join[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.notify[/TD][TD]Message when a new player joins[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[TR][TD]newplayer1653.dump[/TD][TD]Diagnostic report (/newplayer1653 dump)[/TD][TD]op[/TD][/TR]
 [/TABLE]
 
 
@@ -128,6 +130,13 @@ Aliases: /np1653, /np
 [TR][TD]{online} / {maxplayers}[/TD][TD]Players online and slots[/TD][/TR]
 [TR][TD]{world}[/TD][TD]World of the player[/TD][/TR]
 [TR][TD]{newplayer}[/TD][TD]New player, in welcome reward commands[/TD][/TR]
+[TR][TD]%newplayer_count%[/TD][TD]PlaceholderAPI: unique players[/TD][/TR]
+[TR][TD]%newplayer_number%[/TD][TD]PlaceholderAPI: join number of the player[/TD][/TR]
+[TR][TD]%newplayer_is_new%[/TD][TD]PlaceholderAPI: true in the first session or protection[/TD][/TR]
+[TR][TD]%newplayer_protection_left%[/TD][TD]PlaceholderAPI: protection seconds left (_formatted: 4m 12s)[/TD][/TR]
+[TR][TD]%newplayer_first_join%[/TD][TD]PlaceholderAPI: first join date (_time: with time)[/TD][/TR]
+[TR][TD]%newplayer_welcomed_by%[/TD][TD]PlaceholderAPI: players who greeted this player[/TD][/TR]
+[TR][TD]%any_papi_placeholder%[/TD][TD]Other plugins work in all texts when PlaceholderAPI is installed[/TD][/TR]
 [/TABLE]
 
 
@@ -168,7 +177,7 @@ welcome-reward:
 [TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
 [TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
-[TR][TD]Optional[/TD][TD]None, no dependencies[/TD][/TR]
+[TR][TD]Optional[/TD][TD]PlaceholderAPI (placeholders), no hard dependencies[/TD][/TR]
 [TR][TD]Action bar[/TD][TD]1.9+, 1.8 has none[/TD][/TR]
 [/TABLE]
 
@@ -183,6 +192,10 @@ No. /np test plays the whole first join on you or another player.
 [B]Do old players get the welcome again?[/B]
 
 No. Features set to first join only run once per player, also after a crash.
+
+[B]How do I report a bug?[/B]
+
+Run /newplayer1653 dump and send the link in our Discord.
 
 
 
