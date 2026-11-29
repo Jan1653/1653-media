@@ -26,9 +26,9 @@
 
 [CENTER][SIZE=5][B]Fair automatic lock[/B][/SIZE][/CENTER]
 
-[CENTER]A plot over its budget has its redstone switched off for a minute. Everyone else keeps playing.[/CENTER]
+[CENTER]A plot over its budget has its redstone switched off for a minute. Everyone else keeps playing, and the machines run on by themselves when the minute is over.[/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/lock.gif?v=51d50ec0[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/lock.gif?v=23086ad5[/IMG][/CENTER]
 
 
 
@@ -64,9 +64,14 @@
 [*][B]Pistons[/B]: optionally stop pistons on locked plots.
 [*][B]Alerts[/B]: notify staff and log every lock to the console.
 [*][B]Worlds[/B]: limit the plugin to chosen plot worlds.
-[*][B]Diagnostics[/B]: status, dump and a live debug view for admins.
+[*][B]Restart[/B]: clocks run on by themselves after a lock and when someone steps back onto an empty plot.
+[*][B]Levers[/B]: still work on a locked plot, so the part that caused the lock can be switched off.
+[*][B]PlaceholderAPI[/B]: load, limit, lock, boost and top list placeholders, and placeholders of other plugins in every message.
+[*][B]Messages[/B]: every text can go to chat, action bar or title, play a sound, or be switched off.
+[*][B]Diagnostics[/B]: status, inspect, a live debug view and /plotredstone dump for bug reports.
+[*][B]Developers[/B]: API with lock and unlock events.
 [*][B]Folia[/B]: ready, needs a PlotSquared build that runs on Folia.
-[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, versioned config migration with backups.
 [/LIST]
 
 
@@ -93,7 +98,9 @@
 [TR][TD]/plotredstone unlockall[/TD][TD]Lift every lock[/TD][TD]plotredstone.unlock[/TD][/TR]
 [TR][TD]/plotredstone exempt [world/id][/TD][TD]Exempt a plot from locks[/TD][TD]plotredstone.exempt[/TD][/TR]
 [TR][TD]/plotredstone setlimit <n|reset> [world/id][/TD][TD]Custom limit for a plot[/TD][TD]plotredstone.setlimit[/TD][/TR]
-[TR][TD]/plotredstone dump | debug[/TD][TD]Diagnostics[/TD][TD]plotredstone.admin[/TD][/TR]
+[TR][TD]/plotredstone inspect | debug[/TD][TD]Diagnostics in game[/TD][TD]plotredstone.admin[/TD][/TR]
+[TR][TD]/plotredstone dump[/TD][TD]Upload a bug report, get the link[/TD][TD]plotredstone.dump[/TD][/TR]
+[TR][TD]/plotredstone help | version[/TD][TD]Command list, versions[/TD][TD]plotredstone.admin[/TD][/TR]
 [TR][TD]/plotredstone reload[/TD][TD]Reload config and language[/TD][TD]plotredstone.reload[/TD][/TR]
 [/TABLE]
 
@@ -114,6 +121,7 @@ Aliases: /pr1653
 [TR][TD]plotredstone.bypass[/TD][TD]Plot is never locked while the holder stands on it[/TD][TD]none[/TD][/TR]
 [TR][TD]plotredstone.bypass.trust[/TD][TD]Redstone runs when nobody trusted is online[/TD][TD]op[/TD][/TR]
 [TR][TD]plotredstone.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[TR][TD]plotredstone.dump[/TD][TD]Upload a bug report[/TD][TD]op[/TD][/TR]
 [/TABLE]
 
 
@@ -131,14 +139,17 @@ boost:
   multiplier: 2.0
   windowHours: 24
   defaultUses: 1
+restart:
+  enabled: true
+  afterEmptyPlot: true
 lock:
+  allowLevers: true
   blockPistons: false
   notifyStaff: false
 bossbar:
   thresholds:
-    green: 0.6
     yellow: 0.8
-    orange: 0.95
+    red: 0.95
 hopperLimit:
   base: 20
   mergeBonusCap: 10
@@ -169,6 +180,18 @@ No. Only the plot over its budget is paused, every other plot keeps running.
 [B]Can I give big builders more room?[/B]
 
 Yes. Set a custom limit with /plotredstone setlimit or exempt the plot.
+
+[B]Do players have to restart their machines after a lock?[/B]
+
+No. Clocks run on by themselves when the lock ends. Flip off the part that caused the lock during the lock, the rest keeps running.
+
+[B]Which placeholders are there?[/B]
+
+Load, limit, status, lock time, hoppers, boost and a top list, all under %plotredstone_...%. The full table is in the README.
+
+[B]How do I report a bug?[/B]
+
+Run /plotredstone dump and send the link in our Discord.
 
 
 
