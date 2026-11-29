@@ -44,7 +44,7 @@
 
 [CENTER]Change the most important options in a menu with /bpadmin settings, no file editing needed.[/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/settings.gif?v=e0559dc1[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/settings.gif?v=f6ec5f04[/IMG][/CENTER]
 
 
 
@@ -107,6 +107,8 @@
 [TR][TD]/bpadmin backup[/TD][TD]Create a backup now[/TD][TD]backpacks1653.admin.backup[/TD][/TR]
 [TR][TD]/bpadmin restore [file] [player] [confirm][/TD][TD]List, preview and restore backups[/TD][TD]backpacks1653.admin.restore[/TD][/TR]
 [TR][TD]/bpadmin reload[/TD][TD]Reload config and language[/TD][TD]backpacks1653.admin.reload[/TD][/TR]
+[TR][TD]/bpadmin dump[/TD][TD]Upload a diagnosis for bug reports (mclo.gs link)[/TD][TD]backpacks1653.dump[/TD][/TR]
+[TR][TD]/bpadmin help | version[/TD][TD]Command list, version info[/TD][TD]backpacks1653.admin[/TD][/TR]
 [/TABLE]
 
 Aliases: /bp, /backpackadmin
@@ -126,6 +128,7 @@ Aliases: /bp, /backpackadmin
 [TR][TD]backpacks1653.private.bypass / viewonly.bypass[/TD][TD]Open private backpacks of others[/TD][TD]op[/TD][/TR]
 [TR][TD]backpacks1653.bypass.restrictions[/TD][TD]Ignore worlds, game modes, cooldown and combat[/TD][TD]op[/TD][/TR]
 [TR][TD]backpacks1653.update.notify[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[TR][TD]backpacks1653.dump[/TD][TD]Diagnosis upload with /bpadmin dump[/TD][TD]op[/TD][/TR]
 [/TABLE]
 
 
@@ -135,10 +138,14 @@ Aliases: /bp, /backpackadmin
 [TABLE]
 [TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
 [TR][TD]%backpacks1653_fill_slots% / _fill_items%[/TD][TD]Fill level in percent[/TD][/TR]
-[TR][TD]%backpacks1653_occupied_slots% / _total_slots%[/TD][TD]Used and total slots[/TD][/TR]
+[TR][TD]%backpacks1653_occupied_slots% / _total_slots% / _free_slots%[/TD][TD]Used, total and free slots[/TD][/TR]
 [TR][TD]%backpacks1653_pages% / _max_pages%[/TD][TD]Pages and page limit[/TD][/TR]
 [TR][TD]%backpacks1653_count%[/TD][TD]Backpacks of the player[/TD][/TR]
-[TR][TD]%backpacks1653_private%[/TD][TD]true or false[/TD][/TR]
+[TR][TD]%backpacks1653_private% / _linked%[/TD][TD]true or false[/TD][/TR]
+[TR][TD]%backpacks1653_size% / _max_size%[/TD][TD]Slots per page and size by permission[/TD][/TR]
+[TR][TD]%backpacks1653_item_count% / _max_items% / _fill_slots_int%[/TD][TD]Items, item limit, fill level rounded[/TD][/TR]
+[TR][TD]%backpacks1653_cooldown% / _combat%[/TD][TD]Seconds until the backpack can be opened again[/TD][/TR]
+[TR][TD]%backpacks1653_loaded% / _has_backpack% / _is_open% / _page_limit%[/TD][TD]State and page limit[/TD][/TR]
 [/TABLE]
 
 
@@ -194,6 +201,10 @@ No. With MySQL or Redis the new server waits until the old one has saved the bac
 [B]Can I change the recipe?[/B]
 
 Yes. Shape and ingredients are in config.yml, more than one recipe is possible.
+
+[B]How do I report a bug?[/B]
+
+Run /bpadmin dump and send the link in our Discord. It uploads versions, the plugin list, config.yml and the language file with masked passwords and hosts, and the plugin errors from the log. No database contents, no player data.
 
 
 
