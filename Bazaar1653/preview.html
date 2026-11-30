@@ -1,0 +1,86 @@
+<!doctype html><meta charset="utf-8"><title>Bazaar1653 preview</title><body style="background:#e3e6ef;margin:0;font-family:Segoe UI,Arial,sans-serif;font-size:13px;color:#141414"><div style="width:720px;margin:20px auto;background:#fff;padding:20px 24px;border:1px solid #d7d7d7"><div style="text-align:center"><img src="img/hero.png" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:16px">A shop that looks like a normal GUI shop, but the players set the prices. Sellers create sell offers, buyers create buy orders, and instant buy or instant sell trades with the best order on the other side. A real player market with an order book, like the Skyblock bazaar.</p>
+<p style="text-align:center;font-size:16px">A player shop and auction house alternative (zAuctionHouse, DeluxeBazaar) that is dupe safe, works on one server or a whole network and runs from 1.8.8 to 26.3 with one jar.</p>
+<br />
+<div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="img/btn_discord.png" style="max-width:45%" /></a></div>
+<br />
+<div style="text-align:center"><img src="img/sec_features.png" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Shop style menu with live prices</strong></p>
+<p style="text-align:center">Categories like a GUI shop. Every item shows buy and sell price, stock, demand, 24h average, trend and volume.</p>
+<div style="text-align:center"><img src="img/menu.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Buy and sell instantly</strong></p>
+<p style="text-align:center">Instant buy takes the cheapest offers, instant sell the highest buy orders. Price protection stops surprises.</p>
+<div style="text-align:center"><img src="img/instant.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Sell offers</strong></p>
+<p style="text-align:center">Players set their own price, the items are held safely by the market. Undercut buttons and a 7 day price chart help to find the price.</p>
+<div style="text-align:center"><img src="img/offer.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Buy orders</strong></p>
+<p style="text-align:center">Want something cheaper? Place a buy order, the money is reserved and the items arrive when someone sells. Partial fills included.</p>
+<div style="text-align:center"><img src="img/order.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Collection box and offline payouts</strong></p>
+<p style="text-align:center">Sellers are paid even while offline. Bought and returned items wait in the collection box.</p>
+<div style="text-align:center"><img src="img/collect.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Sell inventory now</strong></p>
+<p style="text-align:center">One click sells everything someone wants to buy, to the best buy orders.</p>
+<div style="text-align:center"><img src="img/sellinv.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>And more</strong></p>
+<ul><li><strong>Dupe safe</strong>: one database transaction per action, no double buy on fast clicks, crash and network safe.</li><li><strong>Network</strong>: MySQL or MariaDB for Velocity and BungeeCord networks, optional Redis for instant updates. SQLite for one server.</li><li><strong>Economy</strong>: Vault, taxes and tax groups per permission, listing and buy order fees, optional tax account.</li><li><strong>Limits</strong>: open orders and order size per permission, cooldown, order expiry with return, price limits per item.</li><li><strong>Any item mode</strong>: also trade enchanted gear and custom items, matched exactly with all NBT and components.</li><li><strong>Input</strong>: dialog window on 1.21.6+, Bedrock forms with Floodgate, chat everywhere else.</li><li><strong>Notifications</strong>: sale messages on every server and a summary on join, trade history and top traders.</li><li><strong>Staff tools</strong>: remove orders, block items, pause the whole market, statistics, daily log files.</li><li><strong>Menus</strong>: items can not be taken out (shift, number keys, F, double click, drag).</li><li><strong>Text</strong>: MiniMessage and legacy colors, 21 languages, config auto update.</li></ul>
+<br />
+<div style="text-align:center"><img src="img/sec_setup.png" style="max-width:100%" /></div>
+<ul><li>Put Bazaar1653.jar, Vault and an economy plugin (for example EssentialsX) into your plugins folder and restart.</li><li>Open the market with /bz.</li><li>Edit categories.yml for items and categories, config.yml for taxes and limits, then run /bz reload.</li><li>Network: set storage.type to MYSQL on every server, optional redis.enabled.</li></ul>
+<br />
+<div style="text-align:center"><img src="img/sec_commands.png" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Command</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Description</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Permission</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz</td><td style="border:1px solid #ccc;padding:4px 8px">Open the market</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.use</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz search &lt;text&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Search items</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.use</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz sell &lt;price|best|undercut&gt; [amount]</td><td style="border:1px solid #ccc;padding:4px 8px">Sell offer for the held item</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.offer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz instasell [hand|all]</td><td style="border:1px solid #ccc;padding:4px 8px">Sell instantly to buy orders</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.sell</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz buy &lt;item&gt; [amount]</td><td style="border:1px solid #ccc;padding:4px 8px">Buy instantly</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.buy</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz order &lt;item&gt; &lt;amount&gt; &lt;price&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Create a buy order</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.order</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz orders</td><td style="border:1px solid #ccc;padding:4px 8px">Own orders, click to cancel</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.use</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz collect</td><td style="border:1px solid #ccc;padding:4px 8px">Collection box</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.use</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz price [item]</td><td style="border:1px solid #ccc;padding:4px 8px">Prices in chat</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.price</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz history</td><td style="border:1px solid #ccc;padding:4px 8px">Own trades</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.history</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz top</td><td style="border:1px solid #ccc;padding:4px 8px">Top traders</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.top</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz admin &lt;remove|cancelall|orders|history|block|unblock|freeze|additem|stats&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Staff tools</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.admin.*</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz reload</td><td style="border:1px solid #ccc;padding:4px 8px">Reload config, language and items</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.reload</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/bz dump</td><td style="border:1px solid #ccc;padding:4px 8px">Diagnosis link for bug reports</td><td style="border:1px solid #ccc;padding:4px 8px">bazaar.dump</td></tr></table>
+<p style="">Aliases: /bazaar, /market</p>
+<br />
+<div style="text-align:center"><img src="img/sec_permissions.png" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Permission</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Description</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Default</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">bazaar.player</td><td style="border:1px solid #ccc;padding:4px 8px">All player permissions</td><td style="border:1px solid #ccc;padding:4px 8px">true</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">bazaar.limit.&lt;group&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">More and bigger orders (config groups)</td><td style="border:1px solid #ccc;padding:4px 8px">none</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">bazaar.tax.&lt;group&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Lower sell tax (config groups)</td><td style="border:1px solid #ccc;padding:4px 8px">none</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">bazaar.admin</td><td style="border:1px solid #ccc;padding:4px 8px">All staff permissions</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">bazaar.limit.bypass</td><td style="border:1px solid #ccc;padding:4px 8px">No order limits</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">bazaar.update</td><td style="border:1px solid #ccc;padding:4px 8px">Update message on join</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr></table>
+<br />
+<div style="text-align:center"><img src="img/sec_placeholders.png" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Placeholder</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Output</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%bazaar_buy_&lt;item&gt;% / %bazaar_sell_&lt;item&gt;%</td><td style="border:1px solid #ccc;padding:4px 8px">Instant buy and sell price</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%bazaar_avg_&lt;item&gt;% / %bazaar_volume_&lt;item&gt;%</td><td style="border:1px solid #ccc;padding:4px 8px">24h average and volume</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%bazaar_supply_&lt;item&gt;% / %bazaar_demand_&lt;item&gt;%</td><td style="border:1px solid #ccc;padding:4px 8px">Items on offer and wanted</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%bazaar_orders% / %bazaar_orders_limit%</td><td style="border:1px solid #ccc;padding:4px 8px">Own open orders and limit</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%bazaar_collect_money% / %bazaar_collect_items%</td><td style="border:1px solid #ccc;padding:4px 8px">Waiting in the collection box</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%bazaar_earned% / %bazaar_trades%</td><td style="border:1px solid #ccc;padding:4px 8px">Own statistics</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%bazaar_top_&lt;n&gt;_name% / %bazaar_top_&lt;n&gt;_value%</td><td style="border:1px solid #ccc;padding:4px 8px">Top traders</td></tr></table>
+<br />
+<div style="text-align:center"><img src="img/sec_configuration.png" style="max-width:100%" /></div>
+<details><summary>Spoiler: config.yml (short)</summary><pre>economy:
+  payout: DIRECT        # DIRECT = paid at once, also offline
+fees:
+  sell-tax-percent: 1.0
+  tax-groups:
+    vip: 0.5            # bazaar.tax.vip
+limits:
+  groups:
+    default: {max-orders: 14, max-amount: 71680}
+orders:
+  expire-after: 7d
+  auto-match: true
+  undercut-step: 0.1
+instant:
+  price-tolerance-percent: 5
+products:
+  any-item:
+    enabled: false</pre></details>
+<br />
+<div style="text-align:center"><img src="img/sec_compatibility.png" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Server</td><td style="border:1px solid #ccc;padding:4px 8px">Spigot, Paper, Purpur, Leaf, Folia</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Versions</td><td style="border:1px solid #ccc;padding:4px 8px">1.8.8 to 26.3, one jar</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Java</td><td style="border:1px solid #ccc;padding:4px 8px">8 or newer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Required</td><td style="border:1px solid #ccc;padding:4px 8px">Vault and an economy plugin</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Optional</td><td style="border:1px solid #ccc;padding:4px 8px">PlaceholderAPI, Floodgate, MySQL/MariaDB, Redis</td></tr></table>
+<br />
+<div style="text-align:center"><img src="img/sec_faq.png" style="max-width:100%" /></div>
+<p style=""><strong>Do sellers get their money while offline?</strong></p>
+<p style="">Yes. With payout DIRECT the money is paid via Vault right away, otherwise it waits in /bz collect.</p>
+<p style=""><strong>Can players dupe items with fast clicks or server crashes?</strong></p>
+<p style="">No. Every action is one database transaction, one action per player at a time, and the player file is saved right after items move.</p>
+<p style=""><strong>Does it work on a network?</strong></p>
+<p style="">Yes. Use MySQL or MariaDB on every server, Redis makes updates instant.</p>
+<p style=""><strong>How do I report a bug?</strong></p>
+<p style="">Run /bz dump and send the link in our Discord.</p>
+<br />
+<div style="text-align:center"><img src="img/sec_support.png" style="max-width:100%" /></div>
+<p style="text-align:center">Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.</p>
+<div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="img/btn_discord.png" style="max-width:45%" /></a></div>
+<p style="text-align:center">[SIZE=2]bStats ID 35781 · Made by Jan1653 · 1653 Studios[/SIZE]</p></div></body>

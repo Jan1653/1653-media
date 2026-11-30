@@ -1,0 +1,214 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/hero.png?v=110f6ac9[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]A shop that looks like a normal GUI shop, but the players set the prices. Sellers create sell offers, buyers create buy orders, and instant buy or instant sell trades with the best order on the other side. A real player market with an order book, like the Skyblock bazaar.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]A player shop and auction house alternative (zAuctionHouse, DeluxeBazaar) that is dupe safe, works on one server or a whole network and runs from 1.8.8 to 26.3 with one jar.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Shop style menu with live prices[/B][/SIZE][/CENTER]
+
+[CENTER]Categories like a GUI shop. Every item shows buy and sell price, stock, demand, 24h average, trend and volume.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/menu.gif?v=00e8e4a4[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Buy and sell instantly[/B][/SIZE][/CENTER]
+
+[CENTER]Instant buy takes the cheapest offers, instant sell the highest buy orders. Price protection stops surprises.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/instant.gif?v=460e024d[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Sell offers[/B][/SIZE][/CENTER]
+
+[CENTER]Players set their own price, the items are held safely by the market. Undercut buttons and a 7 day price chart help to find the price.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/offer.gif?v=35c67172[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Buy orders[/B][/SIZE][/CENTER]
+
+[CENTER]Want something cheaper? Place a buy order, the money is reserved and the items arrive when someone sells. Partial fills included.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/order.gif?v=88a106e2[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Collection box and offline payouts[/B][/SIZE][/CENTER]
+
+[CENTER]Sellers are paid even while offline. Bought and returned items wait in the collection box.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/collect.gif?v=ff5a93ba[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Sell inventory now[/B][/SIZE][/CENTER]
+
+[CENTER]One click sells everything someone wants to buy, to the best buy orders.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sellinv.gif?v=a5ae8f06[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Dupe safe[/B]: one database transaction per action, no double buy on fast clicks, crash and network safe.
+[*][B]Network[/B]: MySQL or MariaDB for Velocity and BungeeCord networks, optional Redis for instant updates. SQLite for one server.
+[*][B]Economy[/B]: Vault, taxes and tax groups per permission, listing and buy order fees, optional tax account.
+[*][B]Limits[/B]: open orders and order size per permission, cooldown, order expiry with return, price limits per item.
+[*][B]Any item mode[/B]: also trade enchanted gear and custom items, matched exactly with all NBT and components.
+[*][B]Input[/B]: dialog window on 1.21.6+, Bedrock forms with Floodgate, chat everywhere else.
+[*][B]Notifications[/B]: sale messages on every server and a summary on join, trade history and top traders.
+[*][B]Staff tools[/B]: remove orders, block items, pause the whole market, statistics, daily log files.
+[*][B]Menus[/B]: items can not be taken out (shift, number keys, F, double click, drag).
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sec_setup.png?v=be926dd3[/IMG][/CENTER]
+
+[LIST]
+[*]Put Bazaar1653.jar, Vault and an economy plugin (for example EssentialsX) into your plugins folder and restart.
+[*]Open the market with /bz.
+[*]Edit categories.yml for items and categories, config.yml for taxes and limits, then run /bz reload.
+[*]Network: set storage.type to MYSQL on every server, optional redis.enabled.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sec_commands.png?v=ebea557b[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/bz[/TD][TD]Open the market[/TD][TD]bazaar.use[/TD][/TR]
+[TR][TD]/bz search <text>[/TD][TD]Search items[/TD][TD]bazaar.use[/TD][/TR]
+[TR][TD]/bz sell <price|best|undercut> [amount][/TD][TD]Sell offer for the held item[/TD][TD]bazaar.offer[/TD][/TR]
+[TR][TD]/bz instasell [hand|all][/TD][TD]Sell instantly to buy orders[/TD][TD]bazaar.sell[/TD][/TR]
+[TR][TD]/bz buy <item> [amount][/TD][TD]Buy instantly[/TD][TD]bazaar.buy[/TD][/TR]
+[TR][TD]/bz order <item> <amount> <price>[/TD][TD]Create a buy order[/TD][TD]bazaar.order[/TD][/TR]
+[TR][TD]/bz orders[/TD][TD]Own orders, click to cancel[/TD][TD]bazaar.use[/TD][/TR]
+[TR][TD]/bz collect[/TD][TD]Collection box[/TD][TD]bazaar.use[/TD][/TR]
+[TR][TD]/bz price [item][/TD][TD]Prices in chat[/TD][TD]bazaar.price[/TD][/TR]
+[TR][TD]/bz history[/TD][TD]Own trades[/TD][TD]bazaar.history[/TD][/TR]
+[TR][TD]/bz top[/TD][TD]Top traders[/TD][TD]bazaar.top[/TD][/TR]
+[TR][TD]/bz admin <remove|cancelall|orders|history|block|unblock|freeze|additem|stats>[/TD][TD]Staff tools[/TD][TD]bazaar.admin.*[/TD][/TR]
+[TR][TD]/bz reload[/TD][TD]Reload config, language and items[/TD][TD]bazaar.reload[/TD][/TR]
+[TR][TD]/bz dump[/TD][TD]Diagnosis link for bug reports[/TD][TD]bazaar.dump[/TD][/TR]
+[/TABLE]
+
+Aliases: /bazaar, /market
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sec_permissions.png?v=5d3e9ff5[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]bazaar.player[/TD][TD]All player permissions[/TD][TD]true[/TD][/TR]
+[TR][TD]bazaar.limit.<group>[/TD][TD]More and bigger orders (config groups)[/TD][TD]none[/TD][/TR]
+[TR][TD]bazaar.tax.<group>[/TD][TD]Lower sell tax (config groups)[/TD][TD]none[/TD][/TR]
+[TR][TD]bazaar.admin[/TD][TD]All staff permissions[/TD][TD]op[/TD][/TR]
+[TR][TD]bazaar.limit.bypass[/TD][TD]No order limits[/TD][TD]op[/TD][/TR]
+[TR][TD]bazaar.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sec_placeholders.png?v=d7d8d5f4[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%bazaar_buy_<item>% / %bazaar_sell_<item>%[/TD][TD]Instant buy and sell price[/TD][/TR]
+[TR][TD]%bazaar_avg_<item>% / %bazaar_volume_<item>%[/TD][TD]24h average and volume[/TD][/TR]
+[TR][TD]%bazaar_supply_<item>% / %bazaar_demand_<item>%[/TD][TD]Items on offer and wanted[/TD][/TR]
+[TR][TD]%bazaar_orders% / %bazaar_orders_limit%[/TD][TD]Own open orders and limit[/TD][/TR]
+[TR][TD]%bazaar_collect_money% / %bazaar_collect_items%[/TD][TD]Waiting in the collection box[/TD][/TR]
+[TR][TD]%bazaar_earned% / %bazaar_trades%[/TD][TD]Own statistics[/TD][/TR]
+[TR][TD]%bazaar_top_<n>_name% / %bazaar_top_<n>_value%[/TD][TD]Top traders[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+economy:
+  payout: DIRECT        # DIRECT = paid at once, also offline
+fees:
+  sell-tax-percent: 1.0
+  tax-groups:
+    vip: 0.5            # bazaar.tax.vip
+limits:
+  groups:
+    default: {max-orders: 14, max-amount: 71680}
+orders:
+  expire-after: 7d
+  auto-match: true
+  undercut-step: 0.1
+instant:
+  price-tolerance-percent: 5
+products:
+  any-item:
+    enabled: false
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sec_compatibility.png?v=b03dfa78[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Required[/TD][TD]Vault and an economy plugin[/TD][/TR]
+[TR][TD]Optional[/TD][TD]PlaceholderAPI, Floodgate, MySQL/MariaDB, Redis[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]Do sellers get their money while offline?[/B]
+
+Yes. With payout DIRECT the money is paid via Vault right away, otherwise it waits in /bz collect.
+
+[B]Can players dupe items with fast clicks or server crashes?[/B]
+
+No. Every action is one database transaction, one action per player at a time, and the player file is saved right after items move.
+
+[B]Does it work on a network?[/B]
+
+Yes. Use MySQL or MariaDB on every server, Redis makes updates instant.
+
+[B]How do I report a bug?[/B]
+
+Run /bz dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 35781 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]

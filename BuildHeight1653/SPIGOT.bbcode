@@ -1,0 +1,219 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/hero.png?v=b7891a5e[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]Raise the build height up to Y 2031 and dig down to Y -2032, close the nether roof and set build limits per world. A World Height Limit and Higher Heights datapack alternative with confirmation, backup and a pack guard that never lets blocks get lost.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3. Changing the height needs 1.17 or newer, every other feature runs on all versions. No NMS, no mods.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Higher build limit and below Y 0[/B][/SIZE][/CENTER]
+
+[CENTER]Overworld, Nether and End each get their own height, written as a data pack from the server's own vanilla files. Presets or any range, then one restart.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/height.gif?v=dc9d425c[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Deep terrain[/B][/SIZE][/CENTER]
+
+[CENTER]On 1.19.3 and newer new chunks get stone, caves and ores down to the new floor. Old chunks keep every block.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/deep.gif?v=efed6a6b[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Safe by design[/B][/SIZE][/CENTER]
+
+[CENTER]Every change shows what happens, needs a confirmation and makes a zip backup first. If the pack ever goes missing, the server stops without saving so no block is lost.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Nether roof control[/B][/SIZE][/CENTER]
+
+[CENTER]Block building and walking on the roof, ender pearls, chorus fruit, elytra, portals, boats and mob spawning. Players get teleported back, damaged or killed. /bh unstuck and a bypass permission.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/roof.gif?v=9faba77e[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Build limits[/B][/SIZE][/CENTER]
+
+[CENTER]Own top and bottom per world, also lower than vanilla. Wider limits per permission group and WorldGuard flags per region.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/limit.gif?v=4f0bbb51[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Void rescue, flight limit, height display[/B][/SIZE][/CENTER]
+
+[CENTER]Teleport instead of dying in the void, a height limit for elytra and creative flight, thin air zones and your Y in the action bar or boss bar.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/void.gif?v=169ce827[/IMG] [IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/display.gif?v=dab94b1a[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Rollback[/B]: reset to vanilla, cancel a change before the restart, zip backups of all affected worlds.
+[*][B]Minecraft updates[/B]: the pack is rewritten for the new version. Offline repair with java -jar.
+[*][B]Conflicts[/B]: other data packs that change heights are detected and named.
+[*][B]Bedrock[/B]: Geyser players can not build outside the range their client can show.
+[*][B]Setup assistant[/B]: /bh setup with clickable options.
+[*][B]Folia[/B]: region and entity schedulers, async teleports.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
+[*][B]Developer API[/B]: BuildHeightAPI and four events.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/sec_setup.png?v=be926dd3[/IMG][/CENTER]
+
+[LIST]
+[*]Put BuildHeight1653.jar into your plugins folder and restart the server.
+[*]Run /bh setup and click the options you want.
+[*]For a higher world: /bh height preset tall, then /bh confirm and restart.
+[*]Fine tune config.yml and the language file, then run /bh reload.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/sec_commands.png?v=ebea557b[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/bh info [world][/TD][TD]Height rules of a world[/TD][TD]buildheight.info[/TD][/TR]
+[TR][TD]/bh limits [player][/TD][TD]Where you can build[/TD][TD]buildheight.limits[/TD][/TR]
+[TR][TD]/bh display [on|off][/TD][TD]Height display[/TD][TD]buildheight.display[/TD][/TR]
+[TR][TD]/bh unstuck[/TD][TD]Leave the nether roof[/TD][TD]buildheight.unstuck[/TD][/TR]
+[TR][TD]/bh height[/TD][TD]World heights and status[/TD][TD]buildheight.height[/TD][/TR]
+[TR][TD]/bh height set <dimension> <min-y> <top>[/TD][TD]New world height[/TD][TD]buildheight.height[/TD][/TR]
+[TR][TD]/bh height preset <name>[/TD][TD]Use a preset[/TD][TD]buildheight.height[/TD][/TR]
+[TR][TD]/bh height reset <dimension|all>[/TD][TD]Back to vanilla[/TD][TD]buildheight.height[/TD][/TR]
+[TR][TD]/bh height terrain <on|off>[/TD][TD]Deep terrain for new chunks[/TD][TD]buildheight.height[/TD][/TR]
+[TR][TD]/bh confirm[/TD][TD]Confirm a height change[/TD][TD]buildheight.height[/TD][/TR]
+[TR][TD]/bh backup[/TD][TD]Back up all worlds now[/TD][TD]buildheight.backup[/TD][/TR]
+[TR][TD]/bh setup[/TD][TD]Setup assistant[/TD][TD]buildheight.setup[/TD][/TR]
+[TR][TD]/bh reload[/TD][TD]Reload config and language[/TD][TD]buildheight.reload[/TD][/TR]
+[TR][TD]/bh dump[/TD][TD]Diagnosis link for bug reports[/TD][TD]buildheight.dump[/TD][/TR]
+[/TABLE]
+
+Aliases: /buildheight, /bh, /worldheight
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/sec_permissions.png?v=5d3e9ff5[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]buildheight.player[/TD][TD]All player permissions[/TD][TD]true[/TD][/TR]
+[TR][TD]buildheight.rescue[/TD][TD]Rescued from the void[/TD][TD]true[/TD][/TR]
+[TR][TD]buildheight.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
+[TR][TD]buildheight.bypass.limit[/TD][TD]Build outside the limits[/TD][TD]op[/TD][/TR]
+[TR][TD]buildheight.bypass.netherroof[/TD][TD]Use the nether roof[/TD][TD]op[/TD][/TR]
+[TR][TD]buildheight.bypass.flight[/TD][TD]Fly above the flight limit[/TD][TD]op[/TD][/TR]
+[TR][TD]buildheight.group.<name>[/TD][TD]Limits of a config group[/TD][TD]none[/TD][/TR]
+[TR][TD]buildheight.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/sec_placeholders.png?v=d7d8d5f4[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%buildheight_y%[/TD][TD]Player Y[/TD][/TR]
+[TR][TD]%buildheight_build_max% / _build_min%[/TD][TD]Build limits at the player[/TD][/TR]
+[TR][TD]%buildheight_to_limit%[/TD][TD]Blocks up to the build limit[/TD][/TR]
+[TR][TD]%buildheight_world_max% / _world_min%[/TD][TD]Height of the player world[/TD][/TR]
+[TR][TD]%buildheight_height_overworld_max%[/TD][TD]Data pack height per dimension[/TD][/TR]
+[TR][TD]%buildheight_above_roof%[/TD][TD]Player is on the nether roof[/TD][/TR]
+[TR][TD]%buildheight_zone%[/TD][TD]Current height effect zone[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+defaults:
+  build-limit:
+    enabled: false
+    max-y: default
+  nether-roof:
+    enabled: false
+    roof-y: 128
+    allow-build: false
+    allow-enter: false
+    action: BACK   # BACK, BELOW, SPAWN, DAMAGE, KILL, NONE
+  void-rescue:
+    enabled: false
+    target: LAST_SAFE
+worlds:
+  world_nether:
+    nether-roof:
+      enabled: true
+world-height:
+  backup:
+    enabled: true
+  pack-guard: true
+  presets:
+    tall:
+      overworld: "-64 512"
+      nether: "0 384"
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/sec_compatibility.png?v=b03dfa78[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]World height[/TD][TD]1.17 and newer, deep terrain 1.19.3 and newer[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Optional[/TD][TD]WorldGuard 7 (flags), PlaceholderAPI, Geyser and Floodgate[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]Do players need a mod?[/B]
+
+No. Java clients from 1.17 show the new height right away.
+
+[B]What happens to my existing world?[/B]
+
+Every block stays. Old chunks get empty space above and below, new chunks are generated normally.
+
+[B]Can I go back?[/B]
+
+Yes. /bh height reset makes it vanilla again. Blocks outside the old height would be deleted, so the plugin warns and makes a backup first.
+
+[B]How do I report a bug?[/B]
+
+Run /bh dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 35753 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]
