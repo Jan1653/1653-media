@@ -1,0 +1,98 @@
+<!doctype html><meta charset="utf-8"><title>CombatLog1653 preview</title><body style="background:#e3e6ef;margin:0;font-family:Segoe UI,Arial,sans-serif;font-size:13px;color:#141414"><div style="width:720px;margin:20px auto;background:#fff;padding:20px 24px;border:1px solid #d7d7d7"><div style="text-align:center"><img src="img/hero.png" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:16px">Anti combat logging for PvP servers. A player who logs out in a fight leaves a stand-in NPC with his items behind, or dies right away. Combat tag, blocked escapes, safe zone walls, newbie protection, PvP toggle and cooldowns in one jar, a CombatLogX alternative without extra expansions.</p>
+<p style="text-align:center;font-size:16px">One jar for every version from 1.8.8 to 26.3 and for Velocity and BungeeCord. Works on plain Spigot, no NMS, Citizens optional.</p>
+<br />
+<div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="img/btn_discord.png" style="max-width:45%" /></a></div>
+<br />
+<div style="text-align:center"><img src="img/sec_features.png" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Combat tag</strong></p>
+<p style="text-align:center">Melee, arrows, tridents, harmful potions, fire aspect, TNT, end crystals, beds, anchors and pets tag both players. Boss bar, action bar or sidebar with time, enemy and enemy health.</p>
+<div style="text-align:center"><img src="img/tag.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Stand-in NPC</strong></p>
+<p style="text-align:center">Log out in combat and a stand-in with your name, head, armor and health stays for 15 seconds. Citizens installed: a real player NPC with skin. Kill it and the items drop, the player dies at his next join.</p>
+<div style="text-align:center"><img src="img/npc.gif" style="max-width:49%" /> <img src="img/npckill.gif" style="max-width:49%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>No dupes, no lost punishments</strong></p>
+<p style="text-align:center">Rejoin or death, never both. Items drop only after the punishment is saved. A crash or restart while the stand-in stands is punished at the next join.</p>
+<div style="text-align:center"><img src="img/rejoin.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>No escape</strong></p>
+<p style="text-align:center">Commands with all aliases, elytra, firework boost, ender pearls, chorus fruit, teleports, flight, game mode, ender chest and portals can be blocked. On Velocity or BungeeCord the same jar blocks server switching.</p>
+<div style="text-align:center"><img src="img/blocked.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Safe zone wall</strong></p>
+<p style="text-align:center">Tagged players can not run into PvP free areas of WorldGuard, GriefPrevention, Lands, Towny or PlotSquared. A glass or particle wall shows the border, only for them.</p>
+<div style="text-align:center"><img src="img/wall.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Newbie protection, PvP toggle, cooldowns</strong></p>
+<p style="text-align:center">New players are protected by play time, /pvp switches PvP per player, ender pearl, golden apple and totem cooldowns per item.</p>
+<div style="text-align:center"><img src="img/newbie.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Stats, rewards and networks</strong></p>
+<p style="text-align:center">Kills, deaths, combat logs, streaks and top lists. Kill rewards with farming protection. MySQL and Redis: a combat log on one server is punished on the next.</p>
+<div style="text-align:center"><img src="img/stats.gif" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>And more</strong></p>
+<ul><li><strong>Punishments</strong>: NPC, instant death or none, plus console commands at logout and next join, Vault money (to the enemy), lightning, broadcast and escalation for repeat loggers.</li><li><strong>Fair exemptions</strong>: admin kicks and server stops are not punished, anti cheat kicks are. Timeouts optional.</li><li><strong>Kill credit</strong>: a tagged player who jumps into lava or uses /kill gives the kill to his last enemy.</li><li><strong>PvE</strong>: optional tag in fights against mobs, with a mob list.</li><li><strong>Storage</strong>: SQLite, YAML or MySQL/MariaDB, crash safe, export and restore, monthly log files.</li><li><strong>PlaceholderAPI</strong>: combat time, enemy, stats and top lists, placeholders of other plugins in all texts.</li><li><strong>Developers</strong>: API and events for tag, untag, combat log, NPC death and PvP toggle.</li><li><strong>Folia</strong>: region and entity schedulers.</li><li><strong>Text</strong>: MiniMessage and legacy colors, 21 languages, config auto update.</li></ul>
+<br />
+<div style="text-align:center"><img src="img/sec_setup.png" style="max-width:100%" /></div>
+<ul><li>Put CombatLog1653.jar into the plugins folder of every game server and restart.</li><li>Network: put the same jar into the Velocity or BungeeCord plugins folder and set storage.type to MYSQL.</li><li>Adjust config.yml and the language file, then run /combatlog reload.</li></ul>
+<br />
+<div style="text-align:center"><img src="img/sec_commands.png" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Command</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Description</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Permission</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/combatlog status [player]</td><td style="border:1px solid #ccc;padding:4px 8px">Combat time left and enemy</td><td style="border:1px solid #ccc;padding:4px 8px">combatlog.status</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/combatlog stats [player]</td><td style="border:1px solid #ccc;padding:4px 8px">Kills, deaths, K/D, combat logs</td><td style="border:1px solid #ccc;padding:4px 8px">combatlog.stats</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/combatlog top &lt;stat&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Top 10 players</td><td style="border:1px solid #ccc;padding:4px 8px">combatlog.top</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/combatlog newbie [off]</td><td style="border:1px solid #ccc;padding:4px 8px">See or end own newbie protection</td><td style="border:1px solid #ccc;padding:4px 8px">combatlog.newbie</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/pvp [on|off]</td><td style="border:1px solid #ccc;padding:4px 8px">Switch your PvP</td><td style="border:1px solid #ccc;padding:4px 8px">combatlog.pvp</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/combatlog tag &lt;player&gt; [seconds]</td><td style="border:1px solid #ccc;padding:4px 8px">Put a player in combat</td><td style="border:1px solid #ccc;padding:4px 8px">combatlog.tag</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/combatlog untag &lt;player|*&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">End combat</td><td style="border:1px solid #ccc;padding:4px 8px">combatlog.untag</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/combatlog pending|clear &lt;player&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Waiting punishments</td><td style="border:1px solid #ccc;padding:4px 8px">combatlog.pending</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/combatlog export|restore</td><td style="border:1px solid #ccc;padding:4px 8px">Statistics backup</td><td style="border:1px solid #ccc;padding:4px 8px">combatlog.export</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/combatlog reload</td><td style="border:1px solid #ccc;padding:4px 8px">Reload config and language</td><td style="border:1px solid #ccc;padding:4px 8px">combatlog.reload</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/combatlog version</td><td style="border:1px solid #ccc;padding:4px 8px">Version and status</td><td style="border:1px solid #ccc;padding:4px 8px">combatlog.version</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/combatlog dump</td><td style="border:1px solid #ccc;padding:4px 8px">Upload a diagnosis for bug reports (mclo.gs link)</td><td style="border:1px solid #ccc;padding:4px 8px">combatlog.dump</td></tr></table>
+<p style="">Aliases: /cl, /combat, /ct, /combattag, /togglepvp</p>
+<br />
+<div style="text-align:center"><img src="img/sec_permissions.png" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Permission</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Description</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Default</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">combatlog.player</td><td style="border:1px solid #ccc;padding:4px 8px">All player permissions</td><td style="border:1px solid #ccc;padding:4px 8px">true</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">combatlog.admin</td><td style="border:1px solid #ccc;padding:4px 8px">All admin permissions</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">combatlog.bypass</td><td style="border:1px solid #ccc;padding:4px 8px">Never tagged</td><td style="border:1px solid #ccc;padding:4px 8px">false</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">combatlog.bypass.punish</td><td style="border:1px solid #ccc;padding:4px 8px">Logout in combat not punished</td><td style="border:1px solid #ccc;padding:4px 8px">false</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">combatlog.bypass.restrictions / commands / cooldowns</td><td style="border:1px solid #ccc;padding:4px 8px">Nothing blocked in combat</td><td style="border:1px solid #ccc;padding:4px 8px">false</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">combatlog.duration.&lt;seconds&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Own combat duration, highest wins</td><td style="border:1px solid #ccc;padding:4px 8px">none</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">combatlog.dump</td><td style="border:1px solid #ccc;padding:4px 8px">Diagnosis upload with /combatlog dump</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">combatlog.update</td><td style="border:1px solid #ccc;padding:4px 8px">Update message on join</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr></table>
+<br />
+<div style="text-align:center"><img src="img/sec_placeholders.png" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Placeholder</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Output</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%combatlog_in_combat%</td><td style="border:1px solid #ccc;padding:4px 8px">yes or no</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%combatlog_time_left%</td><td style="border:1px solid #ccc;padding:4px 8px">Combat time left</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%combatlog_enemy% / _enemy_health%</td><td style="border:1px solid #ccc;padding:4px 8px">Last enemy and his health</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%combatlog_kills% / _deaths% / _kdr% / _logs%</td><td style="border:1px solid #ccc;padding:4px 8px">Statistics</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%combatlog_streak% / _best_streak%</td><td style="border:1px solid #ccc;padding:4px 8px">Kill streaks</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%combatlog_newbie_time_left%</td><td style="border:1px solid #ccc;padding:4px 8px">Newbie protection left</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%combatlog_pvp%</td><td style="border:1px solid #ccc;padding:4px 8px">PvP toggle state</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%combatlog_cooldown_&lt;item&gt;%</td><td style="border:1px solid #ccc;padding:4px 8px">Item cooldown in seconds</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%combatlog_top_&lt;stat&gt;_&lt;n&gt;_name% / _value%</td><td style="border:1px solid #ccc;padding:4px 8px">Top lists</td></tr></table>
+<br />
+<div style="text-align:center"><img src="img/sec_configuration.png" style="max-width:100%" /></div>
+<details><summary>Spoiler: config.yml (short)</summary><pre>combat:
+  duration-seconds: 20
+punishment:
+  type: NPC          # NPC, KILL or NONE
+  commands: []
+  join-commands: []
+  broadcast: true
+  exempt:
+    kick: true
+    punish-kick-reasons: [fly, hack, cheat]
+npc:
+  duration-seconds: 15
+  provider: AUTO     # Citizens if installed, else a mob
+  on-restart: KILL
+restrictions:
+  commands:
+    mode: BLACKLIST
+    list: [spawn, home, tpa, warp, hub, server]
+  elytra: true
+safe-zones:
+  wall:
+    mode: BLOCKS     # BLOCKS, PARTICLES, BOTH, NONE
+storage:
+  type: SQLITE       # SQLITE, YAML, MYSQL</pre></details>
+<br />
+<div style="text-align:center"><img src="img/sec_compatibility.png" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Server</td><td style="border:1px solid #ccc;padding:4px 8px">Spigot, Paper, Purpur, Leaf, Folia</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Proxy</td><td style="border:1px solid #ccc;padding:4px 8px">Velocity, BungeeCord, Waterfall (same jar)</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Versions</td><td style="border:1px solid #ccc;padding:4px 8px">1.8.8 to 26.3, one jar</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Java</td><td style="border:1px solid #ccc;padding:4px 8px">8 or newer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Optional</td><td style="border:1px solid #ccc;padding:4px 8px">Vault, PlaceholderAPI, Citizens, WorldGuard, GriefPrevention, Lands, Towny, PlotSquared</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Boss bar, action bar, glowing</td><td style="border:1px solid #ccc;padding:4px 8px">1.9 and newer, sidebar timer on 1.8</td></tr></table>
+<br />
+<div style="text-align:center"><img src="img/sec_faq.png" style="max-width:100%" /></div>
+<p style=""><strong>Do I need Citizens?</strong></p>
+<p style="">No. Without Citizens the stand-in is a mob wearing the player head and armor. With Citizens it is a player NPC with skin.</p>
+<p style=""><strong>Can players duplicate items by rejoining?</strong></p>
+<p style="">No. The stand-in either despawns at rejoin or dies, never both, and items drop only after the punishment is saved.</p>
+<p style=""><strong>What happens if the server crashes?</strong></p>
+<p style="">The stand-in is stored before it matters. At the next join the player dies (npc.on-restart: KILL) or nothing happens (SPARE).</p>
+<p style=""><strong>Are kicks punished?</strong></p>
+<p style="">Admin kicks and server stops are not. Kicks with anti cheat words like fly or hack are.</p>
+<p style=""><strong>How do I report a bug?</strong></p>
+<p style="">Run /combatlog dump and send the link in our Discord.</p>
+<br />
+<div style="text-align:center"><img src="img/sec_support.png" style="max-width:100%" /></div>
+<p style="text-align:center">Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.</p>
+<div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="img/btn_discord.png" style="max-width:45%" /></a></div>
+<p style="text-align:center">[SIZE=2]bStats ID 35782 · Made by Jan1653 · 1653 Studios[/SIZE]</p></div></body>

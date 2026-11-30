@@ -1,0 +1,233 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/hero.png?v=dab67781[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]Anti combat logging for PvP servers. A player who logs out in a fight leaves a stand-in NPC with his items behind, or dies right away. Combat tag, blocked escapes, safe zone walls, newbie protection, PvP toggle and cooldowns in one jar, a CombatLogX alternative without extra expansions.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3 and for Velocity and BungeeCord. Works on plain Spigot, no NMS, Citizens optional.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Combat tag[/B][/SIZE][/CENTER]
+
+[CENTER]Melee, arrows, tridents, harmful potions, fire aspect, TNT, end crystals, beds, anchors and pets tag both players. Boss bar, action bar or sidebar with time, enemy and enemy health.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/tag.gif?v=b61ecaa0[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Stand-in NPC[/B][/SIZE][/CENTER]
+
+[CENTER]Log out in combat and a stand-in with your name, head, armor and health stays for 15 seconds. Citizens installed: a real player NPC with skin. Kill it and the items drop, the player dies at his next join.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/npc.gif?v=eac1edf2[/IMG] [IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/npckill.gif?v=d0966d71[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]No dupes, no lost punishments[/B][/SIZE][/CENTER]
+
+[CENTER]Rejoin or death, never both. Items drop only after the punishment is saved. A crash or restart while the stand-in stands is punished at the next join.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/rejoin.gif?v=e9a8dcad[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]No escape[/B][/SIZE][/CENTER]
+
+[CENTER]Commands with all aliases, elytra, firework boost, ender pearls, chorus fruit, teleports, flight, game mode, ender chest and portals can be blocked. On Velocity or BungeeCord the same jar blocks server switching.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/blocked.gif?v=4191c6bc[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Safe zone wall[/B][/SIZE][/CENTER]
+
+[CENTER]Tagged players can not run into PvP free areas of WorldGuard, GriefPrevention, Lands, Towny or PlotSquared. A glass or particle wall shows the border, only for them.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/wall.gif?v=e6a0966e[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Newbie protection, PvP toggle, cooldowns[/B][/SIZE][/CENTER]
+
+[CENTER]New players are protected by play time, /pvp switches PvP per player, ender pearl, golden apple and totem cooldowns per item.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/newbie.gif?v=9c9cdfbe[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Stats, rewards and networks[/B][/SIZE][/CENTER]
+
+[CENTER]Kills, deaths, combat logs, streaks and top lists. Kill rewards with farming protection. MySQL and Redis: a combat log on one server is punished on the next.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/stats.gif?v=e4b55d99[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Punishments[/B]: NPC, instant death or none, plus console commands at logout and next join, Vault money (to the enemy), lightning, broadcast and escalation for repeat loggers.
+[*][B]Fair exemptions[/B]: admin kicks and server stops are not punished, anti cheat kicks are. Timeouts optional.
+[*][B]Kill credit[/B]: a tagged player who jumps into lava or uses /kill gives the kill to his last enemy.
+[*][B]PvE[/B]: optional tag in fights against mobs, with a mob list.
+[*][B]Storage[/B]: SQLite, YAML or MySQL/MariaDB, crash safe, export and restore, monthly log files.
+[*][B]PlaceholderAPI[/B]: combat time, enemy, stats and top lists, placeholders of other plugins in all texts.
+[*][B]Developers[/B]: API and events for tag, untag, combat log, NPC death and PvP toggle.
+[*][B]Folia[/B]: region and entity schedulers.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/sec_setup.png?v=be926dd3[/IMG][/CENTER]
+
+[LIST]
+[*]Put CombatLog1653.jar into the plugins folder of every game server and restart.
+[*]Network: put the same jar into the Velocity or BungeeCord plugins folder and set storage.type to MYSQL.
+[*]Adjust config.yml and the language file, then run /combatlog reload.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/sec_commands.png?v=ebea557b[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/combatlog status [player][/TD][TD]Combat time left and enemy[/TD][TD]combatlog.status[/TD][/TR]
+[TR][TD]/combatlog stats [player][/TD][TD]Kills, deaths, K/D, combat logs[/TD][TD]combatlog.stats[/TD][/TR]
+[TR][TD]/combatlog top <stat>[/TD][TD]Top 10 players[/TD][TD]combatlog.top[/TD][/TR]
+[TR][TD]/combatlog newbie [off][/TD][TD]See or end own newbie protection[/TD][TD]combatlog.newbie[/TD][/TR]
+[TR][TD]/pvp [on|off][/TD][TD]Switch your PvP[/TD][TD]combatlog.pvp[/TD][/TR]
+[TR][TD]/combatlog tag <player> [seconds][/TD][TD]Put a player in combat[/TD][TD]combatlog.tag[/TD][/TR]
+[TR][TD]/combatlog untag <player|*>[/TD][TD]End combat[/TD][TD]combatlog.untag[/TD][/TR]
+[TR][TD]/combatlog pending|clear <player>[/TD][TD]Waiting punishments[/TD][TD]combatlog.pending[/TD][/TR]
+[TR][TD]/combatlog export|restore[/TD][TD]Statistics backup[/TD][TD]combatlog.export[/TD][/TR]
+[TR][TD]/combatlog reload[/TD][TD]Reload config and language[/TD][TD]combatlog.reload[/TD][/TR]
+[TR][TD]/combatlog version[/TD][TD]Version and status[/TD][TD]combatlog.version[/TD][/TR]
+[TR][TD]/combatlog dump[/TD][TD]Upload a diagnosis for bug reports (mclo.gs link)[/TD][TD]combatlog.dump[/TD][/TR]
+[/TABLE]
+
+Aliases: /cl, /combat, /ct, /combattag, /togglepvp
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/sec_permissions.png?v=5d3e9ff5[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]combatlog.player[/TD][TD]All player permissions[/TD][TD]true[/TD][/TR]
+[TR][TD]combatlog.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
+[TR][TD]combatlog.bypass[/TD][TD]Never tagged[/TD][TD]false[/TD][/TR]
+[TR][TD]combatlog.bypass.punish[/TD][TD]Logout in combat not punished[/TD][TD]false[/TD][/TR]
+[TR][TD]combatlog.bypass.restrictions / commands / cooldowns[/TD][TD]Nothing blocked in combat[/TD][TD]false[/TD][/TR]
+[TR][TD]combatlog.duration.<seconds>[/TD][TD]Own combat duration, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]combatlog.dump[/TD][TD]Diagnosis upload with /combatlog dump[/TD][TD]op[/TD][/TR]
+[TR][TD]combatlog.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/sec_placeholders.png?v=d7d8d5f4[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%combatlog_in_combat%[/TD][TD]yes or no[/TD][/TR]
+[TR][TD]%combatlog_time_left%[/TD][TD]Combat time left[/TD][/TR]
+[TR][TD]%combatlog_enemy% / _enemy_health%[/TD][TD]Last enemy and his health[/TD][/TR]
+[TR][TD]%combatlog_kills% / _deaths% / _kdr% / _logs%[/TD][TD]Statistics[/TD][/TR]
+[TR][TD]%combatlog_streak% / _best_streak%[/TD][TD]Kill streaks[/TD][/TR]
+[TR][TD]%combatlog_newbie_time_left%[/TD][TD]Newbie protection left[/TD][/TR]
+[TR][TD]%combatlog_pvp%[/TD][TD]PvP toggle state[/TD][/TR]
+[TR][TD]%combatlog_cooldown_<item>%[/TD][TD]Item cooldown in seconds[/TD][/TR]
+[TR][TD]%combatlog_top_<stat>_<n>_name% / _value%[/TD][TD]Top lists[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+combat:
+  duration-seconds: 20
+punishment:
+  type: NPC          # NPC, KILL or NONE
+  commands: []
+  join-commands: []
+  broadcast: true
+  exempt:
+    kick: true
+    punish-kick-reasons: [fly, hack, cheat]
+npc:
+  duration-seconds: 15
+  provider: AUTO     # Citizens if installed, else a mob
+  on-restart: KILL
+restrictions:
+  commands:
+    mode: BLACKLIST
+    list: [spawn, home, tpa, warp, hub, server]
+  elytra: true
+safe-zones:
+  wall:
+    mode: BLOCKS     # BLOCKS, PARTICLES, BOTH, NONE
+storage:
+  type: SQLITE       # SQLITE, YAML, MYSQL
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/sec_compatibility.png?v=b03dfa78[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia[/TD][/TR]
+[TR][TD]Proxy[/TD][TD]Velocity, BungeeCord, Waterfall (same jar)[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Optional[/TD][TD]Vault, PlaceholderAPI, Citizens, WorldGuard, GriefPrevention, Lands, Towny, PlotSquared[/TD][/TR]
+[TR][TD]Boss bar, action bar, glowing[/TD][TD]1.9 and newer, sidebar timer on 1.8[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]Do I need Citizens?[/B]
+
+No. Without Citizens the stand-in is a mob wearing the player head and armor. With Citizens it is a player NPC with skin.
+
+[B]Can players duplicate items by rejoining?[/B]
+
+No. The stand-in either despawns at rejoin or dies, never both, and items drop only after the punishment is saved.
+
+[B]What happens if the server crashes?[/B]
+
+The stand-in is stored before it matters. At the next join the player dies (npc.on-restart: KILL) or nothing happens (SPARE).
+
+[B]Are kicks punished?[/B]
+
+Admin kicks and server stops are not. Kicks with anti cheat words like fly or hack are.
+
+[B]How do I report a bug?[/B]
+
+Run /combatlog dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 35782 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]
