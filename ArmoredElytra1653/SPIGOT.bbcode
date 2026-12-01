@@ -75,7 +75,8 @@
 [*][B]Looks[/B]: name and lore per tier, custom model data, item model and equipment asset for resource packs.
 [*][B]Bedrock[/B]: Floodgate players always get the elytra form, so they can glide too.
 [*][B]Uninstall mode[/B]: splits every armored elytra back into its parts, deletes nothing.
-[*][B]Safe[/B]: results are checked again on every click, no dupes with number keys, drops or full inventories.
+[*][B]Switch from ArmoredElytra[/B]: armored elytras of the old ArmoredElytra plugin become items of this plugin automatically, with tier, enchantments and wear.
+[*][B]Safe[/B]: results are checked again on every click, no dupes with number keys, drops or full inventories. Splitting never drops parts on the ground.
 [*][B]Text[/B]: MiniMessage and legacy colors, chat, action bar, title, boss bar and sounds, 21 languages, config auto update.
 [/LIST]
 
@@ -98,7 +99,7 @@
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
 [TR][TD]/ae combine[/TD][TD]Combine the elytra and chestplate in your hands[/TD][TD]armoredelytra.command.combine[/TD][/TR]
 [TR][TD]/ae split[/TD][TD]Split the held armored elytra[/TD][TD]armoredelytra.command.split[/TD][/TR]
-[TR][TD]/ae info[/TD][TD]Tier, form, armor and durability[/TD][TD]armoredelytra.info[/TD][/TR]
+[TR][TD]/ae info[/TD][TD]Tier, form, armor and durability (held or worn)[/TD][TD]armoredelytra.info[/TD][/TR]
 [TR][TD]/ae look <elytra|chestplate|armor_look>[/TD][TD]Change the form[/TD][TD]armoredelytra.look[/TD][/TR]
 [TR][TD]/ae tiers[/TD][TD]All tiers and costs[/TD][TD]armoredelytra.tiers[/TD][/TR]
 [TR][TD]/ae give <player> <tier> [form] [amount][/TD][TD]Give armored elytras[/TD][TD]armoredelytra.give[/TD][/TR]
@@ -195,6 +196,10 @@ No. Everything uses vanilla items and components.
 [B]Can I get my chestplate back?[/B]
 
 Yes. A grindstone or /ae split gives both parts back with their enchantments.
+
+[B]I used ArmoredElytra before. Do the old items still work?[/B]
+
+Yes. Remove the old plugin, the old armored elytras become ArmoredElytra1653 items on join or when worn.
 
 [B]How do I report a bug?[/B]
 

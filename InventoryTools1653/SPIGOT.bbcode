@@ -1,10 +1,10 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/hero.png?v=7abaad63[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/hero.png?v=5ee7d036[/IMG][/CENTER]
 
 
 
 [CENTER][SIZE=4]Every inventory stays tidy. Chests sort with a double click, /unload puts loot into the right chests and the best tool is ready when you start mining.[/SIZE][/CENTER]
 
-[CENTER][SIZE=4]The successor of ChestSort, InvUnload and BestTools. One jar for every version from 1.8.8 to 26.3.[/SIZE][/CENTER]
+[CENTER][SIZE=4]The successor of ChestSort, InvUnload and BestTools. One jar for every version from 1.8.8 to 26.3, Spigot, Paper and Folia, with PlaceholderAPI support and protection plugins respected.[/SIZE][/CENTER]
 
 
 
@@ -74,7 +74,11 @@
 [*][B]Dupe safe[/B]: every action runs in one step on the right thread.
 [*][B]Paper[/B]: best tool uses the real break speed including enchantments.
 [*][B]Folia[/B]: region thread safe, crash safe saving.
-[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, versioned config update with backup.
+[*][B]Messages your way[/B]: any message in chat, action bar or title, with an optional sound.
+[*][B]PlaceholderAPI[/B]: own placeholders for every setting, placeholders of other plugins in all messages and the menu.
+[*][B]Per rank[/B]: bigger /unload radius with inventorytools.unload.radius.<n>, cooldown bypass for staff.
+[*][B]For developers[/B]: API and cancellable events for sorting, unloading, refill and tool switches.
 [/LIST]
 
 
@@ -99,12 +103,16 @@
 [TR][TD]/invtools help[/TD][TD]Help[/TD][TD]inventorytools.help[/TD][/TR]
 [TR][TD]/sort [on|off][/TD][TD]Automatic sorting on open[/TD][TD]inventorytools.sort.auto[/TD][/TR]
 [TR][TD]/invsort[/TD][TD]Sort your inventory[/TD][TD]inventorytools.sort.inventory[/TD][/TR]
+[TR][TD]/invsort <player>[/TD][TD]Sort the inventory of another player (also console)[/TD][TD]inventorytools.sort.inventory.others[/TD][/TR]
 [TR][TD]/unload [radius][/TD][TD]Into chests with the same items[/TD][TD]inventorytools.unload[/TD][/TR]
 [TR][TD]/dump [radius][/TD][TD]Into all nearby chests[/TD][TD]inventorytools.dump[/TD][/TR]
 [TR][TD]/refill [on|off][/TD][TD]Refill on or off[/TD][TD]inventorytools.refill[/TD][/TR]
 [TR][TD]/besttools [on|off][/TD][TD]Best tool on or off[/TD][TD]inventorytools.besttools[/TD][/TR]
 [TR][TD]/besttools weapon [on|off][/TD][TD]Best weapon on or off[/TD][TD]inventorytools.besttools.weapon[/TD][/TR]
+[TR][TD]/invtools toggle <setting> <on|off> <player>[/TD][TD]Switch a setting of another player (also console)[/TD][TD]inventorytools.toggle.others[/TD][/TR]
 [TR][TD]/invtools reload[/TD][TD]Reload config, categories and language[/TD][TD]inventorytools.reload[/TD][/TR]
+[TR][TD]/invtools version[/TD][TD]Plugin and server version[/TD][TD]inventorytools.help[/TD][/TR]
+[TR][TD]/invtools dump[/TD][TD]Upload a diagnosis for bug reports (mclo.gs link)[/TD][TD]inventorytools.debugdump[/TD][/TR]
 [/TABLE]
 
 Aliases: /inventorytools, /inventorytools1653, /it1653, /chestsort, /isort, /bt, /besttool
@@ -122,8 +130,26 @@ Aliases: /inventorytools, /inventorytools1653, /it1653, /chestsort, /isort, /bt,
 [TR][TD]inventorytools.besttools / besttools.weapon[/TD][TD]Best tool and weapon[/TD][TD]true[/TD][/TR]
 [TR][TD]inventorytools.help / settings[/TD][TD]Help and settings menu[/TD][TD]true[/TD][/TR]
 [TR][TD]inventorytools.admin[/TD][TD]All permissions[/TD][TD]op[/TD][/TR]
-[TR][TD]inventorytools.unload.anyradius[/TD][TD]Radius above the maximum[/TD][TD]op[/TD][/TR]
+[TR][TD]inventorytools.unload.radius.<n>[/TD][TD]Radius up to n (max. 64)[/TD][TD]false[/TD][/TR]
+[TR][TD]inventorytools.unload.anyradius[/TD][TD]Radius up to 64[/TD][TD]op[/TD][/TR]
+[TR][TD]inventorytools.unload.nocooldown[/TD][TD]No /unload and /dump cooldown[/TD][TD]op[/TD][/TR]
+[TR][TD]inventorytools.toggle.others / sort.inventory.others[/TD][TD]Settings and sorting of other players[/TD][TD]op[/TD][/TR]
+[TR][TD]inventorytools.reload[/TD][TD]Reload[/TD][TD]op[/TD][/TR]
+[TR][TD]inventorytools.debugdump[/TD][TD]Diagnosis upload with /invtools dump[/TD][TD]op[/TD][/TR]
 [TR][TD]inventorytools.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/sec_placeholders.png?v=d7d8d5f4[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%inventorytools_<setting>%[/TD][TD]true or false: autosort, clicksort, invclicksort, refill, besttools, weapon[/TD][/TR]
+[TR][TD]%inventorytools_<setting>_status%[/TD][TD]ON or OFF text from the language file[/TD][/TR]
+[TR][TD]%inventorytools_unload_cooldown%[/TD][TD]Seconds until /unload works again[/TD][/TR]
+[TR][TD]%inventorytools_unload_max_radius%[/TD][TD]Highest /unload radius of the player[/TD][/TR]
+[TR][TD]%inventorytools_version%[/TD][TD]Plugin version[/TD][/TR]
 [/TABLE]
 
 
@@ -164,7 +190,7 @@ best-tools:
 [TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
 [TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
-[TR][TD]Optional[/TD][TD]None, no dependencies[/TD][/TR]
+[TR][TD]Optional[/TD][TD]PlaceholderAPI[/TD][/TR]
 [TR][TD]Best tool[/TD][TD]Paper 1.17+: real break speed, else built in tool rules[/TD][/TR]
 [/TABLE]
 
@@ -179,6 +205,14 @@ Remove ChestSort and install InventoryTools1653. /sort works like before, a doub
 [B]Will it sort backpacks or menus of other plugins?[/B]
 
 No. Only real container blocks and the own ender chest are sorted.
+
+[B]Can /unload lose or duplicate items?[/B]
+
+No. Every stack is copied into the chests in one step, whatever does not fit stays in the same slot. Oversized stacks from other plugins stay in your inventory.
+
+[B]How do I report a bug?[/B]
+
+Run /invtools dump and send the link in our Discord. It uploads versions, the plugin list, config.yml, the language file and the plugin errors from the log, with passwords and IPs masked. No player data.
 
 
 

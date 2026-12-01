@@ -1,4 +1,4 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/hero.png?v=80aa68f4[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/hero.png?v=ed4e8bbf[/IMG][/CENTER]
 
 
 
@@ -26,7 +26,7 @@
 
 [CENTER][SIZE=5][B]Builds stay safe[/B][/SIZE][/CENTER]
 
-[CENTER]Only natural trees are felled. Logs placed by players are remembered and never cut, even when they touch a tree.[/CENTER]
+[CENTER]Only natural trees are felled. Logs placed by players are remembered and never cut. Build detection also protects log houses built before the install, WorldEdit pastes and villages that touch a tree.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/house.gif?v=1282de7b[/IMG][/CENTER]
 
@@ -70,8 +70,9 @@
 [*][B]Player toggle[/B]: every player switches TreeCap on or off with /treecap toggle, saved across restarts.
 [*][B]Triggers[/B]: require sneaking or standing, or start from leaves with a permission.
 [*][B]Tools[/B]: axes only, any item or your own list of materials.
-[*][B]Drops[/B]: logs straight into the inventory, overflow drops to the ground.
-[*][B]Leaves[/B]: break leaves instantly or let them decay fast after felling.
+[*][B]Drops[/B]: items land at the foot of the tree as full stacks, or straight into the inventory.
+[*][B]Leaves[/B]: break leaves instantly (neighbouring trees keep theirs) or let them decay fast after felling.
+[*][B]Stripped logs[/B]: stripped logs and wood blocks count as building blocks and are never felled.
 [*][B]Protection[/B]: WorldGuard 6 and 7, blocked worlds, tools never break.
 [*][B]Folia[/B]: every block is handled on the thread of its region.
 [*][B]Text[/B]: MiniMessage, legacy or both, 21 languages, config auto update.
@@ -190,7 +191,11 @@ limits:
 
 [B]Will players fell my log house when it touches a tree?[/B]
 
-No. Logs placed by players are remembered and skipped.
+No. Logs placed by players are remembered and skipped, and build detection also spots older builds and WorldEdit pastes.
+
+[B]Why was a tree not felled?[/B]
+
+Set general.debug to true and break it again: the console tells the reason.
 
 [B]Can I require sneaking?[/B]
 

@@ -34,7 +34,7 @@
 
 [CENTER][SIZE=5][B]Safe by design[/B][/SIZE][/CENTER]
 
-[CENTER]Every change shows what happens, needs a confirmation and makes a zip backup first. If the pack ever goes missing, the server stops without saving so no block is lost.[/CENTER]
+[CENTER]Every change shows what happens, needs a confirmation and makes a zip backup first. If the pack ever goes missing or gets disabled, it is written and turned on again and the server stops without saving, so no block is lost.[/CENTER]
 
 
 
@@ -66,6 +66,7 @@
 
 [LIST]
 [*][B]Rollback[/B]: reset to vanilla, cancel a change before the restart, zip backups of all affected worlds.
+[*][B]Multiverse[/B]: worlds loaded later are checked too, a world with a too small height is unloaded without saving.
 [*][B]Minecraft updates[/B]: the pack is rewritten for the new version. Offline repair with java -jar.
 [*][B]Conflicts[/B]: other data packs that change heights are detected and named.
 [*][B]Bedrock[/B]: Geyser players can not build outside the range their client can show.
@@ -97,10 +98,11 @@
 [TR][TD]/bh display [on|off][/TD][TD]Height display[/TD][TD]buildheight.display[/TD][/TR]
 [TR][TD]/bh unstuck[/TD][TD]Leave the nether roof[/TD][TD]buildheight.unstuck[/TD][/TR]
 [TR][TD]/bh height[/TD][TD]World heights and status[/TD][TD]buildheight.height[/TD][/TR]
-[TR][TD]/bh height set <dimension> <min-y> <top>[/TD][TD]New world height[/TD][TD]buildheight.height[/TD][/TR]
+[TR][TD]/bh height set <dimension> <min-y> <top> [terrain][/TD][TD]New world height, optional deep terrain[/TD][TD]buildheight.height[/TD][/TR]
 [TR][TD]/bh height preset <name>[/TD][TD]Use a preset[/TD][TD]buildheight.height[/TD][/TR]
 [TR][TD]/bh height reset <dimension|all>[/TD][TD]Back to vanilla[/TD][TD]buildheight.height[/TD][/TR]
 [TR][TD]/bh height terrain <on|off>[/TD][TD]Deep terrain for new chunks[/TD][TD]buildheight.height[/TD][/TR]
+[TR][TD]/bh height cancel[/TD][TD]Drop or undo a change before the restart[/TD][TD]buildheight.height[/TD][/TR]
 [TR][TD]/bh confirm[/TD][TD]Confirm a height change[/TD][TD]buildheight.height[/TD][/TR]
 [TR][TD]/bh backup[/TD][TD]Back up all worlds now[/TD][TD]buildheight.backup[/TD][/TR]
 [TR][TD]/bh setup[/TD][TD]Setup assistant[/TD][TD]buildheight.setup[/TD][/TR]

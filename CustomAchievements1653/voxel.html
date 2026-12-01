@@ -32,7 +32,7 @@
 <div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/CustomAchievements1653/img/top.gif?v=dce92a27" style="max-width:100%" /></div>
 <br />
 <p style="text-align:center;font-size:18px"><strong>And more</strong></p>
-<ul><li><strong>Player menu</strong>: /ca gui lists every advancement with progress.</li><li><strong>Item submission</strong>: SUBMIT_ITEM advancements take items with /ca submit.</li><li><strong>Notifications</strong>: toast, BossBar, action bar, title and chat, each with its own settings.</li><li><strong>Tracking filters</strong>: no progress in chosen worlds or game modes.</li><li><strong>Storage</strong>: SQLite or MySQL, auto save in a set interval.</li><li><strong>Startup check</strong>: unknown triggers and materials are reported in the console.</li><li><strong>Folia</strong>: region aware scheduling.</li><li><strong>Text</strong>: MiniMessage and legacy colors, 21 languages, config auto update.</li></ul>
+<ul><li><strong>Player menu</strong>: /ca gui lists every advancement with progress.</li><li><strong>Item submission</strong>: SUBMIT_ITEM advancements take items with /ca submit.</li><li><strong>Notifications</strong>: toast, BossBar, action bar, title and chat, each with its own settings.</li><li><strong>Tracking filters</strong>: no progress in chosen worlds or game modes.</li><li><strong>Anti exploit</strong>: placed blocks, own drops, repeated player kills, rejoins and AFK farms earn nothing. Every protection can be switched off.</li><li><strong>Storage</strong>: SQLite or MySQL, auto save in a set interval.</li><li><strong>Networks</strong>: one MySQL database for Velocity or BungeeCord, no double rewards on a server switch.</li><li><strong>Startup check</strong>: unknown triggers and materials are reported in the console.</li><li><strong>Folia</strong>: region aware scheduling.</li><li><strong>Text</strong>: MiniMessage and legacy colors, 21 languages, config auto update.</li></ul>
 <br />
 <div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/CustomAchievements1653/img/sec_setup.png?v=be926dd3" style="max-width:100%" /></div>
 <ul><li>Put CustomAchievements1653.jar into your plugins folder and restart the server.</li><li>Look at the examples in advancements.yml or open /ca admin.</li><li>Optional: install Vault for money rewards and PlaceholderAPI for placeholders.</li><li>Adjust config.yml and the language file, then run /ca reload.</li></ul>
@@ -77,6 +77,8 @@
 <p style="">No. The plugin uses the normal advancement screen of the game.</p>
 <p style=""><strong>Can I keep the vanilla advancements?</strong></p>
 <p style="">Yes. Your own advancements appear as extra tabs next to them.</p>
+<p style=""><strong>Can players farm achievements?</strong></p>
+<p style="">Placing and breaking the same block, dropping and picking up items, killing the same player again, rejoining and AFK farms earn nothing. See anti-exploit in config.yml.</p>
 <p style=""><strong>How do I report a bug?</strong></p>
 <p style="">Run /ca dump and send the link in our Discord.</p>
 <br />

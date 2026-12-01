@@ -12,7 +12,7 @@
 <div style="text-align:center"><img src="img/fell.gif" style="max-width:100%" /></div>
 <br />
 <p style="text-align:center;font-size:18px"><strong>Builds stay safe</strong></p>
-<p style="text-align:center">Only natural trees are felled. Logs placed by players are remembered and never cut, even when they touch a tree.</p>
+<p style="text-align:center">Only natural trees are felled. Logs placed by players are remembered and never cut. Build detection also protects log houses built before the install, WorldEdit pastes and villages that touch a tree.</p>
 <div style="text-align:center"><img src="img/house.gif" style="max-width:100%" /></div>
 <br />
 <p style="text-align:center;font-size:18px"><strong>Auto replant</strong></p>
@@ -32,7 +32,7 @@
 <div style="text-align:center"><img src="img/animation.gif" style="max-width:100%" /></div>
 <br />
 <p style="text-align:center;font-size:18px"><strong>And more</strong></p>
-<ul><li><strong>Player toggle</strong>: every player switches TreeCap on or off with /treecap toggle, saved across restarts.</li><li><strong>Triggers</strong>: require sneaking or standing, or start from leaves with a permission.</li><li><strong>Tools</strong>: axes only, any item or your own list of materials.</li><li><strong>Drops</strong>: logs straight into the inventory, overflow drops to the ground.</li><li><strong>Leaves</strong>: break leaves instantly or let them decay fast after felling.</li><li><strong>Protection</strong>: WorldGuard 6 and 7, blocked worlds, tools never break.</li><li><strong>Folia</strong>: every block is handled on the thread of its region.</li><li><strong>Text</strong>: MiniMessage, legacy or both, 21 languages, config auto update.</li></ul>
+<ul><li><strong>Player toggle</strong>: every player switches TreeCap on or off with /treecap toggle, saved across restarts.</li><li><strong>Triggers</strong>: require sneaking or standing, or start from leaves with a permission.</li><li><strong>Tools</strong>: axes only, any item or your own list of materials.</li><li><strong>Drops</strong>: items land at the foot of the tree as full stacks, or straight into the inventory.</li><li><strong>Leaves</strong>: break leaves instantly (neighbouring trees keep theirs) or let them decay fast after felling.</li><li><strong>Stripped logs</strong>: stripped logs and wood blocks count as building blocks and are never felled.</li><li><strong>Protection</strong>: WorldGuard 6 and 7, blocked worlds, tools never break.</li><li><strong>Folia</strong>: every block is handled on the thread of its region.</li><li><strong>Text</strong>: MiniMessage, legacy or both, 21 languages, config auto update.</li></ul>
 <br />
 <div style="text-align:center"><img src="img/sec_setup.png" style="max-width:100%" /></div>
 <ul><li>Put TreeCapitator1653.jar into your plugins folder and restart the server.</li><li>Take an axe and break the bottom log of a tree.</li><li>Optional: switch on the enchantment or the recipe in config.yml.</li><li>Adjust config.yml and the language file, then run /treecap reload.</li></ul>
@@ -73,7 +73,9 @@ limits:
 <br />
 <div style="text-align:center"><img src="img/sec_faq.png" style="max-width:100%" /></div>
 <p style=""><strong>Will players fell my log house when it touches a tree?</strong></p>
-<p style="">No. Logs placed by players are remembered and skipped.</p>
+<p style="">No. Logs placed by players are remembered and skipped, and build detection also spots older builds and WorldEdit pastes.</p>
+<p style=""><strong>Why was a tree not felled?</strong></p>
+<p style="">Set general.debug to true and break it again: the console tells the reason.</p>
 <p style=""><strong>Can I require sneaking?</strong></p>
 <p style="">Yes. Set trigger.sneak-mode to REQUIRE_SNEAK.</p>
 <p style=""><strong>How do I report a bug?</strong></p>

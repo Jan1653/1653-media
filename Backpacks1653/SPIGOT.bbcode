@@ -70,7 +70,8 @@
 [*][B]Networks[/B]: MySQL or Redis with a cross server lock, a server switch waits until the old server saved.
 [*][B]Shortcut item[/B]: an item in a fixed slot that opens the virtual backpack.
 [*][B]Death[/B]: drop the item, drop the contents, keep or destroy, keep on death per permission.
-[*][B]Item filter[/B]: blacklist or whitelist, block shulker boxes, bundles and backpacks inside backpacks.
+[*][B]Item filter[/B]: blacklist or whitelist, block shulker boxes, bundles and backpacks inside backpacks (also hidden in a bundle or shulker box).
+[*][B]Dupe safe[/B]: one live inventory per page for all viewers, saves while open, backpack heads can not be placed as blocks.
 [*][B]Restrictions[/B]: disabled worlds, blocked game modes, open cooldown and combat block.
 [*][B]Extras[/B]: link backpack items to share storage, combine a backpack with a chestplate in the anvil.
 [*][B]Free on join[/B]: give the backpack on the first or on every join.
@@ -98,6 +99,7 @@
 [TR][TD]/backpack shortcut [remove][/TD][TD]Get or remove the shortcut item[/TD][TD]backpacks1653.use[/TD][/TR]
 [TR][TD]/backpack private [on|off][/TD][TD]Make your backpack private or public[/TD][TD]backpacks1653.private.toggle[/TD][/TR]
 [TR][TD]/backpack sort[/TD][TD]Sort your backpack[/TD][TD]backpacks1653.sort[/TD][/TR]
+[TR][TD]/backpack help[/TD][TD]The commands you may use[/TD][TD]-[/TD][/TR]
 [TR][TD]/bpadmin view <player> [page][/TD][TD]Look into a backpack[/TD][TD]backpacks1653.admin.view[/TD][/TR]
 [TR][TD]/bpadmin edit <player> [page][/TD][TD]Edit a backpack[/TD][TD]backpacks1653.admin.edit[/TD][/TR]
 [TR][TD]/bpadmin give <player>[/TD][TD]Give a backpack item[/TD][TD]backpacks1653.admin.give[/TD][/TR]
@@ -197,6 +199,10 @@ database:
 [B]Can items get lost on a server switch?[/B]
 
 No. With MySQL or Redis the new server waits until the old one has saved the backpack.
+
+[B]Can players duplicate items with backpacks?[/B]
+
+No. Items only reference their backpack, everyone who opens the same page shares one live inventory, open backpacks are saved together with the world, and death, server switch and restore are handled without second copies.
 
 [B]Can I change the recipe?[/B]
 

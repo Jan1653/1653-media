@@ -2,7 +2,7 @@
 
 
 
-[CENTER][SIZE=4]Stop lag machines without stopping creativity. Every plot gets a redstone budget per second, and only the plot that goes over it is paused.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Stop lag machines without stopping creativity. This PlotSquared addon is a redstone limiter and anti lag tool: every plot gets a redstone budget per second, piston clocks and flying machines included, and only the plot that goes over it is paused.[/SIZE][/CENTER]
 
 [CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3 and PlotSquared legacy up to v7.[/SIZE][/CENTER]
 
@@ -61,7 +61,9 @@
 [LIST]
 [*][B]Merged plots[/B]: the budget grows with the plot size, up to a set factor.
 [*][B]Hard cap[/B]: a lock never lasts longer than the configured time.
-[*][B]Pistons[/B]: optionally stop pistons on locked plots.
+[*][B]Pistons[/B]: piston clocks and flying machines are measured per pushed block and stopped on locked and empty plots.
+[*][B]No loopholes[/B]: merging or unlinking plots never lifts a lock, deleted plots leave no data behind.
+[*][B]Warning[/B]: an action bar warning shortly before the limit is reached.
 [*][B]Alerts[/B]: notify staff and log every lock to the console.
 [*][B]Worlds[/B]: limit the plugin to chosen plot worlds.
 [*][B]Restart[/B]: clocks run on by themselves after a lock and when someone steps back onto an empty plot.
@@ -133,6 +135,7 @@ Aliases: /pr1653
 baseLimit: 2000
 maxMergeScale: 10
 disableDurationSeconds: 60
+pistonLoad: 3
 boost:
   enabled: true
   durationHours: 24
@@ -144,7 +147,8 @@ restart:
   afterEmptyPlot: true
 lock:
   allowLevers: true
-  blockPistons: false
+  blockPistons: true
+  warnAtPercent: 90
   notifyStaff: false
 bossbar:
   thresholds:
@@ -188,6 +192,10 @@ No. Clocks run on by themselves when the lock ends. Flip off the part that cause
 [B]Which placeholders are there?[/B]
 
 Load, limit, status, lock time, hoppers, boost and a top list, all under %plotredstone_...%. The full table is in the README.
+
+[B]Can players dodge a lock with pistons or by merging plots?[/B]
+
+No. Piston moves are measured and stopped during a lock, and a merged or unlinked plot keeps the lock until it ends.
 
 [B]How do I report a bug?[/B]
 

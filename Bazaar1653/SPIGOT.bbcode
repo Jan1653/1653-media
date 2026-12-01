@@ -73,7 +73,9 @@
 [*][B]Limits[/B]: open orders and order size per permission, cooldown, order expiry with return, price limits per item.
 [*][B]Any item mode[/B]: also trade enchanted gear and custom items, matched exactly with all NBT and components.
 [*][B]Input[/B]: dialog window on 1.21.6+, Bedrock forms with Floodgate, chat everywhere else.
-[*][B]Notifications[/B]: sale messages on every server and a summary on join, trade history and top traders.
+[*][B]Notifications[/B]: sale messages with sound on every server, a summary on join, /bz notify to switch them off, trade history and top traders.
+[*][B]Price history[/B]: 7 day chart, recent trades of every item, trend in /bz price.
+[*][B]Search[/B]: find items by any word of the name, one match opens the item directly.
 [*][B]Staff tools[/B]: remove orders, block items, pause the whole market, statistics, daily log files.
 [*][B]Menus[/B]: items can not be taken out (shift, number keys, F, double click, drag).
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
@@ -107,6 +109,7 @@
 [TR][TD]/bz price [item][/TD][TD]Prices in chat[/TD][TD]bazaar.price[/TD][/TR]
 [TR][TD]/bz history[/TD][TD]Own trades[/TD][TD]bazaar.history[/TD][/TR]
 [TR][TD]/bz top[/TD][TD]Top traders[/TD][TD]bazaar.top[/TD][/TR]
+[TR][TD]/bz notify [on|off][/TD][TD]Own sale and purchase messages on or off[/TD][TD]bazaar.notify[/TD][/TR]
 [TR][TD]/bz admin <remove|cancelall|orders|history|block|unblock|freeze|additem|stats>[/TD][TD]Staff tools[/TD][TD]bazaar.admin.*[/TD][/TR]
 [TR][TD]/bz reload[/TD][TD]Reload config, language and items[/TD][TD]bazaar.reload[/TD][/TR]
 [TR][TD]/bz dump[/TD][TD]Diagnosis link for bug reports[/TD][TD]bazaar.dump[/TD][/TR]
@@ -140,6 +143,7 @@ Aliases: /bazaar, /market
 [TR][TD]%bazaar_orders% / %bazaar_orders_limit%[/TD][TD]Own open orders and limit[/TD][/TR]
 [TR][TD]%bazaar_collect_money% / %bazaar_collect_items%[/TD][TD]Waiting in the collection box[/TD][/TR]
 [TR][TD]%bazaar_earned% / %bazaar_trades%[/TD][TD]Own statistics[/TD][/TR]
+[TR][TD]%bazaar_notify%[/TD][TD]Own sale messages on or off[/TD][/TR]
 [TR][TD]%bazaar_top_<n>_name% / %bazaar_top_<n>_value%[/TD][TD]Top traders[/TD][/TR]
 [/TABLE]
 

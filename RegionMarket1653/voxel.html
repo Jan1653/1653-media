@@ -32,7 +32,7 @@
 <div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/import.gif?v=652a5629" style="max-width:100%" /></div>
 <br />
 <p style="text-align:center;font-size:18px"><strong>And more</strong></p>
-<ul><li><strong>Members</strong>: add friends to a region, synced to WorldGuard and PlotSquared.</li><li><strong>Limits</strong>: per permission group and per region group, total, rent and buy.</li><li><strong>Reminders</strong>: chat and title before a rent runs out, warning on login.</li><li><strong>Inactivity</strong>: free regions of players who were offline too long.</li><li><strong>Economy</strong>: Vault, or a plain item like emeralds without Vault. Automatic extension with Vault.</li><li><strong>Safe</strong>: confirmation bound to the shown price, no double buying, refunds capped by the price paid.</li><li><strong>Storage</strong>: YAML or SQLite, crash safe, transaction log with rotation.</li><li><strong>Text</strong>: MiniMessage and legacy colors, 21 languages, config auto update.</li></ul>
+<ul><li><strong>Members</strong>: add friends to a region, synced to WorldGuard and PlotSquared.</li><li><strong>Limits</strong>: per permission group and per region group, total, rent and buy.</li><li><strong>Reminders</strong>: chat and title before a rent runs out, warning on login.</li><li><strong>Inactivity</strong>: free regions of players who were offline too long.</li><li><strong>Offline messages</strong>: owners who were offline learn on their next join that a rent ran out, a region was sold or taken back.</li><li><strong>Economy</strong>: Vault, or a plain item like emeralds without Vault. Automatic extension with Vault.</li><li><strong>Safe</strong>: confirmation bound to the shown price, no double buying, refunds capped by the price paid.</li><li><strong>Storage</strong>: YAML or SQLite, crash safe, transaction log with rotation. WorldGuard owners are checked after a crash, signs refresh when their chunk loads.</li><li><strong>Text</strong>: MiniMessage and legacy colors, 21 languages, config auto update.</li></ul>
 <br />
 <div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/sec_setup.png?v=be926dd3" style="max-width:100%" /></div>
 <ul><li>Put RegionMarket1653.jar into your plugins folder and restart the server.</li><li>Optional: install Vault with an economy plugin, WorldGuard or PlotSquared.</li><li>Place a sign: [rent] or [buy], region name, price, period (for example 1d).</li><li>Adjust config.yml and the language file, then run /rm reload.</li></ul>
@@ -62,6 +62,7 @@ buy:
   allow-resell: true
 expiry:
   reminders: [3d, 1d, 1h, 10m]
+  offline-notices: true   # messages for offline owners on their next join
 inactivity:
   enabled: false
   rent-days: 14
@@ -77,6 +78,8 @@ reset:
 <p style="">Keep AreaShop installed, run /rm import areashop and check the report. Its files are only read. Then remove AreaShop.</p>
 <p style=""><strong>Do I need Vault?</strong></p>
 <p style="">No. Players can pay with an item like emeralds, and free regions always work.</p>
+<p style=""><strong>What if the economy plugin fails?</strong></p>
+<p style="">Nothing is taken without success. A failed payout is logged as PAYOUT_FAILED with player and amount, and the player is told.</p>
 <p style=""><strong>How do I report a bug?</strong></p>
 <p style="">Run /rm dump and send the link in our Discord.</p>
 <br />

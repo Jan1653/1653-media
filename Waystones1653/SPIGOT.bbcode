@@ -69,11 +69,16 @@
 [LIST]
 [*][B]Protection[/B]: only the owner or admins can break a waystone. Safe against explosions, pistons, fire and mobs. No duplication.
 [*][B]Fair payments[/B]: the cost is taken right before the teleport and refunded if it fails.
+[*][B]Safe teleports[/B]: no landing in lava, walls, holes, portals or water plants. Portals or world changes during the warmup cancel it.
+[*][B]PlaceholderAPI[/B]: own placeholders (nearest waystone, cooldown, top owners ...) and placeholders of other plugins in every message.
+[*][B]Messages[/B]: every message as chat, action bar, title or sound.
+[*][B]Bug reports[/B]: /waystones dump uploads a diagnosis and gives you a link.
+[*][B]Developers[/B]: API with events for create, discover, teleport and remove.
 [*][B]Worlds[/B]: allow or deny travel between worlds, world blacklist, optional travel only from a waystone.
 [*][B]Limits[/B]: waystone limit per permission and a minimum distance between waystones.
 [*][B]Menus[/B]: items can not be taken out (shift, number keys, F, double click, drag).
 [*][B]Folia[/B]: region and entity schedulers, async teleports.
-[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, versioned config update with backups.
 [*][B]Storage[/B]: crash safe, no half written files.
 [/LIST]
 
@@ -101,8 +106,10 @@
 [TR][TD]/waystones share <waystone> <player>[/TD][TD]Give a player access[/TD][TD]waystones1653.share[/TD][/TR]
 [TR][TD]/waystones unshare <waystone> <player>[/TD][TD]Remove access[/TD][TD]waystones1653.share[/TD][/TR]
 [TR][TD]/waystones give [player] [amount][/TD][TD]Give waystone items[/TD][TD]waystones1653.admin.give[/TD][/TR]
-[TR][TD]/waystones admin <list|tp|delete|rename>[/TD][TD]Admin tools[/TD][TD]waystones1653.admin.*[/TD][/TR]
+[TR][TD]/waystones admin <list|tp|delete|rename>[/TD][TD]Admin tools, tp also for another player[/TD][TD]waystones1653.admin.*[/TD][/TR]
 [TR][TD]/waystones reload[/TD][TD]Reload config and language[/TD][TD]waystones1653.reload[/TD][/TR]
+[TR][TD]/waystones version[/TD][TD]Version and status[/TD][TD]waystones1653.version[/TD][/TR]
+[TR][TD]/waystones dump[/TD][TD]Upload a diagnosis for bug reports[/TD][TD]waystones1653.dump[/TD][/TR]
 [TR][TD]/waypoint[/TD][TD]Waypoint menu[/TD][TD]waystones1653.waypoint.list[/TD][/TR]
 [TR][TD]/waypoint <set|del|tp> <name>[/TD][TD]Manage your waypoints[/TD][TD]waystones1653.waypoint.*[/TD][/TR]
 [/TABLE]
@@ -123,6 +130,7 @@ Aliases: /waystone, /ws, /waypoints, /wp
 [TR][TD]waystones1653.admin.break[/TD][TD]Break waystones of other players[/TD][TD]op[/TD][/TR]
 [TR][TD]waystones1653.bypass.cost / warmup / cooldown[/TD][TD]Bypass costs and timers[/TD][TD]op[/TD][/TR]
 [TR][TD]waystones1653.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[TR][TD]waystones1653.dump[/TD][TD]Bug report dump[/TD][TD]op[/TD][/TR]
 [/TABLE]
 
 
@@ -134,8 +142,11 @@ Aliases: /waystone, /ws, /waypoints, /wp
 [TR][TD]%waystones1653_discovered%[/TD][TD]Waystones in the player list[/TD][/TR]
 [TR][TD]%waystones1653_owned% / _owned_limit%[/TD][TD]Owned waystones and limit[/TD][/TR]
 [TR][TD]%waystones1653_waypoints% / _waypoints_limit%[/TD][TD]Waypoints and limit[/TD][/TR]
-[TR][TD]%waystones1653_cooldown%[/TD][TD]Seconds until the next teleport[/TD][/TR]
-[TR][TD]%waystones1653_total%[/TD][TD]All waystones on the server[/TD][/TR]
+[TR][TD]%waystones1653_cooldown% / _cooldown_formatted%[/TD][TD]Time until the next teleport[/TD][/TR]
+[TR][TD]%waystones1653_nearest% / _nearest_distance%[/TD][TD]Nearest known waystone and its distance[/TD][/TR]
+[TR][TD]%waystones1653_teleporting%[/TD][TD]true while a teleport runs[/TD][/TR]
+[TR][TD]%waystones1653_total% / _public% / _private% / _global%[/TD][TD]Waystones on the server[/TD][/TR]
+[TR][TD]%waystones1653_top_<n>_name% / _top_<n>_value%[/TD][TD]Players with the most waystones[/TD][/TR]
 [/TABLE]
 
 
@@ -190,6 +201,14 @@ No. Everything is vanilla.
 [B]Can I change the recipe?[/B]
 
 Yes. Shape and ingredients are in config.yml.
+
+[B]How do I report a bug?[/B]
+
+Run /waystones dump and send the link in our Discord.
+
+[B]Can the warmup message go to the action bar?[/B]
+
+Yes. Put [actionbar] in front of the text in your language file.
 
 
 

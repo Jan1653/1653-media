@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>PlotRedstone1653 preview</title><body style="background:#e3e6ef;margin:0;font-family:Segoe UI,Arial,sans-serif;font-size:13px;color:#141414"><div style="width:720px;margin:20px auto;background:#fff;padding:20px 24px;border:1px solid #d7d7d7"><div style="text-align:center"><img src="img/hero.png" style="max-width:100%" /></div>
 <br />
-<p style="text-align:center;font-size:16px">Stop lag machines without stopping creativity. Every plot gets a redstone budget per second, and only the plot that goes over it is paused.</p>
+<p style="text-align:center;font-size:16px">Stop lag machines without stopping creativity. This PlotSquared addon is a redstone limiter and anti lag tool: every plot gets a redstone budget per second, piston clocks and flying machines included, and only the plot that goes over it is paused.</p>
 <p style="text-align:center;font-size:16px">One jar for every version from 1.8.8 to 26.3 and PlotSquared legacy up to v7.</p>
 <br />
 <div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="img/btn_discord.png" style="max-width:45%" /></a></div>
@@ -28,7 +28,7 @@
 <div style="text-align:center"><img src="img/staff.gif" style="max-width:100%" /></div>
 <br />
 <p style="text-align:center;font-size:18px"><strong>And more</strong></p>
-<ul><li><strong>Merged plots</strong>: the budget grows with the plot size, up to a set factor.</li><li><strong>Hard cap</strong>: a lock never lasts longer than the configured time.</li><li><strong>Pistons</strong>: optionally stop pistons on locked plots.</li><li><strong>Alerts</strong>: notify staff and log every lock to the console.</li><li><strong>Worlds</strong>: limit the plugin to chosen plot worlds.</li><li><strong>Restart</strong>: clocks run on by themselves after a lock and when someone steps back onto an empty plot.</li><li><strong>Levers</strong>: still work on a locked plot, so the part that caused the lock can be switched off.</li><li><strong>PlaceholderAPI</strong>: load, limit, lock, boost and top list placeholders, and placeholders of other plugins in every message.</li><li><strong>Messages</strong>: every text can go to chat, action bar or title, play a sound, or be switched off.</li><li><strong>Diagnostics</strong>: status, inspect, a live debug view and /plotredstone dump for bug reports.</li><li><strong>Developers</strong>: API with lock and unlock events.</li><li><strong>Folia</strong>: ready, needs a PlotSquared build that runs on Folia.</li><li><strong>Text</strong>: MiniMessage and legacy colors, 21 languages, versioned config migration with backups.</li></ul>
+<ul><li><strong>Merged plots</strong>: the budget grows with the plot size, up to a set factor.</li><li><strong>Hard cap</strong>: a lock never lasts longer than the configured time.</li><li><strong>Pistons</strong>: piston clocks and flying machines are measured per pushed block and stopped on locked and empty plots.</li><li><strong>No loopholes</strong>: merging or unlinking plots never lifts a lock, deleted plots leave no data behind.</li><li><strong>Warning</strong>: an action bar warning shortly before the limit is reached.</li><li><strong>Alerts</strong>: notify staff and log every lock to the console.</li><li><strong>Worlds</strong>: limit the plugin to chosen plot worlds.</li><li><strong>Restart</strong>: clocks run on by themselves after a lock and when someone steps back onto an empty plot.</li><li><strong>Levers</strong>: still work on a locked plot, so the part that caused the lock can be switched off.</li><li><strong>PlaceholderAPI</strong>: load, limit, lock, boost and top list placeholders, and placeholders of other plugins in every message.</li><li><strong>Messages</strong>: every text can go to chat, action bar or title, play a sound, or be switched off.</li><li><strong>Diagnostics</strong>: status, inspect, a live debug view and /plotredstone dump for bug reports.</li><li><strong>Developers</strong>: API with lock and unlock events.</li><li><strong>Folia</strong>: ready, needs a PlotSquared build that runs on Folia.</li><li><strong>Text</strong>: MiniMessage and legacy colors, 21 languages, versioned config migration with backups.</li></ul>
 <br />
 <div style="text-align:center"><img src="img/sec_setup.png" style="max-width:100%" /></div>
 <ul><li>Install the PlotSquared version that fits your server.</li><li>Put PlotRedstone1653.jar into your plugins folder and restart the server.</li><li>Give players plotredstone.boost if they may boost their plot.</li><li>Adjust config.yml and the language file, then run /plotredstone reload.</li></ul>
@@ -44,6 +44,7 @@
 <details><summary>Spoiler: config.yml (short)</summary><pre>baseLimit: 2000
 maxMergeScale: 10
 disableDurationSeconds: 60
+pistonLoad: 3
 boost:
   enabled: true
   durationHours: 24
@@ -55,7 +56,8 @@ restart:
   afterEmptyPlot: true
 lock:
   allowLevers: true
-  blockPistons: false
+  blockPistons: true
+  warnAtPercent: 90
   notifyStaff: false
 bossbar:
   thresholds:
@@ -77,6 +79,8 @@ hopperLimit:
 <p style="">No. Clocks run on by themselves when the lock ends. Flip off the part that caused the lock during the lock, the rest keeps running.</p>
 <p style=""><strong>Which placeholders are there?</strong></p>
 <p style="">Load, limit, status, lock time, hoppers, boost and a top list, all under %plotredstone_...%. The full table is in the README.</p>
+<p style=""><strong>Can players dodge a lock with pistons or by merging plots?</strong></p>
+<p style="">No. Piston moves are measured and stopped during a lock, and a merged or unlinked plot keeps the lock until it ends.</p>
 <p style=""><strong>How do I report a bug?</strong></p>
 <p style="">Run /plotredstone dump and send the link in our Discord.</p>
 <br />

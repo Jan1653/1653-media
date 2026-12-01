@@ -2,9 +2,9 @@
 
 
 
-[CENTER][SIZE=4]Welcome new players in style. Titles, messages, fireworks, a starter kit and a spawn point, and rewards for everyone who says hello.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Welcome new players in style. Titles, join messages, fireworks, a starter kit and a spawn point, newbie protection and rewards for everyone who says hello. A first join plugin that gives the kit exactly once: after a rejoin, a crash, on every server of a Velocity or BungeeCord network and against alt accounts.[/SIZE][/CENTER]
 
-[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3. No dependencies, every feature can be switched off.[/SIZE][/CENTER]
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3. Works on plain Spigot, PlaceholderAPI optional, every feature can be switched off.[/SIZE][/CENTER]
 
 
 
@@ -50,7 +50,7 @@
 
 [CENTER][SIZE=5][B]New player protection[/B][/SIZE][/CENTER]
 
-[CENTER]No damage and no hunger for the first minutes, the timer survives a restart.[/CENTER]
+[CENTER]No damage and no hunger for the first minutes, the timer survives a restart. Protected players can not hurt others, also not with potions, pets, fire or TNT. /np unprotect ends it early.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/protect.gif?v=75c6eb4c[/IMG][/CENTER]
 
@@ -73,7 +73,9 @@
 [*][B]Join commands[/B]: console commands on join, for example items or XP.
 [*][B]MOTD[/B]: a message for every player on every join.
 [*][B]Vanish[/B]: no welcome for vanished players.
-[*][B]Crash safe[/B]: the first join is stored safely, rewards are never given twice.
+[*][B]Crash safe[/B]: the first join is stored safely, rewards are never given twice. Lost player data? The kit and spawn come back.
+[*][B]Network mode[/B]: Velocity and BungeeCord servers share a folder, a player is new only once for the whole network.
+[*][B]Alt account limit[/B]: starter kit and join commands only for the first accounts per IP, IPs saved as hashes only.
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
 [/LIST]
 
@@ -100,6 +102,7 @@
 [TR][TD]/newplayer1653 help[/TD][TD]Help[/TD][TD]newplayer1653.admin[/TD][/TR]
 [TR][TD]/newplayer1653 reload[/TD][TD]Reload config and language[/TD][TD]newplayer1653.admin[/TD][/TR]
 [TR][TD]/newplayer1653 dump[/TD][TD]Upload a diagnostic report, link for support[/TD][TD]newplayer1653.dump[/TD][/TR]
+[TR][TD]/newplayer1653 unprotect [player][/TD][TD]End the own protection (or of a player)[/TD][TD]newplayer1653.unprotect[/TD][/TR]
 [/TABLE]
 
 Aliases: /np1653, /np
@@ -111,6 +114,9 @@ Aliases: /np1653, /np
 [TABLE]
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
 [TR][TD]newplayer1653.welcomereward[/TD][TD]Get the reward for greeting[/TD][TD]true[/TD][/TR]
+[TR][TD]newplayer1653.unprotect[/TD][TD]End the own new player protection[/TD][TD]true[/TD][/TR]
+[TR][TD]newplayer1653.unprotect.others[/TD][TD]End the protection of other players[/TD][TD]op[/TD][/TR]
+[TR][TD]newplayer1653.bypass.altlimit[/TD][TD]Not limited by alt-limit[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.admin[/TD][TD]Admin commands, includes setspawn and test[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.setspawn[/TD][TD]Set the spawn[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.test[/TD][TD]Preview the first join[/TD][TD]op[/TD][/TR]
@@ -192,6 +198,14 @@ No. /np test plays the whole first join on you or another player.
 [B]Do old players get the welcome again?[/B]
 
 No. Features set to first join only run once per player, also after a crash.
+
+[B]Do players get the starter kit on every server of my network?[/B]
+
+Not with the network mode: point all servers to the same shared folder and a player is new only once.
+
+[B]Can players farm the starter kit with alt accounts?[/B]
+
+Set alt-limit.max-per-ip, then only the first accounts per connection get the kit and the join commands.
 
 [B]How do I report a bug?[/B]
 

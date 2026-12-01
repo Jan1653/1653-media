@@ -34,7 +34,7 @@
 
 [CENTER][SIZE=5][B]No dupes, no lost punishments[/B][/SIZE][/CENTER]
 
-[CENTER]Rejoin or death, never both. Items drop only after the punishment is saved. A crash or restart while the stand-in stands is punished at the next join.[/CENTER]
+[CENTER]Rejoin or death, never both. Items drop only after the punishment is saved. A crash or restart while the stand-in stands is punished at the next join. Graves plugins never get the copies the stand-in wears.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/rejoin.gif?v=e9a8dcad[/IMG][/CENTER]
 
@@ -78,12 +78,13 @@
 [*][B]Punishments[/B]: NPC, instant death or none, plus console commands at logout and next join, Vault money (to the enemy), lightning, broadcast and escalation for repeat loggers.
 [*][B]Fair exemptions[/B]: admin kicks and server stops are not punished, anti cheat kicks are. Timeouts optional.
 [*][B]Kill credit[/B]: a tagged player who jumps into lava or uses /kill gives the kill to his last enemy.
+[*][B]Tough stand-ins[/B]: no trading, shearing or leash on them; a clear lag plugin that removes one makes it come back.
 [*][B]PvE[/B]: optional tag in fights against mobs, with a mob list.
 [*][B]Storage[/B]: SQLite, YAML or MySQL/MariaDB, crash safe, export and restore, monthly log files.
 [*][B]PlaceholderAPI[/B]: combat time, enemy, stats and top lists, placeholders of other plugins in all texts.
 [*][B]Developers[/B]: API and events for tag, untag, combat log, NPC death and PvP toggle.
 [*][B]Folia[/B]: region and entity schedulers.
-[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update. Every message as chat, action bar, boss bar, title or sound.
 [/LIST]
 
 
@@ -147,6 +148,7 @@ Aliases: /cl, /combat, /ct, /combattag, /togglepvp
 [TR][TD]%combatlog_streak% / _best_streak%[/TD][TD]Kill streaks[/TD][/TR]
 [TR][TD]%combatlog_newbie_time_left%[/TD][TD]Newbie protection left[/TD][/TR]
 [TR][TD]%combatlog_pvp%[/TD][TD]PvP toggle state[/TD][/TR]
+[TR][TD]%combatlog_has_npc% / _npc_time_left%[/TD][TD]Stand-in standing and its seconds left[/TD][/TR]
 [TR][TD]%combatlog_cooldown_<item>%[/TD][TD]Item cooldown in seconds[/TD][/TR]
 [TR][TD]%combatlog_top_<stat>_<n>_name% / _value%[/TD][TD]Top lists[/TD][/TR]
 [/TABLE]
@@ -213,6 +215,10 @@ No. The stand-in either despawns at rejoin or dies, never both, and items drop o
 [B]What happens if the server crashes?[/B]
 
 The stand-in is stored before it matters. At the next join the player dies (npc.on-restart: KILL) or nothing happens (SPARE).
+
+[B]Does it work with graves or HuskSync?[/B]
+
+Yes. The stand-in dies with an empty inventory, only its loot drops. For HuskSync set network.inventory-synced and use Redis.
 
 [B]Are kicks punished?[/B]
 

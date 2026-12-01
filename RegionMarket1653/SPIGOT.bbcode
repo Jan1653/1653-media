@@ -71,9 +71,10 @@
 [*][B]Limits[/B]: per permission group and per region group, total, rent and buy.
 [*][B]Reminders[/B]: chat and title before a rent runs out, warning on login.
 [*][B]Inactivity[/B]: free regions of players who were offline too long.
+[*][B]Offline messages[/B]: owners who were offline learn on their next join that a rent ran out, a region was sold or taken back.
 [*][B]Economy[/B]: Vault, or a plain item like emeralds without Vault. Automatic extension with Vault.
 [*][B]Safe[/B]: confirmation bound to the shown price, no double buying, refunds capped by the price paid.
-[*][B]Storage[/B]: YAML or SQLite, crash safe, transaction log with rotation.
+[*][B]Storage[/B]: YAML or SQLite, crash safe, transaction log with rotation. WorldGuard owners are checked after a crash, signs refresh when their chunk loads.
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
 [/LIST]
 
@@ -171,6 +172,7 @@ buy:
   allow-resell: true
 expiry:
   reminders: [3d, 1d, 1h, 10m]
+  offline-notices: true   # messages for offline owners on their next join
 inactivity:
   enabled: false
   rent-days: 14
@@ -204,6 +206,10 @@ Keep AreaShop installed, run /rm import areashop and check the report. Its files
 [B]Do I need Vault?[/B]
 
 No. Players can pay with an item like emeralds, and free regions always work.
+
+[B]What if the economy plugin fails?[/B]
+
+Nothing is taken without success. A failed payout is logged as PAYOUT_FAILED with player and amount, and the player is told.
 
 [B]How do I report a bug?[/B]
 

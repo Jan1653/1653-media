@@ -2,7 +2,7 @@
 
 
 
-[CENTER][SIZE=4]Give every plot a welcome. Players set a title and subtitle for their plot, and everyone who walks in sees it on screen.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Give every plot a welcome. Players set a title and subtitle for their plot, and everyone who walks in sees it on screen. A PlotSquared addon for plot greetings and welcome messages.[/SIZE][/CENTER]
 
 [CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3 and PlotSquared legacy up to v7.[/SIZE][/CENTER]
 
@@ -50,7 +50,7 @@
 
 [CENTER][SIZE=5][B]Admin tools and word filter[/B][/SIZE][/CENTER]
 
-[CENTER]List, inspect and remove titles of any plot. Titles with blocked words are refused.[/CENTER]
+[CENTER]List, inspect, set and remove titles of any plot, also from the console. The word filter also catches look-alike letters and leetspeak.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/admin.gif?v=51b5d3c5[/IMG][/CENTER]
 
@@ -62,7 +62,8 @@
 [*][B]Default title[/B]: a title like "{owner}'s plot" for plots without their own.
 [*][B]Placeholders[/B]: {player}, {owner}, {plot} and {world} in titles, PlaceholderAPI with permission.
 [*][B]Limits[/B]: maximum length and a cooldown between changes.
-[*][B]Cleanup[/B]: titles of deleted or unclaimed plots are removed automatically.
+[*][B]Cleanup[/B]: titles of deleted, unclaimed or given away plots are removed right away (PlotSquared v6/v7).
+[*][B]Costs[/B]: optional Vault price per title, setting the same text again is free.
 [*][B]Merged plots[/B]: titles stay after plots are merged.
 [*][B]Worlds[/B]: no titles in disabled worlds.
 [*][B]Subcommands[/B]: add your own words for /p title in the config.
@@ -97,6 +98,7 @@
 [TR][TD]/plottitle1653 info [world/x;y][/TD][TD]Title of a plot[/TD][TD]plottitle1653.admin[/TD][/TR]
 [TR][TD]/plottitle1653 remove [world/x;y][/TD][TD]Remove a title[/TD][TD]plottitle1653.admin[/TD][/TR]
 [TR][TD]/plottitle1653 list [page][/TD][TD]All plots with a title[/TD][TD]plottitle1653.admin[/TD][/TR]
+[TR][TD]/plottitle1653 set <world/x;y> <title|subtitle> <text>[/TD][TD]Set a title on any plot[/TD][TD]plottitle1653.admin[/TD][/TR]
 [TR][TD]/plottitle1653 reload[/TD][TD]Reload config and language[/TD][TD]plottitle1653.reload[/TD][/TR]
 [TR][TD]/plottitle1653 dump[/TD][TD]Upload a diagnostic report, link for support[/TD][TD]plottitle1653.dump[/TD][/TR]
 [TR][TD]/plottitle1653 help | version[/TD][TD]Commands and version[/TD][TD]none[/TD][/TR]
@@ -173,6 +175,7 @@ default-title:
 disabled-worlds: []
 word-filter:
   enabled: true
+  leetspeak: true
   words: []
 [/CODE]
 [/SPOILER]
@@ -187,7 +190,7 @@ word-filter:
 [TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Required[/TD][TD]PlotSquared legacy 3.x, v4, v5, v6 or v7[/TD][/TR]
-[TR][TD]Optional[/TD][TD]PlaceholderAPI[/TD][/TR]
+[TR][TD]Optional[/TD][TD]PlaceholderAPI, Vault[/TD][/TR]
 [/TABLE]
 
 
