@@ -1,0 +1,224 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/hero.png?v=b8622655[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]Right click stairs, slabs and carpets to sit down, use /sit anywhere, lay down, crawl, bellyflop, spin and play emotes. A GSit alternative without NMS: chairs that never slide, no glitching through walls and no seats left behind after a crash.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3. Sitting works everywhere, crawl and bellyflop on 1.14 and newer, the real lay and spin pose on 1.21.9 and newer. No mods, no resource pack.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Chairs and seats[/B][/SIZE][/CENTER]
+
+[CENTER]Right click stairs, slabs, carpets or any block from your list. The seat height comes from the real block shape and you face away from the backrest. Sneak to stand up.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/stairs.gif?v=be610ea0[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Lay and spin in your own skin[/B][/SIZE][/CENTER]
+
+[CENTER]On 1.21.9 and newer a real figure with your skin and armor lies down or spins while you rest. Older servers use a clean fallback you can choose.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/lay.gif?v=cad10bb5[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Crawl and bellyflop[/B][/SIZE][/CENTER]
+
+[CENTER]Crawl through one block gaps with /crawl or by sneaking twice. Bellyflop to lie face down. Works on 1.14 and newer.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/crawl.gif?v=036541f9[/IMG] [IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/bellyflop.gif?v=829f063a[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Sit on players[/B][/SIZE][/CENTER]
+
+[CENTER]Optional and only if the other player allows it. Stack limit, throw everyone off by sneaking and looking up. Teleports and portals always work.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/playersit.gif?v=01847681[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Emotes without mods[/B][/SIZE][/CENTER]
+
+[CENTER]Wave, clap, twerk, dance, heart, angry, cry and cheer, visible for every player and Bedrock. Build your own from simple steps in config.yml.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/emotes.gif?v=ca37eb15[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Exploit safe[/B][/SIZE][/CENTER]
+
+[CENTER]No sitting through walls or windows, head room check, no skipping fall damage, no poses in combat and no air placing. Crash safe: seats are never saved and players stand up on a safe spot.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]No sliding[/B]: display entity seats without physics on 1.19.4 and newer, marker armor stands before.
+[*][B]Protection[/B]: WorldGuard flags sit, pose, crawl, playersit and emote (same names as GSit), GriefPrevention claims, world whitelist or blacklist.
+[*][B]Combat[/B]: CombatLog1653, CombatLogX and PvPManager or the own combat timer. Damage makes players stand up.
+[*][B]Comfort[/B]: regeneration while sitting, maximum sitting time, sounds, cooldowns, per player toggles.
+[*][B]Bedrock[/B]: Geyser and Floodgate players get armor stand seats and safe poses.
+[*][B]Folia[/B]: entity and region schedulers, async teleports.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
+[*][B]Developer API[/B]: Sit1653API and five events.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/sec_setup.png?v=be926dd3[/IMG][/CENTER]
+
+[LIST]
+[*]Put Sit1653.jar into your plugins folder and restart the server.
+[*]Right click a stair with an empty hand and sneak to stand up again.
+[*]Want player sit? Set player-sit.enabled to true.
+[*]Fine tune config.yml and the language file, then run /sit1653 reload.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/sec_commands.png?v=ebea557b[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/sit[/TD][TD]Sit down where you stand[/TD][TD]sit1653.sit[/TD][/TR]
+[TR][TD]/sit toggle[/TD][TD]Right click sitting on or off[/TD][TD]sit1653.toggle[/TD][/TR]
+[TR][TD]/sit players [on|off][/TD][TD]Allow others to sit on you[/TD][TD]sit1653.toggle[/TD][/TR]
+[TR][TD]/sit eject[/TD][TD]Throw off everyone on you[/TD][TD]sit1653.playersit[/TD][/TR]
+[TR][TD]/lay[/TD][TD]Lie down on your back[/TD][TD]sit1653.lay[/TD][/TR]
+[TR][TD]/bellyflop[/TD][TD]Lie face down[/TD][TD]sit1653.bellyflop[/TD][/TR]
+[TR][TD]/crawl[/TD][TD]Crawl[/TD][TD]sit1653.crawl[/TD][/TR]
+[TR][TD]/spin[/TD][TD]Spin around[/TD][TD]sit1653.spin[/TD][/TR]
+[TR][TD]/emote <name>[/TD][TD]Play an emote[/TD][TD]sit1653.emote[/TD][/TR]
+[TR][TD]/sit1653 info [player][/TD][TD]Pose and toggles of a player[/TD][TD]sit1653.admin.info[/TD][/TR]
+[TR][TD]/sit1653 standup <player|all>[/TD][TD]Make players stand up[/TD][TD]sit1653.admin.standup[/TD][/TR]
+[TR][TD]/sit1653 force <player> <pose>[/TD][TD]Put a player into a pose[/TD][TD]sit1653.admin.force[/TD][/TR]
+[TR][TD]/sit1653 reload[/TD][TD]Reload config and language[/TD][TD]sit1653.reload[/TD][/TR]
+[TR][TD]/sit1653 dump[/TD][TD]Diagnosis link for bug reports[/TD][TD]sit1653.dump[/TD][/TR]
+[/TABLE]
+
+Aliases: /seat, /chair, /lie, /prone, /emotes, /sitadmin
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/sec_permissions.png?v=5d3e9ff5[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]sit1653.player[/TD][TD]All player permissions[/TD][TD]true[/TD][/TR]
+[TR][TD]sit1653.sit.click[/TD][TD]Right click sitting[/TD][TD]true[/TD][/TR]
+[TR][TD]sit1653.crawl.doublesneak[/TD][TD]Crawl by sneaking twice[/TD][TD]true[/TD][/TR]
+[TR][TD]sit1653.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
+[TR][TD]sit1653.bypass.cooldown / world / region[/TD][TD]Bypass cooldowns, worlds and regions[/TD][TD]op[/TD][/TR]
+[TR][TD]sit1653.bypass.playertoggle[/TD][TD]Sit on players who did not allow it[/TD][TD]none[/TD][/TR]
+[TR][TD]sit1653.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/sec_placeholders.png?v=d7d8d5f4[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%sit1653_pose% / _pose_name%[/TD][TD]Current pose[/TD][/TR]
+[TR][TD]%sit1653_sitting% / _crawling% / _laying%[/TD][TD]Yes or no per pose[/TD][/TR]
+[TR][TD]%sit1653_time%[/TD][TD]Seconds in the current pose[/TD][/TR]
+[TR][TD]%sit1653_emote%[/TD][TD]Running emote[/TD][/TR]
+[TR][TD]%sit1653_toggle% / _playertoggle%[/TD][TD]Player toggles[/TD][/TR]
+[TR][TD]%sit1653_riders%[/TD][TD]Players sitting on the player[/TD][/TR]
+[TR][TD]%sit1653_count_posing% / _count_<pose>%[/TD][TD]Players in a pose on the server[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+sit:
+  click:
+    blocks: ["*_STAIRS", "*_SLAB", "*_CARPET"]
+    empty-hand: true
+    max-distance: 3.0
+    face-stair-direction: true
+  stand-up-location: SEAT   # SEAT or START
+lay:
+  fallback: BELLYFLOP       # before 1.21.9
+crawl:
+  double-sneak:
+    enabled: true
+player-sit:
+  enabled: false
+  max-stack: 3
+emotes:
+  list:
+    wave:
+      repeat: 3
+      steps: ["swing", "wait 6"]
+protection:
+  stand-up-on-damage: true
+  deny-in-combat: true
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/sec_compatibility.png?v=b03dfa78[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Poses[/TD][TD]Crawl and bellyflop 1.14 and newer, lay and spin 1.21.9 and newer[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Optional[/TD][TD]WorldGuard 7, GriefPrevention, PlaceholderAPI, CombatLog1653, CombatLogX, PvPManager, Geyser and Floodgate[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]Do players need a mod or resource pack?[/B]
+
+No. Everything uses vanilla entities and poses.
+
+[B]Are seats left behind after a crash?[/B]
+
+No. Seats are never saved and leftovers from old versions are removed when their chunk loads.
+
+[B]Why can I not sit in some regions?[/B]
+
+Sitting respects protection plugins like WorldGuard, GriefPrevention and RegionMarket. If one of them blocks the click in a foreign region, you do not sit there.
+
+[B]The camera looks odd while lying or crawling?[/B]
+
+In front view while lying, look straight or a little up, or the camera ends up in the figure. In third person while crawling, the camera sticks to you when you look down. Both are client side limits.
+
+[B]I come from GSit. What changes?[/B]
+
+Commands and WorldGuard flag names are the same, so your regions keep working.
+
+[B]How do I report a bug?[/B]
+
+Run /sit1653 dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 35821 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]
