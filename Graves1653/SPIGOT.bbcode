@@ -1,0 +1,237 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/hero.png?v=2dd529e9[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]Graves and death chests for your server. When a player dies, his items and XP go into a protected grave instead of onto the ground: a player head with a hologram that shows the owner and the time left. Safe in lava, void and water, protected from explosions and other players. A GravesX, AngelChest and DeadChest alternative without paid extras.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]Find the grave with a compass, teleport to it, loot it with one click and get your armor back where it was. One jar for every version from 1.8.8 to 26.3, works on plain Spigot, Paper and Folia.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Grave with hologram[/B][/SIZE][/CENTER]
+
+[CENTER]A player head (or chest, or any block) faces where the player looked. The hologram shows owner, protection, time left, items and XP, on 1.19.4+ with a dark background and hidden behind walls. Fully editable, PlaceholderAPI supported.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/death.gif?v=0903f1d3[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Loot your way[/B][/SIZE][/CENTER]
+
+[CENTER]Right click opens a menu: click an item to take it or take everything. Sneak click or breaking your own grave loots it at once. Armor, off hand and items go back to their old slots.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/gui.gif?v=e14baf7b[/IMG] [IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/quick.gif?v=7dac9cc5[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Protected, then public[/B][/SIZE][/CENTER]
+
+[CENTER]Only the owner may open the grave during the protection time, then everybody. Owners can unlock it early, PvP killers may loot if you want. Timers can pause while the owner is offline.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/protect.gif?v=5af7e6c8[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Find it again[/B][/SIZE][/CENTER]
+
+[CENTER]A grave compass after respawn points to the grave and shows distance and direction in the action bar. The death message tells the coordinates, /graves lists all graves with teleport, compass and retrieve.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/compass.gif?v=58cd0482[/IMG] [IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/list.gif?v=62d149b8[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Safe placement, items never lost[/B][/SIZE][/CENTER]
+
+[CENTER]Lava deaths go to the surface or the last safe spot, void deaths to the last safe spot, with a glass support block. No space or a forbidden region? The grave becomes virtual and stays reachable with /graves.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/lava.gif?v=4e2b6737[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Dupe safe and crash safe[/B][/SIZE][/CENTER]
+
+[CENTER]Every click is handled by the plugin, nothing can be shifted in or out. One file per grave, written atomically. Tested with hard server kills right after death and right after looting: nothing lost, nothing twice.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Admin tools[/B][/SIZE][/CENTER]
+
+[CENTER]See, open, teleport to and remove any grave. Every removed grave stays in the numbered history for days, admins give it back with one command or a click on the entry, with a confirm step against double restores.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/admin.gif?v=a9262f7f[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Costs[/B]: Vault costs for opening, teleport, retrieve and compass, per group, bypass permission.
+[*][B]Groups[/B]: keep inventory, keep XP, protection, lifetime, XP mode and costs per permission group.
+[*][B]Rules[/B]: world whitelist or blacklist, WorldGuard flag graves1653-create and region list, disabled death causes, grave limit per permission.
+[*][B]Items[/B]: blacklist that drops or deletes, keep list for soulbound items by material, name or lore.
+[*][B]Expiry[/B]: drop, delete or keep virtual. Unloaded chunks are never force loaded.
+[*][B]XP[/B]: vanilla amount, every point or a percentage.
+[*][B]Bedrock[/B]: grave list as Floodgate form, chest menus and looting work for Geyser players.
+[*][B]PlaceholderAPI[/B]: grave count, newest grave place, time, distance, deaths top list; placeholders of other plugins in all texts.
+[*][B]Developers[/B]: API and events for create, loot and remove.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, chat, action bar, title and sound per message, config auto update.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/sec_setup.png?v=be926dd3[/IMG][/CENTER]
+
+[LIST]
+[*]Put Graves1653.jar into the plugins folder and restart.
+[*]Optional: Vault for costs, WorldGuard for region rules, PlaceholderAPI, Geyser with Floodgate.
+[*]Adjust config.yml and the language file, then run /graves reload.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/sec_commands.png?v=ebea557b[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/graves[/TD][TD]Grave list menu[/TD][TD]graves.list[/TD][/TR]
+[TR][TD]/graves info [number][/TD][TD]Details of a grave[/TD][TD]graves.info[/TD][/TR]
+[TR][TD]/graves tp [number][/TD][TD]Teleport with warmup and cost[/TD][TD]graves.teleport[/TD][/TR]
+[TR][TD]/graves compass [number][/TD][TD]Compass to a grave[/TD][TD]graves.compass[/TD][/TR]
+[TR][TD]/graves retrieve [number][/TD][TD]Loot from far away (optional)[/TD][TD]graves.retrieve[/TD][/TR]
+[TR][TD]/graves unlock [number][/TD][TD]Make a grave public[/TD][TD]graves.unlock[/TD][/TR]
+[TR][TD]/graves list <player>[/TD][TD]Graves of a player[/TD][TD]graves.list.others[/TD][/TR]
+[TR][TD]/graves open <player> [number][/TD][TD]Open any grave[/TD][TD]graves.admin.open[/TD][/TR]
+[TR][TD]/graves remove <player> <number|all> [drop][/TD][TD]Remove graves[/TD][TD]graves.admin.remove[/TD][/TR]
+[TR][TD]/graves restore <player> <number|id>[/TD][TD]Give a grave back (number from the history)[/TD][TD]graves.admin.restore[/TD][/TR]
+[TR][TD]/graves history <player>[/TD][TD]Removed graves, click an entry to restore[/TD][TD]graves.admin.history[/TD][/TR]
+[TR][TD]/graves reload[/TD][TD]Reload config and language[/TD][TD]graves.reload[/TD][/TR]
+[TR][TD]/graves version[/TD][TD]Version and status[/TD][TD]graves.version[/TD][/TR]
+[TR][TD]/graves dump[/TD][TD]Upload a diagnosis for bug reports (mclo.gs link)[/TD][TD]graves.dump[/TD][/TR]
+[/TABLE]
+
+Aliases: /grave, /graves1653, /deaths
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/sec_permissions.png?v=5d3e9ff5[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]graves.player[/TD][TD]All player permissions (create, list, teleport, compass, unlock, retrieve, loot public graves)[/TD][TD]true[/TD][/TR]
+[TR][TD]graves.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
+[TR][TD]graves.keep.inventory / graves.keep.xp[/TD][TD]Keep items or levels, no grave[/TD][TD]false[/TD][/TR]
+[TR][TD]graves.bypass.cost / cooldown / limit[/TD][TD]No costs, no teleport wait, no limit[/TD][TD]false[/TD][/TR]
+[TR][TD]graves.limit.<number>[/TD][TD]Own grave limit, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]graves.group.<name>[/TD][TD]Group from the config[/TD][TD]none[/TD][/TR]
+[TR][TD]graves.dump[/TD][TD]Diagnosis upload with /graves dump[/TD][TD]op[/TD][/TR]
+[TR][TD]graves.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/sec_placeholders.png?v=d7d8d5f4[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%graves1653_count%[/TD][TD]Active graves of the player[/TD][/TR]
+[TR][TD]%graves1653_limit%[/TD][TD]Grave limit[/TD][/TR]
+[TR][TD]%graves1653_deaths% / _looted%[/TD][TD]Graves created and looted[/TD][/TR]
+[TR][TD]%graves1653_total%[/TD][TD]Active graves on the server[/TD][/TR]
+[TR][TD]%graves1653_latest_world% / _x% / _y% / _z%[/TD][TD]Place of the newest grave[/TD][/TR]
+[TR][TD]%graves1653_latest_time% / _protection% / _status%[/TD][TD]Time left and state[/TD][/TR]
+[TR][TD]%graves1653_latest_items% / _xp% / _distance%[/TD][TD]Contents and distance[/TD][/TR]
+[TR][TD]%graves1653_grave_<n>_<field>%[/TD][TD]Same for grave number n[/TD][/TR]
+[TR][TD]%graves1653_top_<n>_name% / _value%[/TD][TD]Most deaths[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+grave:
+  block: PLAYER_HEAD      # PLAYER_HEAD, CHEST, any block, NONE
+open:
+  click: GUI              # GUI or QUICK
+  sneak-click: QUICK
+  break-to-loot: true
+placement:
+  lava: SURFACE           # SURFACE or LAST_SAFE
+  void: LAST_SAFE
+  support-block: GLASS
+times:
+  protection: 30m
+  lifetime: 2h
+  count-offline: true
+  expire-action: DROP     # DROP, DELETE, VIRTUAL
+xp:
+  mode: ALL               # VANILLA, ALL, PERCENT
+costs:
+  teleport: 100
+groups:
+  vip:
+    permission: graves.group.vip
+    lifetime: 6h
+hologram:
+  text-display: true      # 1.19.4+, else armor stands
+  see-through: false
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/sec_compatibility.png?v=b03dfa78[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Folia[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Optional[/TD][TD]Vault, PlaceholderAPI, WorldGuard 6 and 7, Geyser with Floodgate[/TD][/TR]
+[TR][TD]Lodestone compass[/TD][TD]1.16 and newer, compass target before[/TD][/TR]
+[TR][TD]Particles[/TD][TD]1.9 and newer[/TD][/TR]
+[TR][TD]Text display hologram[/TD][TD]1.19.4 and newer, armor stands before[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]Can items get duplicated?[/B]
+
+No. Items are moved, never copied, and every menu click is handled by the plugin. If another plugin turns keep inventory on after Graves1653, the grave is discarded.
+
+[B]What happens if the server crashes?[/B]
+
+Grave and player are saved right away. In hard kill tests nothing was lost and nothing was doubled.
+
+[B]What if there is no space for a grave?[/B]
+
+The grave becomes virtual and stays reachable with /graves, admins can open or restore it.
+
+[B]Can I import graves from GravesX or AngelChest?[/B]
+
+No, their graves are short lived. Let the old graves expire and switch.
+
+[B]How do I report a bug?[/B]
+
+Run /graves dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 35820 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]
