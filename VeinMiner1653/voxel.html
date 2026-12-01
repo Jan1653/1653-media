@@ -1,0 +1,92 @@
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/hero.png?v=8a2b8aed" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:16px">Sneak, break one ore and the whole vein follows. Vein mining and chain mining for survival and SMP servers, a VeinMiner alternative that keeps Fortune, Silk Touch and tool durability fair and never lags, even for huge veins.</p>
+<p style="text-align:center;font-size:16px">One jar for every version from 1.8.8 to 26.3 on Spigot, Paper and Folia. No client mod, no NMS. Works with WorldGuard, GriefPrevention, Lands, Towny, PlotSquared, CoreProtect, Vault and PlaceholderAPI.</p>
+<br />
+<div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/btn_discord.png?v=e8952e24" style="max-width:45%" /></a></div>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/sec_features.png?v=62e5ec76" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Mine the whole vein</strong></p>
+<p style="text-align:center">Break one block of a vein and the connected blocks of the same group follow, nearest first. Iron ore and deepslate iron ore count as one vein. Sneak, stand or always: players pick their own mode.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/vein.gif?v=1c461422" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Preview outline</strong></p>
+<p style="text-align:center">Start hitting an ore and the whole vein glows, even the part hidden behind stone, as long as you keep mining. Only you see it, no client mod. Particles on versions before 1.19.4 and for Bedrock players.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/preview.gif?v=f28bb3eb" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Fortune, Silk Touch and durability</strong></p>
+<p style="text-align:center">Every block drops like a normal break, with Fortune and Silk Touch. The tool takes durability per block (Unbreaking counts) and the vein stops before your tool breaks.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/fortune.gif?v=f351e8bf" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Drops where you want them</strong></p>
+<p style="text-align:center">Natural drops, all at the first block, or straight into the inventory. Optional auto smelt and experience at the player for Mending.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/inventory.gif?v=fcb8f2bb" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Protection and anti-cheat friendly</strong></p>
+<p style="text-align:center">Each block fires its own BlockBreakEvent, so claims, regions, plots and block loggers see every block. WorldGuard flag veinminer, NoCheatPlus exemption and a flag filter for popular anti-cheats.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/protect.gif?v=7750afb7" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Groups, limits and patterns</strong></p>
+<p style="text-align:center">Any block groups with tools, limits and permissions. Vein or straight tunnel: the stone group digs tunnels through stone but never takes whole stone walls in vein mode. Limits per permission, cooldown.</p>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/tunnel.gif?v=df13031f" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>And more</strong></p>
+<ul><li><strong>No lag</strong>: large veins are spread over several ticks, blocks per tick and active veins are limited.</li><li><strong>Costs</strong>: hunger, experience points or Vault money per block, partial veins when money runs out, refunds for unbroken blocks.</li><li><strong>Fair</strong>: no vein when the first block would drop nothing, reserved blocks, no duplication with auto pickup plugins.</li><li><strong>Groups</strong>: block names for old and new versions, block tags, edit groups in game with /vm blocks.</li><li><strong>Statistics</strong>: vein mined blocks per player, /vm top and placeholders for leaderboards.</li><li><strong>Folia</strong>: every block on the thread of its region.</li><li><strong>Text</strong>: MiniMessage and legacy colors, 21 languages, action bar, title and sound messages, config auto update.</li><li><strong>Developers</strong>: API and three events (before, per block, after).</li></ul>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/sec_setup.png?v=be926dd3" style="max-width:100%" /></div>
+<ul><li>Put VeinMiner1653.jar into your plugins folder and restart the server.</li><li>Sneak and mine an ore with a pickaxe.</li><li>Adjust groups, limits, costs and drops in config.yml, then run /vm reload.</li></ul>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/sec_commands.png?v=ebea557b" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Command</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Description</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Permission</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm toggle [group]</td><td style="border:1px solid #ccc;padding:4px 8px">Vein mining on or off, all or one group</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.toggle</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm mode &lt;sneak|stand|always&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">How vein mining starts for you</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.mode</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm pattern &lt;vein|tunnel&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Vein or straight tunnel (also through stone)</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.pattern</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm preview [on|off]</td><td style="border:1px solid #ccc;padding:4px 8px">Outline on or off</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.preview</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm info</td><td style="border:1px solid #ccc;padding:4px 8px">Your settings, limit and costs</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.info</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm groups</td><td style="border:1px solid #ccc;padding:4px 8px">What can be vein mined</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.groups</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm stats [player]</td><td style="border:1px solid #ccc;padding:4px 8px">Vein mining statistics</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.stats</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm top</td><td style="border:1px solid #ccc;padding:4px 8px">Top vein miners</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.top</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm toggle [group] &lt;player&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Toggle for another player</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.toggle.others</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm blocks &lt;group&gt; &lt;list|add|remove&gt; [block|hand]</td><td style="border:1px solid #ccc;padding:4px 8px">Edit a group in game</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.blocks</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm reload</td><td style="border:1px solid #ccc;padding:4px 8px">Reload config and language</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.reload</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm version</td><td style="border:1px solid #ccc;padding:4px 8px">Version and hooks</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.version</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/vm dump</td><td style="border:1px solid #ccc;padding:4px 8px">Diagnosis link for bug reports</td><td style="border:1px solid #ccc;padding:4px 8px">veinminer.dump</td></tr></table>
+<p style="">Aliases: /veinminer, /veinminer1653, /veinmine</p>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/sec_permissions.png?v=5d3e9ff5" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Permission</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Description</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Default</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">veinminer.player</td><td style="border:1px solid #ccc;padding:4px 8px">All player permissions</td><td style="border:1px solid #ccc;padding:4px 8px">true</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">veinminer.use</td><td style="border:1px solid #ccc;padding:4px 8px">Vein mining</td><td style="border:1px solid #ccc;padding:4px 8px">true</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">veinminer.group.&lt;group&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Vein mining of one group</td><td style="border:1px solid #ccc;padding:4px 8px">true</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">veinminer.limit.&lt;number&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Max blocks per vein, highest wins</td><td style="border:1px solid #ccc;padding:4px 8px">none</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">veinminer.admin</td><td style="border:1px solid #ccc;padding:4px 8px">All admin permissions</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">veinminer.bypass.cost / cooldown</td><td style="border:1px solid #ccc;padding:4px 8px">No costs, no cooldown</td><td style="border:1px solid #ccc;padding:4px 8px">none</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">veinminer.update</td><td style="border:1px solid #ccc;padding:4px 8px">Update message on join</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr></table>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/sec_placeholders.png?v=d7d8d5f4" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Placeholder</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Output</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%veinminer_enabled%</td><td style="border:1px solid #ccc;padding:4px 8px">Vein mining on for the player</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%veinminer_mode% / _pattern%</td><td style="border:1px solid #ccc;padding:4px 8px">Activation mode and pattern</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%veinminer_blocks% / _veins%</td><td style="border:1px solid #ccc;padding:4px 8px">Vein mined blocks and veins</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%veinminer_last_vein%</td><td style="border:1px solid #ccc;padding:4px 8px">Size of the last vein</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%veinminer_cooldown_left%</td><td style="border:1px solid #ccc;padding:4px 8px">Seconds until the next vein</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%veinminer_max_blocks%</td><td style="border:1px solid #ccc;padding:4px 8px">Max blocks per vein</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%veinminer_group_&lt;group&gt;_enabled%</td><td style="border:1px solid #ccc;padding:4px 8px">Group on for the player</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%veinminer_top_&lt;n&gt;_name% / _value%</td><td style="border:1px solid #ccc;padding:4px 8px">Top list</td></tr></table>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/sec_configuration.png?v=0a47d325" style="max-width:100%" /></div>
+<details><summary>Spoiler: config.yml (short)</summary><pre>activation:
+  default-mode: SNEAK   # SNEAK, STAND, ALWAYS
+  gamemodes: [SURVIVAL]
+limits:
+  max-blocks: 64
+  connect: ALL          # FACES, EDGES, ALL
+durability:
+  per-block: 1          # 0 free, 1 vanilla, 2 double
+  protect-tool: true
+costs:
+  exhaustion-per-block: 0.025
+  xp-per-block: 0
+  money-per-block: 0.0
+drops:
+  mode: NATURAL         # NATURAL, ORIGIN, INVENTORY
+  auto-smelt: false
+preview:
+  style: AUTO           # GLOW through blocks (1.19.4+) or PARTICLES
+groups:
+  iron:
+    blocks: [IRON_ORE, DEEPSLATE_IRON_ORE]
+    tools: [PICKAXE]</pre></details>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/sec_compatibility.png?v=b03dfa78" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Server</td><td style="border:1px solid #ccc;padding:4px 8px">Spigot, Paper, Purpur, Leaf, Folia</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Versions</td><td style="border:1px solid #ccc;padding:4px 8px">1.8.8 to 26.3, one jar (preview particles 1.9+, glow 1.19.4+)</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Java</td><td style="border:1px solid #ccc;padding:4px 8px">8 or newer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Optional</td><td style="border:1px solid #ccc;padding:4px 8px">WorldGuard (flag), Vault (money costs), PlaceholderAPI</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Anti-cheat</td><td style="border:1px solid #ccc;padding:4px 8px">NoCheatPlus, Vulcan, Matrix, Spartan, AAC, Grim</td></tr></table>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/sec_faq.png?v=42adcc46" style="max-width:100%" /></div>
+<p style=""><strong>Do players need a mod?</strong></p>
+<p style="">No. The outline uses glowing blocks or particles, everything is vanilla.</p>
+<p style=""><strong>Why does the tunnel stop?</strong></p>
+<p style="">A tunnel goes through blocks of one group: a stone tunnel stops at ores. Its length is max-blocks of the group (stone: 12).</p>
+<p style=""><strong>Does it work with claims and regions?</strong></p>
+<p style="">Yes. Every block fires its own BlockBreakEvent, protected blocks stay.</p>
+<p style=""><strong>Can I vein mine logs, gravel or clay?</strong></p>
+<p style="">Yes. The groups are included and can be switched on in config.yml.</p>
+<p style=""><strong>How do I report a bug?</strong></p>
+<p style="">Run /vm dump and send the link in our Discord.</p>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/sec_support.png?v=43fc3537" style="max-width:100%" /></div>
+<p style="text-align:center">Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.</p>
+<div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/btn_discord.png?v=e8952e24" style="max-width:45%" /></a></div>
+<p style="text-align:center">[SIZE=2]bStats ID 35822 · Made by Jan1653 · 1653 Studios[/SIZE]</p>
