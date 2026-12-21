@@ -1,0 +1,19 @@
+[B]BuildHeight1653 2.6.0[/B]
+Minecraft 26.4 and 26.4.1
+[LIST]
+[*]Supports Minecraft 26.4 and 26.4.1 (Spigot and Paper).
+[*]Minecraft 26.3 and 26.4 changed the format of the terrain file used by deep terrain. An older terrain file made the server refuse to start after the update. The deep terrain file now only loads on the Minecraft version it was written for, so an update can no longer stop your server. New chunks get deep terrain again after one more restart.
+[*]New option world-height.terrain-version-lock (default true). Set it to false to keep the old behavior.
+[*]Already updated and the server does not start? Stop it and run java -jar BuildHeight1653-2.6.0.jar with your server folder, then start it again.
+[/LIST]
+New
+[LIST]
+[*]After a Minecraft update, /bh height and admins on join get a hint to restart once more, so the new version's own world values fully apply.
+[/LIST]
+Fixes
+[LIST]
+[*]A world loaded later (Multiverse) with a disabled height pack now shows the /datapack enable command instead of an automatic fix the running server would undo.
+[*]Height data is now saved in a safe order, so a world loading during a backup can no longer leave older data in height-state.json.
+[*]Autosave turns back on even if the plugin is reloaded during a backup.
+[*]/bh confirm refuses a summary that became outdated because a world was loaded in the meantime.
+[/LIST]
