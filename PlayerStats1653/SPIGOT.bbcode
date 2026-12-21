@@ -1,10 +1,10 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/hero.png?v=2860ec6b[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/hero.png?v=e7256025[/IMG][/CENTER]
 
 
 
 [CENTER][SIZE=4]Know your community. Playtime tracker with leaderboards, player stats, server analytics, peak hours and where your players come from (GeoIP with VPN check), all in game.[/SIZE][/CENTER]
 
-[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3. Built in SQLite database, no setup needed.[/SIZE][/CENTER]
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1. Built in SQLite database, no setup needed.[/SIZE][/CENTER]
 
 
 
@@ -26,7 +26,7 @@
 
 [CENTER][SIZE=5][B]Playtime tracking[/B][/SIZE][/CENTER]
 
-[CENTER]Total playtime, today, this week, sessions and rank. Leaderboards for all time, today, this week and this month.[/CENTER]
+[CENTER]Total playtime, today, this week, this month, sessions and rank. Leaderboards for all time, today, this week and this month, with your own place below the list.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/playtime.gif?v=b2f7fe52[/IMG][/CENTER]
 
@@ -88,7 +88,7 @@
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
 [TR][TD]/playerinfo <player> [page][/TD][TD]Player details, stats and activity[/TD][TD]playerstats1653.playerinfo[/TD][/TR]
-[TR][TD]/playtime [player][/TD][TD]Playtime, today, this week and rank[/TD][TD]playerstats1653.playtime[/TD][/TR]
+[TR][TD]/playtime [player][/TD][TD]Playtime, today, this week, this month and rank[/TD][TD]playerstats1653.playtime[/TD][/TR]
 [TR][TD]/playtimetop [page][/TD][TD]Playtime leaderboard[/TD][TD]playerstats1653.playtimetop[/TD][/TR]
 [TR][TD]/playtimetop <today|week|month> [page][/TD][TD]Leaderboard for a period[/TD][TD]playerstats1653.playtimetop.period[/TD][/TR]
 [TR][TD]/serverstats[/TD][TD]Server analytics[/TD][TD]playerstats1653.serverstats[/TD][/TR]
@@ -149,6 +149,7 @@ message-format: MINI_MESSAGE
 language: en_US
 playtime:
   top-page-size: 10
+  top-show-own-rank: true  # your place below the list
 placeholders:
   cache-seconds: 30
   top-size: 10
@@ -177,7 +178,7 @@ features:
 [TABLE]
 [TR][TH][/TH][TH][/TH][/TR]
 [TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
-[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Optional[/TD][TD]PlaceholderAPI[/TD][/TR]
 [TR][TD]Geolocation[/TD][TD]ip-api.com, results are cached[/TD][/TR]

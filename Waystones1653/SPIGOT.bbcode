@@ -1,10 +1,10 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Waystones1653/img/hero.png?v=688207d5[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Waystones1653/img/hero.png?v=0cdfeba8[/IMG][/CENTER]
 
 
 
 [CENTER][SIZE=4]Fast travel for survival and SMP servers. Players craft a waystone, give it a name and everyone who finds it can travel back to it from any other waystone.[/SIZE][/CENTER]
 
-[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3. No dependencies, no NMS.[/SIZE][/CENTER]
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1. No dependencies, no NMS.[/SIZE][/CENTER]
 
 
 
@@ -69,7 +69,8 @@
 [LIST]
 [*][B]Protection[/B]: only the owner or admins can break a waystone. Safe against explosions, pistons, fire and mobs. No duplication.
 [*][B]Fair payments[/B]: the cost is taken right before the teleport and refunded if it fails.
-[*][B]Safe teleports[/B]: no landing in lava, walls, holes, portals or water plants. Portals or world changes during the warmup cancel it.
+[*][B]Safe teleports[/B]: no landing in lava, walls, holes, portals, water plants, icicles or brittle ice. Portals or world changes during the warmup cancel it.
+[*][B]Countdown[/B]: the warmup countdown as a title, in the action bar or both. It disappears as soon as you arrive.
 [*][B]PlaceholderAPI[/B]: own placeholders (nearest waystone, cooldown, top owners ...) and placeholders of other plugins in every message.
 [*][B]Messages[/B]: every message as chat, action bar, title or sound.
 [*][B]Bug reports[/B]: /waystones dump uploads a diagnosis and gives you a link.
@@ -184,7 +185,7 @@ costs:
 [TABLE]
 [TR][TH][/TH][TH][/TH][/TR]
 [TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
-[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Optional[/TD][TD]Vault (money costs), PlaceholderAPI[/TD][/TR]
 [TR][TD]Floating names[/TD][TD]Text displays on 1.19.4+, armor stands before[/TD][/TR]
@@ -208,7 +209,7 @@ Run /waystones dump and send the link in our Discord.
 
 [B]Can the warmup message go to the action bar?[/B]
 
-Yes. Put [actionbar] in front of the text in your language file.
+Yes. Put [actionbar] in front of the text in your language file. For the countdown itself set teleport.countdown-style to ACTIONBAR.
 
 
 

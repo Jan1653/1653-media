@@ -1,7 +1,7 @@
-<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/hero.png?v=b8622655" style="max-width:100%" /></div>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/hero.png?v=f53e99b6" style="max-width:100%" /></div>
 <br />
 <p style="text-align:center;font-size:16px">Right click stairs, slabs and carpets to sit down, use /sit anywhere, lay down, crawl, bellyflop, spin and play emotes. A GSit alternative without NMS: chairs that never slide, no glitching through walls and no seats left behind after a crash.</p>
-<p style="text-align:center;font-size:16px">One jar for every version from 1.8.8 to 26.3. Sitting works everywhere, crawl and bellyflop on 1.14 and newer, the real lay and spin pose on 1.21.9 and newer. No mods, no resource pack.</p>
+<p style="text-align:center;font-size:16px">One jar for every version from 1.8.8 to 26.4.1. Sitting works everywhere, crawl and bellyflop on 1.14 and newer, the real lay and spin pose on 1.21.9 and newer. No mods, no resource pack.</p>
 <br />
 <div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/btn_discord.png?v=e8952e24" style="max-width:45%" /></a></div>
 <br />
@@ -69,10 +69,11 @@ emotes:
       steps: [&quot;swing&quot;, &quot;wait 6&quot;]
 protection:
   stand-up-on-damage: true
+  stand-up-damage: ALL   # or ATTACKS: hunger and poison keep you seated
   deny-in-combat: true</pre></details>
 <br />
 <div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/sec_compatibility.png?v=b03dfa78" style="max-width:100%" /></div>
-<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Server</td><td style="border:1px solid #ccc;padding:4px 8px">Spigot, Paper, Purpur, Leaf, Folia</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Versions</td><td style="border:1px solid #ccc;padding:4px 8px">1.8.8 to 26.3, one jar</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Poses</td><td style="border:1px solid #ccc;padding:4px 8px">Crawl and bellyflop 1.14 and newer, lay and spin 1.21.9 and newer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Java</td><td style="border:1px solid #ccc;padding:4px 8px">8 or newer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Optional</td><td style="border:1px solid #ccc;padding:4px 8px">WorldGuard 7, GriefPrevention, PlaceholderAPI, CombatLog1653, CombatLogX, PvPManager, Geyser and Floodgate</td></tr></table>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Server</td><td style="border:1px solid #ccc;padding:4px 8px">Spigot, Paper, Purpur, Leaf, Folia</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Versions</td><td style="border:1px solid #ccc;padding:4px 8px">1.8.8 to 26.4.1, one jar</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Poses</td><td style="border:1px solid #ccc;padding:4px 8px">Crawl and bellyflop 1.14 and newer, lay and spin 1.21.9 and newer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Java</td><td style="border:1px solid #ccc;padding:4px 8px">8 or newer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Optional</td><td style="border:1px solid #ccc;padding:4px 8px">WorldGuard 7, GriefPrevention, PlaceholderAPI, CombatLog1653, CombatLogX, PvPManager, Geyser and Floodgate</td></tr></table>
 <br />
 <div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/sec_faq.png?v=42adcc46" style="max-width:100%" /></div>
 <p style=""><strong>Do players need a mod or resource pack?</strong></p>
@@ -85,6 +86,8 @@ protection:
 <p style="">In front view while lying, look straight or a little up, or the camera ends up in the figure. In third person while crawling, the camera sticks to you when you look down. Both are client side limits.</p>
 <p style=""><strong>I come from GSit. What changes?</strong></p>
 <p style="">Commands and WorldGuard flag names are the same, so your regions keep working.</p>
+<p style=""><strong>Hunger or poison makes players stand up?</strong></p>
+<p style="">Set protection.stand-up-damage to ATTACKS. Then only hits by players, mobs, projectiles and explosions end the pose.</p>
 <p style=""><strong>How do I report a bug?</strong></p>
 <p style="">Run /sit1653 dump and send the link in our Discord.</p>
 <br />

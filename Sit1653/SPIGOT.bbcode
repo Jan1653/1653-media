@@ -1,10 +1,10 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/hero.png?v=b8622655[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/hero.png?v=f53e99b6[/IMG][/CENTER]
 
 
 
 [CENTER][SIZE=4]Right click stairs, slabs and carpets to sit down, use /sit anywhere, lay down, crawl, bellyflop, spin and play emotes. A GSit alternative without NMS: chairs that never slide, no glitching through walls and no seats left behind after a crash.[/SIZE][/CENTER]
 
-[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3. Sitting works everywhere, crawl and bellyflop on 1.14 and newer, the real lay and spin pose on 1.21.9 and newer. No mods, no resource pack.[/SIZE][/CENTER]
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1. Sitting works everywhere, crawl and bellyflop on 1.14 and newer, the real lay and spin pose on 1.21.9 and newer. No mods, no resource pack.[/SIZE][/CENTER]
 
 
 
@@ -168,6 +168,7 @@ emotes:
       steps: ["swing", "wait 6"]
 protection:
   stand-up-on-damage: true
+  stand-up-damage: ALL   # or ATTACKS: hunger and poison keep you seated
   deny-in-combat: true
 [/CODE]
 [/SPOILER]
@@ -179,7 +180,7 @@ protection:
 [TABLE]
 [TR][TH][/TH][TH][/TH][/TR]
 [TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia[/TD][/TR]
-[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
 [TR][TD]Poses[/TD][TD]Crawl and bellyflop 1.14 and newer, lay and spin 1.21.9 and newer[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Optional[/TD][TD]WorldGuard 7, GriefPrevention, PlaceholderAPI, CombatLog1653, CombatLogX, PvPManager, Geyser and Floodgate[/TD][/TR]
@@ -208,6 +209,10 @@ In front view while lying, look straight or a little up, or the camera ends up i
 [B]I come from GSit. What changes?[/B]
 
 Commands and WorldGuard flag names are the same, so your regions keep working.
+
+[B]Hunger or poison makes players stand up?[/B]
+
+Set protection.stand-up-damage to ATTACKS. Then only hits by players, mobs, projectiles and explosions end the pose.
 
 [B]How do I report a bug?[/B]
 

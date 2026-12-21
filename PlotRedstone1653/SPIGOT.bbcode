@@ -1,10 +1,10 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/hero.png?v=53369024[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/hero.png?v=8ea5c929[/IMG][/CENTER]
 
 
 
 [CENTER][SIZE=4]Stop lag machines without stopping creativity. This PlotSquared addon is a redstone limiter and anti lag tool: every plot gets a redstone budget per second, piston clocks and flying machines included, and only the plot that goes over it is paused.[/SIZE][/CENTER]
 
-[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3 and PlotSquared legacy up to v7.[/SIZE][/CENTER]
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1 and PlotSquared legacy up to v7.[/SIZE][/CENTER]
 
 
 
@@ -18,7 +18,7 @@
 
 [CENTER][SIZE=5][B]Live load in the BossBar[/B][/SIZE][/CENTER]
 
-[CENTER]Players see the redstone load of their plot at any time, with colors from green to red.[/CENTER]
+[CENTER]Players see the redstone load of their plot at any time, with colors from green to red. During a lock the bar runs down with the time left.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/bossbar.gif?v=d9a948e8[/IMG][/CENTER]
 
@@ -71,6 +71,7 @@
 [*][B]PlaceholderAPI[/B]: load, limit, lock, boost and top list placeholders, and placeholders of other plugins in every message.
 [*][B]Messages[/B]: every text can go to chat, action bar or title, play a sound, or be switched off.
 [*][B]Diagnostics[/B]: status, inspect, a live debug view and /plotredstone dump for bug reports.
+[*][B]Tab completion[/B]: plot arguments suggest the plot you stand on and the locked, exempt or custom limit plots.
 [*][B]Developers[/B]: API with lock and unlock events.
 [*][B]Folia[/B]: ready, needs a PlotSquared build that runs on Folia.
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, versioned config migration with backups.
@@ -151,6 +152,7 @@ lock:
   warnAtPercent: 90
   notifyStaff: false
 bossbar:
+  lockBar: COUNTDOWN
   thresholds:
     yellow: 0.8
     red: 0.95
@@ -167,7 +169,7 @@ hopperLimit:
 [TABLE]
 [TR][TH][/TH][TH][/TH][/TR]
 [TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
-[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Required[/TD][TD]PlotSquared legacy 3.x, v4, v5, v6 or v7[/TD][/TR]
 [TR][TD]BossBar[/TD][TD]1.9+, on 1.8.8 messages go to chat[/TD][/TR]

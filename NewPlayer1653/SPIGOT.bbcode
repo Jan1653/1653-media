@@ -1,10 +1,10 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/hero.png?v=5e92ca03[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/hero.png?v=63748e55[/IMG][/CENTER]
 
 
 
 [CENTER][SIZE=4]Welcome new players in style. Titles, join messages, fireworks, a starter kit and a spawn point, newbie protection and rewards for everyone who says hello. A first join plugin that gives the kit exactly once: after a rejoin, a crash, on every server of a Velocity or BungeeCord network and against alt accounts.[/SIZE][/CENTER]
 
-[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3. Works on plain Spigot, PlaceholderAPI optional, every feature can be switched off.[/SIZE][/CENTER]
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1. Works on plain Spigot, PlaceholderAPI optional, every feature can be switched off.[/SIZE][/CENTER]
 
 
 
@@ -50,7 +50,7 @@
 
 [CENTER][SIZE=5][B]New player protection[/B][/SIZE][/CENTER]
 
-[CENTER]No damage and no hunger for the first minutes, the timer survives a restart. Protected players can not hurt others, also not with potions, pets, fire or TNT. /np unprotect ends it early.[/CENTER]
+[CENTER]No damage and no hunger for the first minutes, the timer survives a restart. Protected players can not hurt others, also not with potions, pets, fire or TNT, and get a hint instead. Or let the first attack end the protection. /np unprotect ends it early.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/protect.gif?v=75c6eb4c[/IMG][/CENTER]
 
@@ -181,7 +181,7 @@ welcome-reward:
 [TABLE]
 [TR][TH][/TH][TH][/TH][/TR]
 [TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
-[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Optional[/TD][TD]PlaceholderAPI (placeholders), no hard dependencies[/TD][/TR]
 [TR][TD]Action bar[/TD][TD]1.9+, 1.8 has none[/TD][/TR]
@@ -206,6 +206,10 @@ Not with the network mode: point all servers to the same shared folder and a pla
 [B]Can players farm the starter kit with alt accounts?[/B]
 
 Set alt-limit.max-per-ip, then only the first accounts per connection get the kit and the join commands.
+
+[B]What happens when a protected player attacks someone?[/B]
+
+By default the attack is blocked and he sees a hint how to end his protection. With protection-period.on-attack: END the attack goes through and his protection ends.
 
 [B]How do I report a bug?[/B]
 

@@ -1,10 +1,10 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/hero.png?v=ed4e8bbf[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/hero.png?v=a21fb644[/IMG][/CENTER]
 
 
 
 [CENTER][SIZE=4]Chop one log and the whole tree comes down. Fast for players, and you decide the price: cooldowns, XP, durability and daily limits.[/SIZE][/CENTER]
 
-[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.3. WorldGuard and PlaceholderAPI are optional.[/SIZE][/CENTER]
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1. WorldGuard and PlaceholderAPI are optional.[/SIZE][/CENTER]
 
 
 
@@ -26,7 +26,7 @@
 
 [CENTER][SIZE=5][B]Builds stay safe[/B][/SIZE][/CENTER]
 
-[CENTER]Only natural trees are felled. Logs placed by players are remembered and never cut. Build detection also protects log houses built before the install, WorldEdit pastes and villages that touch a tree.[/CENTER]
+[CENTER]Only natural trees are felled. Logs placed by players are remembered and never cut. Build detection also protects log houses built before the install, WorldEdit pastes and villages that touch a tree, while fallen logs next to a tree never block it. /treecap check tells why a tree is or is not felled.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/house.gif?v=1282de7b[/IMG][/CENTER]
 
@@ -102,6 +102,7 @@
 [TR][TD]/treecap givebook <player> [main|replant] [level][/TD][TD]Give an enchanted book[/TD][TD]treecap.command[/TD][/TR]
 [TR][TD]/treecap giveaxe <player> [material] [level][/TD][TD]Give a TreeCap axe[/TD][TD]treecap.command[/TD][/TR]
 [TR][TD]/treecap reload[/TD][TD]Reload config and language[/TD][TD]treecap.command[/TD][/TR]
+[TR][TD]/treecap check[/TD][TD]Shows whether and why the tree you look at is felled[/TD][TD]treecap.check[/TD][/TR]
 [TR][TD]/treecap dump[/TD][TD]Upload a diagnosis for bug reports, prints a link[/TD][TD]treecap.dump[/TD][/TR]
 [/TABLE]
 
@@ -122,6 +123,7 @@
 [TR][TD]treecap.bypass.protection / toolbreak[/TD][TD]Skip protection and tool safety[/TD][TD]op[/TD][/TR]
 [TR][TD]treecap.animation.falling[/TD][TD]See the falling tree animation[/TD][TD]true[/TD][/TR]
 [TR][TD]treecap.dump[/TD][TD]Use /treecap dump[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.check[/TD][TD]Use /treecap check[/TD][TD]op[/TD][/TR]
 [TR][TD]treecap.toggle.others / version[/TD][TD]Toggle for others, version info[/TD][TD]op[/TD][/TR]
 [TR][TD]treecap.limit.<amount>[/TD][TD]Own daily log limit[/TD][TD]none[/TD][/TR]
 [TR][TD]treecap.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
@@ -179,7 +181,7 @@ limits:
 [TABLE]
 [TR][TH][/TH][TH][/TH][/TR]
 [TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
-[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Optional[/TD][TD]WorldGuard 6 or 7, PlaceholderAPI[/TD][/TR]
 [TR][TD]Animations[/TD][TD]1.19.4+, switched off before[/TD][/TR]
@@ -195,7 +197,7 @@ No. Logs placed by players are remembered and skipped, and build detection also 
 
 [B]Why was a tree not felled?[/B]
 
-Set general.debug to true and break it again: the console tells the reason.
+Look at it and run /treecap check: it tells the reason (build, too big, no natural leaves ...). general.debug adds details in the console.
 
 [B]Can I require sneaking?[/B]
 

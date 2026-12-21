@@ -1,7 +1,7 @@
-<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/hero.png?v=5e92ca03" style="max-width:100%" /></div>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/hero.png?v=63748e55" style="max-width:100%" /></div>
 <br />
 <p style="text-align:center;font-size:16px">Welcome new players in style. Titles, join messages, fireworks, a starter kit and a spawn point, newbie protection and rewards for everyone who says hello. A first join plugin that gives the kit exactly once: after a rejoin, a crash, on every server of a Velocity or BungeeCord network and against alt accounts.</p>
-<p style="text-align:center;font-size:16px">One jar for every version from 1.8.8 to 26.3. Works on plain Spigot, PlaceholderAPI optional, every feature can be switched off.</p>
+<p style="text-align:center;font-size:16px">One jar for every version from 1.8.8 to 26.4.1. Works on plain Spigot, PlaceholderAPI optional, every feature can be switched off.</p>
 <br />
 <div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/btn_discord.png?v=e8952e24" style="max-width:45%" /></a></div>
 <br />
@@ -24,7 +24,7 @@
 <div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/reward.gif?v=26472396" style="max-width:100%" /></div>
 <br />
 <p style="text-align:center;font-size:18px"><strong>New player protection</strong></p>
-<p style="text-align:center">No damage and no hunger for the first minutes, the timer survives a restart. Protected players can not hurt others, also not with potions, pets, fire or TNT. /np unprotect ends it early.</p>
+<p style="text-align:center">No damage and no hunger for the first minutes, the timer survives a restart. Protected players can not hurt others, also not with potions, pets, fire or TNT, and get a hint instead. Or let the first attack end the protection. /np unprotect ends it early.</p>
 <div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/protect.gif?v=75c6eb4c" style="max-width:100%" /></div>
 <br />
 <p style="text-align:center;font-size:18px"><strong>Set up in game</strong></p>
@@ -70,7 +70,7 @@ welcome-reward:
   keywords: [&quot;welcome&quot;, &quot;wb&quot;]</pre></details>
 <br />
 <div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/sec_compatibility.png?v=b03dfa78" style="max-width:100%" /></div>
-<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Server</td><td style="border:1px solid #ccc;padding:4px 8px">Spigot, Paper, Purpur, Leaf, Folia, Arclight</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Versions</td><td style="border:1px solid #ccc;padding:4px 8px">1.8.8 to 26.3, one jar</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Java</td><td style="border:1px solid #ccc;padding:4px 8px">8 or newer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Optional</td><td style="border:1px solid #ccc;padding:4px 8px">PlaceholderAPI (placeholders), no hard dependencies</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Action bar</td><td style="border:1px solid #ccc;padding:4px 8px">1.9+, 1.8 has none</td></tr></table>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Server</td><td style="border:1px solid #ccc;padding:4px 8px">Spigot, Paper, Purpur, Leaf, Folia, Arclight</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Versions</td><td style="border:1px solid #ccc;padding:4px 8px">1.8.8 to 26.4.1, one jar</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Java</td><td style="border:1px solid #ccc;padding:4px 8px">8 or newer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Optional</td><td style="border:1px solid #ccc;padding:4px 8px">PlaceholderAPI (placeholders), no hard dependencies</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Action bar</td><td style="border:1px solid #ccc;padding:4px 8px">1.9+, 1.8 has none</td></tr></table>
 <br />
 <div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/sec_faq.png?v=42adcc46" style="max-width:100%" /></div>
 <p style=""><strong>Do I need a second account to test it?</strong></p>
@@ -81,6 +81,8 @@ welcome-reward:
 <p style="">Not with the network mode: point all servers to the same shared folder and a player is new only once.</p>
 <p style=""><strong>Can players farm the starter kit with alt accounts?</strong></p>
 <p style="">Set alt-limit.max-per-ip, then only the first accounts per connection get the kit and the join commands.</p>
+<p style=""><strong>What happens when a protected player attacks someone?</strong></p>
+<p style="">By default the attack is blocked and he sees a hint how to end his protection. With protection-period.on-attack: END the attack goes through and his protection ends.</p>
 <p style=""><strong>How do I report a bug?</strong></p>
 <p style="">Run /newplayer1653 dump and send the link in our Discord.</p>
 <br />

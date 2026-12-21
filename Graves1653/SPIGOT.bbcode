@@ -1,10 +1,10 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/hero.png?v=2dd529e9[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Graves1653/img/hero.png?v=b4fc0989[/IMG][/CENTER]
 
 
 
 [CENTER][SIZE=4]Graves and death chests for your server. When a player dies, his items and XP go into a protected grave instead of onto the ground: a player head with a hologram that shows the owner and the time left. Safe in lava, void and water, protected from explosions and other players. A GravesX, AngelChest and DeadChest alternative without paid extras.[/SIZE][/CENTER]
 
-[CENTER][SIZE=4]Find the grave with a compass, teleport to it, loot it with one click and get your armor back where it was. One jar for every version from 1.8.8 to 26.3, works on plain Spigot, Paper and Folia.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Find the grave with a compass, teleport to it, loot it with one click and get your armor back where it was. One jar for every version from 1.8.8 to 26.4.1, works on plain Spigot, Paper and Folia.[/SIZE][/CENTER]
 
 
 
@@ -77,7 +77,7 @@
 [*][B]Groups[/B]: keep inventory, keep XP, protection, lifetime, XP mode and costs per permission group.
 [*][B]Rules[/B]: world whitelist or blacklist, WorldGuard flag graves1653-create and region list, disabled death causes, grave limit per permission.
 [*][B]Items[/B]: blacklist that drops or deletes, keep list for soulbound items by material, name or lore.
-[*][B]Expiry[/B]: drop, delete or keep virtual. Unloaded chunks are never force loaded.
+[*][B]Expiry[/B]: drop, delete or keep virtual, warning to the owner a few minutes before. Unloaded chunks are never force loaded.
 [*][B]XP[/B]: vanilla amount, every point or a percentage.
 [*][B]Bedrock[/B]: grave list as Floodgate form, chest menus and looting work for Geyser players.
 [*][B]PlaceholderAPI[/B]: grave count, newest grave place, time, distance, deaths top list; placeholders of other plugins in all texts.
@@ -173,6 +173,7 @@ times:
   lifetime: 2h
   count-offline: true
   expire-action: DROP     # DROP, DELETE, VIRTUAL
+  expire-warning: 5m      # warning before expiry, "" = off
 xp:
   mode: ALL               # VANILLA, ALL, PERCENT
 costs:
@@ -194,7 +195,7 @@ hologram:
 [TABLE]
 [TR][TH][/TH][TH][/TH][/TR]
 [TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Folia[/TD][/TR]
-[TR][TD]Versions[/TD][TD]1.8.8 to 26.3, one jar[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Optional[/TD][TD]Vault, PlaceholderAPI, WorldGuard 6 and 7, Geyser with Floodgate[/TD][/TR]
 [TR][TD]Lodestone compass[/TD][TD]1.16 and newer, compass target before[/TD][/TR]
