@@ -1,0 +1,227 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/hero.png?v=57657c00[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]Place a growth orb and your farm becomes a protected zone in which wheat, carrots, potatoes, nether wart, sugar cane, melons, pumpkins and saplings grow faster. Nobody else can break, harvest or change anything there unless you add them as a member. A crop growth booster, growth crystal and farm claim plugin in one, free, with upgrades that are worth it.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1 on Spigot, Paper and Folia. Works with WorldGuard 6 and 7, Vault, PlaceholderAPI and Geyser with Floodgate. Lag friendly with many orbs: no loops over every block.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Place the orb, get a farm zone[/B][/SIZE][/CENTER]
+
+[CENTER]The orb is a glowing head with a hologram above it. Its zone (radius 10 at level 1) belongs to you: plants grow up to six times as fast, and only you and your members may farm there. Hold an orb to see the zone it would make before you place it.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/place.gif?v=e0490e61[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Upgrades that are worth it[/B][/SIZE][/CENTER]
+
+[CENTER]Five levels by default: radius 10, 12, 15, 18 and 20, growth x2 up to x6. Pay with Vault money or with items, the player chooses. Any number of levels, prices, XP costs and permissions in the config.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/gui.gif?v=18bcab84[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Real farm protection[/B][/SIZE][/CENTER]
+
+[CENTER]Breaking, placing, harvesting, chests, trampling, animals, mob griefing, pistons and water from outside, fire, explosions and hoppers stealing from chests. Members get roles: Harvester, Builder or Manager.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/protect.gif?v=cf7bc82f[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]See the border[/B][/SIZE][/CENTER]
+
+[CENTER]Particles along the zone border, only for the player who wants to see them: /orb border, the menu button, or while an orb is in the hand. Action bar message when walking into a farm.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/border.gif?v=2d2a0077[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Pick it up, keep everything[/B][/SIZE][/CENTER]
+
+[CENTER]Sneak and break the orb to take it with you. Level, members, settings and statistics stay with it. Copied orb items can never create a second zone, so the orb is dupe safe.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Fair and lag friendly[/B][/SIZE][/CENTER]
+
+[CENTER]Overlapping zones never stack, only the strongest orb counts, and foreign protection can never be bypassed. Growth events cost one lookup, extra growth ticks only touch known plants in loaded chunks with a budget per tick.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Plants[/B]: wheat, carrots, potatoes, beetroots, nether wart, melon and pumpkin stems with extra fruits, cocoa, sweet berries, sugar cane, cactus, bamboo, saplings.
+[*][B]Growth modes[/B]: HYBRID (default), EVENT (lightest) or TICKS (most vanilla like). Bone meal is not multiplied unless you want it.
+[*][B]Overlap rules[/B]: none, own zones, trusted zones or all, plus a minimum distance between zones of different owners.
+[*][B]WorldGuard[/B]: orbs only where the player may build, the whole zone area is checked, flags growthorb-place and growthorb-growth.
+[*][B]Limits[/B]: placed orbs and members per permission.
+[*][B]Getting orbs[/B]: admin give, /orb buy shop, crafting recipe, /orb create for spawn farms and events.
+[*][B]Fuel[/B] (optional): orbs only boost while they have fuel.
+[*][B]Bedrock[/B]: the orb menu as Floodgate forms.
+[*][B]PlaceholderAPI[/B]: zone owner, level, role, own orbs, top farmers; placeholders of other plugins in all texts.
+[*][B]Developers[/B]: API and five events (place, pick up, upgrade, member, remove).
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, chat, action bar, title and sound per message, config auto update.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/sec_setup.png?v=be926dd3[/IMG][/CENTER]
+
+[LIST]
+[*]Put GrowthOrb1653.jar into the plugins folder and restart.
+[*]Give orbs with /orb give <player>, or turn on the shop or the recipe in config.yml.
+[*]Optional: Vault for money upgrades, WorldGuard, PlaceholderAPI, Geyser with Floodgate. Run /orb reload after changes.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/sec_commands.png?v=ebea557b[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/orb [menu][/TD][TD]Menu of your orb[/TD][TD]growthorb.use[/TD][/TR]
+[TR][TD]/orb who[/TD][TD]Who owns the zone you stand in[/TD][TD]growthorb.who[/TD][/TR]
+[TR][TD]/orb list[/TD][TD]Your placed orbs[/TD][TD]growthorb.list[/TD][/TR]
+[TR][TD]/orb trust <player> [harvest|build|manage][/TD][TD]Add a member[/TD][TD]growthorb.members[/TD][/TR]
+[TR][TD]/orb untrust <player>[/TD][TD]Remove a member[/TD][TD]growthorb.members[/TD][/TR]
+[TR][TD]/orb upgrade [money|items][/TD][TD]Upgrade your orb[/TD][TD]growthorb.upgrade[/TD][/TR]
+[TR][TD]/orb border[/TD][TD]Show zone borders[/TD][TD]growthorb.border[/TD][/TR]
+[TR][TD]/orb buy [amount][/TD][TD]Buy orbs (optional shop)[/TD][TD]growthorb.buy[/TD][/TR]
+[TR][TD]/orb top[/TD][TD]Top farmers[/TD][TD]growthorb.top[/TD][/TR]
+[TR][TD]/orb give <player> [level] [amount][/TD][TD]Give orbs[/TD][TD]growthorb.admin.give[/TD][/TR]
+[TR][TD]/orb create <owner> [level] [world x y z][/TD][TD]Place an orb for a player[/TD][TD]growthorb.admin.create[/TD][/TR]
+[TR][TD]/orb remove [id] [give][/TD][TD]Remove an orb[/TD][TD]growthorb.admin.remove[/TD][/TR]
+[TR][TD]/orb tp <id>[/TD][TD]Teleport to an orb[/TD][TD]growthorb.admin.tp[/TD][/TR]
+[TR][TD]/orb setlevel <level> [id][/TD][TD]Set the level[/TD][TD]growthorb.admin.setlevel[/TD][/TR]
+[TR][TD]/orb listall [page][/TD][TD]All placed orbs[/TD][TD]growthorb.admin.list[/TD][/TR]
+[TR][TD]/orb reload[/TD][TD]Reload config and language[/TD][TD]growthorb.reload[/TD][/TR]
+[TR][TD]/orb dump[/TD][TD]Upload a diagnosis for bug reports (mclo.gs link)[/TD][TD]growthorb.dump[/TD][/TR]
+[/TABLE]
+
+Aliases: /growthorb, /orbs, /growthorb1653
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/sec_permissions.png?v=5d3e9ff5[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]growthorb.player[/TD][TD]All player permissions (place, menu, upgrade, members, who, list, border, top)[/TD][TD]true[/TD][/TR]
+[TR][TD]growthorb.limit.<number>[/TD][TD]Placed orb limit, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]growthorb.members.<number>[/TD][TD]Members per orb, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]growthorb.bypass[/TD][TD]Ignore the protection of all zones[/TD][TD]op[/TD][/TR]
+[TR][TD]growthorb.bypass.limit / cost / overlap[/TD][TD]No limit, free upgrades, ignore overlap rules[/TD][TD]false / false / op[/TD][/TR]
+[TR][TD]growthorb.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
+[TR][TD]growthorb.dump[/TD][TD]Diagnosis upload with /orb dump[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/sec_placeholders.png?v=d7d8d5f4[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%growthorb1653_count% / _limit%[/TD][TD]Placed orbs and limit[/TD][/TR]
+[TR][TD]%growthorb1653_highest_level%[/TD][TD]Highest level of own orbs[/TD][/TR]
+[TR][TD]%growthorb1653_boosted% / _harvested%[/TD][TD]Plants boosted and harvested[/TD][/TR]
+[TR][TD]%growthorb1653_in_zone%[/TD][TD]Player stands in a zone[/TD][/TR]
+[TR][TD]%growthorb1653_zone_owner% / _level% / _growth% / _role%[/TD][TD]The zone the player stands in[/TD][/TR]
+[TR][TD]%growthorb1653_orb_<n>_level% / _x% / _y% / _z%[/TD][TD]Own orb number n[/TD][/TR]
+[TR][TD]%growthorb1653_total%[/TD][TD]Placed orbs on the server[/TD][/TR]
+[TR][TD]%growthorb1653_top_<n>_name% / _value%[/TD][TD]Top farmers[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+levels:
+  1:
+    radius: 10
+    growth: 2.0
+  2:
+    radius: 12
+    growth: 3.0
+    cost:
+      money: 2500
+      items: ["WHEAT:64", "BONE_MEAL:32"]
+upgrades:
+  pay-mode: CHOICE        # CHOICE or ALL
+zones:
+  shape: SQUARE           # SQUARE or CIRCLE
+  overlap: OWN            # NONE, OWN, TRUSTED, ALL
+growth:
+  mode: HYBRID            # HYBRID, EVENT, TICKS
+  boost-bonemeal: false
+protection:
+  pistons: true
+  explosions: true
+  hoppers: true
+limits:
+  default: 3
+fuel:
+  enabled: false
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/sec_compatibility.png?v=b03dfa78[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Folia[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Optional[/TD][TD]Vault, PlaceholderAPI, WorldGuard 6 and 7, Geyser with Floodgate[/TD][/TR]
+[TR][TD]Hologram[/TD][TD]Text display on 1.19.4 and newer, armor stands before[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]Do overlapping zones stack?[/B]
+
+No. Only the strongest orb counts, and by default only your own zones may overlap.
+
+[B]Can orbs be duplicated?[/B]
+
+No. Every orb has an id once it was placed, a copied item can not make a second zone. Menu icons carry no orb data.
+
+[B]Does it lag with many orbs?[/B]
+
+No loops over all blocks: one lookup per growth event and a small plant index per zone with a budget per tick.
+
+[B]Is bone meal faster in zones?[/B]
+
+Not by default (growth.boost-bonemeal), turn it on if you want it.
+
+[B]How do I report a bug?[/B]
+
+Run /orb dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 0 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]
