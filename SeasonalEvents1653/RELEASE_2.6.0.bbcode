@@ -1,0 +1,15 @@
+Suite update for Minecraft 26.4 and 26.4.1 with a new catch-up hint.
+[B]New[/B]
+[LIST]
+[*]Minecraft 26.4 and 26.4.1 are supported (checked against the new Spigot and Paper API, all item, sound and particle names of the templates still exist).
+[*]Players who join without a waiting door but with missed doors they can still catch up get a clickable chat hint: "You can still catch up 2 missed doors". Only for calendars with catch-up enabled. Switch it off with [FONT=Courier New]notify.catch-up.enabled: false[/FONT]. Translated into all 21 languages.
+[/LIST]
+[B]Fixes[/B]
+[LIST]
+[*]Folia: a door or hunt reward could stay marked as given when the player left in the very same tick, or when the server stopped right after the click. It now follows on the next join like on Spigot and Paper.
+[*]Ending the calendar test mode during the opening animation no longer hands out real completion or streak rewards.
+[/LIST]
+[B]Update[/B]
+[LIST]
+[*]Replace the jar and restart. [FONT=Courier New]config.yml[/FONT] and the language files get the new option and text automatically (backups [FONT=Courier New]*.bak-1[/FONT]), your settings and texts stay. Running calendars and opened doors are not touched.
+[/LIST]

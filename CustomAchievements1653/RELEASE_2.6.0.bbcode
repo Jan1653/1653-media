@@ -1,0 +1,18 @@
+[B]Minecraft 26.4 and 26.4.1[/B]
+[LIST]
+[*]Supports Minecraft 26.4 and 26.4.1 (Spigot, Paper, Folia). One jar for 1.12.2 to 26.4.1 as before.
+[/LIST]
+[B]New placeholders for scoreboards[/B]
+[LIST]
+[*][FONT=Courier New]%ca_next_name%[/FONT], [FONT=Courier New]%ca_next_progress%[/FONT], [FONT=Courier New]%ca_next_target%[/FONT], [FONT=Courier New]%ca_next_percentage%[/FONT], [FONT=Courier New]%ca_next_key%[/FONT]: the next goal of the player, the open advancement closest to completion. Hidden advancements only show up once they are started, advancements whose parent is not done yet are skipped. Empty when everything is done.
+[*][FONT=Courier New]%ca_afk%[/FONT]: [FONT=Courier New]true[/FONT] while the player is AFK.
+[/LIST]
+[B]Fixes[/B]
+[LIST]
+[*]PICKUP_ITEM counted the whole stack when a nearly full inventory could only take part of it. Now only the picked up amount counts.
+[*]Planting glow berries now counts for CROP_PLANT, and the cave vines are no longer treated as a block placed by a player (anti exploit).
+[/LIST]
+[B]Notes[/B]
+[LIST]
+[*]No config or language changes, nothing to migrate.
+[/LIST]

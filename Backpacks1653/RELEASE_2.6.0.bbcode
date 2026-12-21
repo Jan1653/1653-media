@@ -1,0 +1,15 @@
+Part of the 1653 suite update 2.6.0.
+[B]New[/B]
+[LIST]
+[*]Minecraft 26.4 and 26.4.1 support. The plugin is built and checked against the 26.4.1 Spigot and Paper API.
+[*]Full notice: when you close your own backpack and no slot is free anymore, the action bar shows "Your backpack is full" with the used slots. Optional early warning from a fill level of your choice ([FONT=Courier New]full-notice.warn-at-percent[/FONT], for example 90). Switch it off with [FONT=Courier New]full-notice.enabled: false[/FONT] or an empty text.
+[/LIST]
+[B]Fixes[/B]
+[LIST]
+[*]Clicking outside the window with a backpack item on the cursor while a backpack is open drops the item again, like in every other inventory. Before, the item filter refused it with a message.
+[*]The shortcut messages (no drop, no move) and the restore notice now follow the message type of the language file: [FONT=Courier New][actionbar][/FONT] and [FONT=Courier New][title][/FONT] work, an empty text switches them off.
+[/LIST]
+[B]Technical[/B]
+[LIST]
+[*]Version 2.6.0 everywhere. New config section [FONT=Courier New]full-notice[/FONT] and the language keys [FONT=Courier New]backpack-full[/FONT] and [FONT=Courier New]backpack-almost-full[/FONT] (all 21 languages) are added to existing files automatically on start, your values stay untouched.
+[/LIST]

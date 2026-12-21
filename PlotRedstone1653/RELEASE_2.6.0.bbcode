@@ -1,0 +1,18 @@
+[B]Minecraft 26.4 and 26.4.1[/B]
+[LIST]
+[*]Checked against the 26.4.1 server API for Paper and Spigot. Every block the plugin uses still exists, nothing it relies on was removed.
+[*]The restart after a lock leaves the new icicles and ice crystals alone, the same way it treats dripstone and amethyst buds.
+[/LIST]
+[B]New[/B]
+[LIST]
+[*]During a lock the red BossBar now runs down with the time left, so players see at a glance when redstone comes back. Set [FONT=Courier New]bossbar.lockBar: EMPTY[/FONT] to keep the old empty bar.
+[*]Tab completion for every plot argument of [FONT=Courier New]/plotredstone[/FONT]: the plot you stand on, plus locked plots for [FONT=Courier New]unlock[/FONT], exempt plots for [FONT=Courier New]exempt[/FONT] and plots with a custom limit for [FONT=Courier New]setlimit[/FONT]. [FONT=Courier New]setlimit[/FONT] also suggests [FONT=Courier New]reset[/FONT] and the default limit.
+[/LIST]
+[B]Fixes[/B]
+[LIST]
+[*]data.yml and boosts.yml could end up with a slightly older state when two saves ran at the same moment, for example a plot deletion reported by PlotSquared during the regular save. Saves now always land in the right order.
+[/LIST]
+[B]Config[/B]
+[LIST]
+[*]config.yml moves to [FONT=Courier New]config-version: 4[/FONT] with a backup [FONT=Courier New].bak-3[/FONT]. The new option [FONT=Courier New]bossbar.lockBar[/FONT] is added with its comment, your values stay. Language files do not change.
+[/LIST]

@@ -1,0 +1,20 @@
+[B]Minecraft 26.4[/B]
+[LIST]
+[*]Runs on Minecraft 26.4 and 26.4.1 (Spigot and Paper), one jar for 1.8.8 to 26.4.1 as before.
+[*]New building blocks of 26.4 such as calcite pillars count as build blocks for the build detection, like quartz and purpur pillars and shelves.
+[/LIST]
+[B]Fixes[/B]
+[LIST]
+[*]Fallen logs no longer stop a tree. Since Minecraft 1.21.5 forests have fallen trees, and when such a lying log touched a tree, the build detection thought it was a log wall and the tree could not be felled. A single straight row of lying logs with nothing built on it now counts as a fallen log and is felled together with the tree. Log walls, floors and houses are still protected.
+[/LIST]
+[B]New: /treecap check[/B]
+[LIST]
+[*]Look at a log or leaf and run [FONT=Courier New]/treecap check[/FONT] (alias [FONT=Courier New]/treecap why[/FONT]).
+[*]It tells you whether TreeCap fells this tree and how many logs and leaves it has, or the exact reason why not: a player build (with the position), too many logs, too few logs, no natural leaves, a log type that is not allowed, or a placed log.
+[*]Permission [FONT=Courier New]treecap.check[/FONT] (default: op), can be given to players too.
+[*]All texts are translated into the 21 languages.
+[/LIST]
+[B]Update[/B]
+[LIST]
+[*]config.yml and all 21 language files update themselves (version 4), a backup of the old file is kept. New keys: [FONT=Courier New]permissions.check[/FONT] and the [FONT=Courier New]check[/FONT] texts.
+[/LIST]

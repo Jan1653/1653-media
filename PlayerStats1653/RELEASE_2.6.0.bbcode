@@ -1,0 +1,19 @@
+[B]Minecraft 26.4 and 26.4.1[/B]
+[LIST]
+[*]Checked against the Spigot and Paper API of Minecraft 26.4 and 26.4.1. One jar still runs from 1.8.8 up to 26.4.1.
+[/LIST]
+[B]New[/B]
+[LIST]
+[*][FONT=Courier New]/playtimetop[/FONT] shows your own place and playtime below the list when you are not on that page, for all time, today, this week and this month. Turn it off with [FONT=Courier New]playtime.top-show-own-rank: false[/FONT].
+[*][FONT=Courier New]/playtime[/FONT] also shows the playtime of this month.
+[/LIST]
+[B]Fixes[/B]
+[LIST]
+[*][FONT=Courier New]/playtimetop[/FONT] with a page number past the end now shows the last page instead of "No playtime data available yet".
+[*]A session that ended in a crash within its first minute was counted as a session with 0 playtime forever. These empty entries are removed at the next start.
+[*]Missing dates in [FONT=Courier New]/playerinfo[/FONT] and in placeholders now show the translated "N/A" text of your language.
+[/LIST]
+[B]Config[/B]
+[LIST]
+[*]config.yml moves to version 6, language files to version 5. The new key and the new texts (translated in all 21 languages) are added automatically with comments, a backup of the old file is kept, your values stay.
+[/LIST]
