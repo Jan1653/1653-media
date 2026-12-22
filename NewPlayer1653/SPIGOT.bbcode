@@ -2,7 +2,7 @@
 
 
 
-[CENTER][SIZE=4]Welcome new players in style. Titles, join messages, fireworks, a starter kit and a spawn point, newbie protection and rewards for everyone who says hello. A first join plugin that gives the kit exactly once: after a rejoin, a crash, on every server of a Velocity or BungeeCord network and against alt accounts.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Welcome new players in style. Titles, join messages, fireworks, a starter kit and a spawn point, newbie protection, a welcome button in chat and rewards for everyone who says hello. Returning players get a welcome back. A first join plugin that gives the kit exactly once: after a rejoin, a crash, on every server of a Velocity or BungeeCord network and against alt accounts.[/SIZE][/CENTER]
 
 [CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1. Works on plain Spigot, PlaceholderAPI optional, every feature can be switched off.[/SIZE][/CENTER]
 
@@ -37,6 +37,36 @@
 [CENTER]Give starter items and teleport new players to a set spawn point or the world spawn.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/kit.gif?v=913ac242[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Welcome button[/B][/SIZE][/CENTER]
+
+[CENTER]Everyone online sees a clickable [Welcome Steve!] in chat. One click says hello with a random greeting and gives the welcome reward if it is on. Your community greets new players without typing.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Welcome back[/B][/SIZE][/CENTER]
+
+[CENTER]Returning players are greeted with the time they were away, for example 3d 4h. After a longer break everyone is told, and you can give a comeback gift.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Kit from your inventory[/B][/SIZE][/CENTER]
+
+[CENTER]Put the kit into your inventory and run /np setkit. Armor, enchantments, names and a rules book are saved, every item lands in the same slot.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Protection countdown[/B][/SIZE][/CENTER]
+
+[CENTER]A boss bar shows new players how long they are still protected. Action bar or off is possible too.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Player milestones[/B][/SIZE][/CENTER]
+
+[CENTER]Everyone sees when a new player hits a round number, for example player 100. Choose the numbers and add console commands as a gift.[/CENTER]
 
 
 
@@ -98,6 +128,9 @@
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
 [TR][TD]/newplayer1653 test [player][/TD][TD]Preview the first join[/TD][TD]newplayer1653.test[/TD][/TR]
 [TR][TD]/newplayer1653 setspawn[/TD][TD]Set the new player spawn here[/TD][TD]newplayer1653.setspawn[/TD][/TR]
+[TR][TD]/newplayer1653 setkit [clear][/TD][TD]Save your inventory as the starter kit[/TD][TD]newplayer1653.setkit[/TD][/TR]
+[TR][TD]/newplayer1653 givekit <player>[/TD][TD]Give the starter kit to a player[/TD][TD]newplayer1653.givekit[/TD][/TR]
+[TR][TD]/newplayer1653 welcome [player][/TD][TD]Greet the newest player, like the button[/TD][TD]newplayer1653.welcome[/TD][/TR]
 [TR][TD]/newplayer1653 info[/TD][TD]Plugin information[/TD][TD]newplayer1653.admin[/TD][/TR]
 [TR][TD]/newplayer1653 help[/TD][TD]Help[/TD][TD]newplayer1653.admin[/TD][/TR]
 [TR][TD]/newplayer1653 reload[/TD][TD]Reload config and language[/TD][TD]newplayer1653.admin[/TD][/TR]
@@ -113,12 +146,15 @@ Aliases: /np1653, /np
 
 [TABLE]
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]newplayer1653.welcome[/TD][TD]See and use the welcome button[/TD][TD]true[/TD][/TR]
 [TR][TD]newplayer1653.welcomereward[/TD][TD]Get the reward for greeting[/TD][TD]true[/TD][/TR]
 [TR][TD]newplayer1653.unprotect[/TD][TD]End the own new player protection[/TD][TD]true[/TD][/TR]
 [TR][TD]newplayer1653.unprotect.others[/TD][TD]End the protection of other players[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.bypass.altlimit[/TD][TD]Not limited by alt-limit[/TD][TD]op[/TD][/TR]
-[TR][TD]newplayer1653.admin[/TD][TD]Admin commands, includes setspawn and test[/TD][TD]op[/TD][/TR]
+[TR][TD]newplayer1653.admin[/TD][TD]Admin commands, includes setspawn, setkit, givekit and test[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.setspawn[/TD][TD]Set the spawn[/TD][TD]op[/TD][/TR]
+[TR][TD]newplayer1653.setkit[/TD][TD]Save the starter kit[/TD][TD]op[/TD][/TR]
+[TR][TD]newplayer1653.givekit[/TD][TD]Give the starter kit to a player[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.test[/TD][TD]Preview the first join[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.notify[/TD][TD]Message when a new player joins[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
@@ -135,13 +171,16 @@ Aliases: /np1653, /np
 [TR][TD]{count}[/TD][TD]Unique players, the number of the new player[/TD][/TR]
 [TR][TD]{online} / {maxplayers}[/TD][TD]Players online and slots[/TD][/TR]
 [TR][TD]{world}[/TD][TD]World of the player[/TD][/TR]
-[TR][TD]{newplayer}[/TD][TD]New player, in welcome reward commands[/TD][/TR]
+[TR][TD]{newplayer}[/TD][TD]New player, in welcome reward commands and greetings[/TD][/TR]
+[TR][TD]{away}[/TD][TD]Time away, in the welcome back texts and commands[/TD][/TR]
 [TR][TD]%newplayer_count%[/TD][TD]PlaceholderAPI: unique players[/TD][/TR]
 [TR][TD]%newplayer_number%[/TD][TD]PlaceholderAPI: join number of the player[/TD][/TR]
 [TR][TD]%newplayer_is_new%[/TD][TD]PlaceholderAPI: true in the first session or protection[/TD][/TR]
 [TR][TD]%newplayer_protection_left%[/TD][TD]PlaceholderAPI: protection seconds left (_formatted: 4m 12s)[/TD][/TR]
 [TR][TD]%newplayer_first_join%[/TD][TD]PlaceholderAPI: first join date (_time: with time)[/TD][/TR]
 [TR][TD]%newplayer_welcomed_by%[/TD][TD]PlaceholderAPI: players who greeted this player[/TD][/TR]
+[TR][TD]%newplayer_away%[/TD][TD]PlaceholderAPI: time away before this session (_days: full days)[/TD][/TR]
+[TR][TD]%newplayer_next_milestone%[/TD][TD]PlaceholderAPI: number of the next player milestone[/TD][/TR]
 [TR][TD]%any_papi_placeholder%[/TD][TD]Other plugins work in all texts when PlaceholderAPI is installed[/TD][/TR]
 [/TABLE]
 
@@ -160,6 +199,15 @@ starter-kit:
   items:
     - material: WOODEN_SWORD
       amount: 1
+welcome-button:
+  enabled: true
+  mode: CHAT
+welcome-back:
+  enabled: true
+  min-hours-away: 24
+milestone:
+  enabled: true
+  every: 100
 spawn-teleport:
   enabled: false
 firework:
@@ -167,6 +215,7 @@ firework:
 protection-period:
   enabled: false
   duration-seconds: 300
+  display: BOSSBAR
 welcome-reward:
   enabled: false
   time-window-seconds: 60
@@ -184,7 +233,7 @@ welcome-reward:
 [TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Optional[/TD][TD]PlaceholderAPI (placeholders), no hard dependencies[/TD][/TR]
-[TR][TD]Action bar[/TD][TD]1.9+, 1.8 has none[/TD][/TR]
+[TR][TD]Action bar, boss bar[/TD][TD]1.9+, 1.8 has none[/TD][/TR]
 [/TABLE]
 
 
@@ -202,6 +251,10 @@ No. Features set to first join only run once per player, also after a crash.
 [B]Do players get the starter kit on every server of my network?[/B]
 
 Not with the network mode: point all servers to the same shared folder and a player is new only once.
+
+[B]Can the kit have enchanted items or a rules book?[/B]
+
+Yes. Put everything into your inventory and run /np setkit.
 
 [B]Can players farm the starter kit with alt accounts?[/B]
 

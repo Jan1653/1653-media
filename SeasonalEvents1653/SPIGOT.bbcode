@@ -30,6 +30,24 @@
 
 
 
+[CENTER][SIZE=5][B]Players send each other presents[/B][/SIZE][/CENTER]
+
+[CENTER]Hold an item and type /seasonal gift <player>. The present waits wrapped until he unwraps it in a menu, also when he is offline. With a message, as a secret friend or closed until December 24th. Not unwrapped in 30 days: it goes back to the sender.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Presents fall from the sky[/B][/SIZE][/CENTER]
+
+[CENTER]Every few minutes a present, an Easter egg or a pumpkin floats down near a player. The first one who reaches it gets a random reward. Interval, rewards and look per event.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Monsters dress up[/B][/SIZE][/CENTER]
+
+[CENTER]Zombies and skeletons wear pumpkins at Halloween and presents at Christmas. Chance, items and mob list per event, the hats never drop.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Easter egg hunt and more[/B][/SIZE][/CENTER]
 
 [CENTER]Hide Easter eggs, pumpkins, presents, lucky clovers or your own heads with a placing tool. Players find them by click and get rewards per rarity, milestones and a bonus for all heads.[/CENTER]
@@ -121,6 +139,8 @@
 [LIST]
 [*][B]Event menu[/B]: /seasonal shows running events with time left, the next ones with a countdown and your hunt progress.
 [*][B]Mob drops[/B]: any item, chance, amount and mob list per event, named candy at Halloween out of the box.
+[*][B]Present for everybody[/B]: /seasonal giftall sends every player online a copy of the item in your hand.
+[*][B]Feature switch[/B]: turn particles, candy, hats, falling presents and gifts on or off per event with one command.
 [*][B]Manual control[/B]: start, stop or back to automatic by command, survives restarts.
 [*][B]Crash safe[/B]: doors and finds are saved before the reward, a lost reward follows on the next join. Double clicks never pay twice.
 [*][B]Networks[/B]: MySQL or MariaDB for doors and finds, Redis locks every door network wide.
@@ -153,6 +173,12 @@
 [TR][TD]/seasonal list | info <event>[/TD][TD]All events, details of one[/TD][TD]seasonalevents.events[/TD][/TR]
 [TR][TD]/seasonal start <event> [duration][/TD][TD]Start an event now[/TD][TD]seasonalevents.event.manage[/TD][/TR]
 [TR][TD]/seasonal stop | auto <event>[/TD][TD]Stop it, back to the automatic dates[/TD][TD]seasonalevents.event.manage[/TD][/TR]
+[TR][TD]/seasonal gift <player> [message][/TD][TD]Send the item in your hand as a present[/TD][TD]seasonalevents.gift[/TD][/TR]
+[TR][TD]/seasonal secretgift <player> [message][/TD][TD]The same without your name[/TD][TD]seasonalevents.gift[/TD][/TR]
+[TR][TD]/seasonal gifts[/TD][TD]Unwrap your presents[/TD][TD]none[/TD][/TR]
+[TR][TD]/seasonal giftall [message][/TD][TD]Present for every player online, a copy of your item[/TD][TD]seasonalevents.gift.all[/TD][/TR]
+[TR][TD]/seasonal feature <event> <feature> on | off[/TD][TD]Switch a feature of an event[/TD][TD]seasonalevents.event.manage[/TD][/TR]
+[TR][TD]/seasonal present [player] [event][/TD][TD]Let a present fall from the sky now[/TD][TD]seasonalevents.event.manage[/TD][/TR]
 [TR][TD]/seasonal simulate <date|+1|off> [time][/TD][TD]Test the dates[/TD][TD]seasonalevents.event.simulate[/TD][/TR]
 [TR][TD]/seasonal create <name> [template][/TD][TD]New event[/TD][TD]seasonalevents.event.create[/TD][/TR]
 [TR][TD]/seasonal hunt [progress|top|hint] [hunt][/TD][TD]Hunt progress, top list, hint[/TD][TD]seasonalevents.hunt[/TD][/TR]
@@ -185,6 +211,9 @@ Aliases: /events, /seasonalevents, /calendar, /adventcalendar
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
 [TR][TD]seasonalevents.events[/TD][TD]Event menu, list and info[/TD][TD]true[/TD][/TR]
 [TR][TD]seasonalevents.hunt[/TD][TD]Find hunt heads, progress, top list, hints[/TD][TD]true[/TD][/TR]
+[TR][TD]seasonalevents.gift[/TD][TD]Send presents to other players[/TD][TD]true[/TD][/TR]
+[TR][TD]seasonalevents.presents[/TD][TD]Collect falling presents[/TD][TD]true[/TD][/TR]
+[TR][TD]seasonalevents.gift.limit.<number>[/TD][TD]Presents per day for this player[/TD][TD]none[/TD][/TR]
 [TR][TD]seasonalevents.effects[/TD][TD]See the particles of running events[/TD][TD]true[/TD][/TR]
 [TR][TD]seasonalevents.use[/TD][TD]Open calendars and doors[/TD][TD]true[/TD][/TR]
 [TR][TD]seasonalevents.catchup[/TD][TD]Catch up missed doors[/TD][TD]true[/TD][/TR]
@@ -192,7 +221,8 @@ Aliases: /events, /seasonalevents, /calendar, /adventcalendar
 [TR][TD]seasonalevents.notify[/TD][TD]Announcements, join notice, reminders[/TD][TD]true[/TD][/TR]
 [TR][TD]seasonalevents.catchup.limit.<number>[/TD][TD]Catch-up limit for this player[/TD][TD]none[/TD][/TR]
 [TR][TD]seasonalevents.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
-[TR][TD]seasonalevents.event.manage[/TD][TD]Start, stop, auto[/TD][TD]op[/TD][/TR]
+[TR][TD]seasonalevents.event.manage[/TD][TD]Start, stop, auto, features, falling present[/TD][TD]op[/TD][/TR]
+[TR][TD]seasonalevents.gift.all[/TD][TD]Send a present to every player online[/TD][TD]op[/TD][/TR]
 [TR][TD]seasonalevents.event.simulate[/TD][TD]Simulate a date[/TD][TD]op[/TD][/TR]
 [TR][TD]seasonalevents.hunt.admin[/TD][TD]Place and manage hunt heads[/TD][TD]op[/TD][/TR]
 [TR][TD]seasonalevents.bypass.cooldown[/TD][TD]No dump and hint cooldown[/TD][TD]op[/TD][/TR]
@@ -211,6 +241,7 @@ Aliases: /events, /seasonalevents, /calendar, /adventcalendar
 [TR][TD]%seasonalevents_next_event%[/TD][TD]Next event (_id)[/TD][/TR]
 [TR][TD]%seasonalevents_next_event_in%[/TD][TD]Time until the next event (_seconds)[/TD][/TR]
 [TR][TD]%seasonalevents_event_<id>_active%[/TD][TD]Event running, also _name, _remaining, _starts_in, _enabled[/TD][/TR]
+[TR][TD]%seasonalevents_gifts_waiting%[/TD][TD]Presents waiting to be unwrapped[/TD][/TR]
 [TR][TD]%seasonalevents_hunt_<id>_found%[/TD][TD]Heads found, also _total, _left, _percent, _completed, _active, _name[/TD][/TR]
 [TR][TD]%seasonalevents_hunt_<id>_top_<n>_name% / _value[/TD][TD]Hunt top list[/TD][/TR]
 [TR][TD]%seasonalevents_opened%[/TD][TD]Opened doors (_<calendar> for another calendar)[/TD][/TR]
@@ -271,6 +302,10 @@ hints:
 [B]Can I test Christmas in summer?[/B]
 
 Yes. /seasonal simulate 12-24 simulates any date for the events, /advent test 12-05 for calendar doors. Nothing is saved.
+
+[B]How do I switch on presents after an update?[/B]
+
+Run /seasonal feature christmas gifts on, the same for falling-presents and mob-hats. New installs have them on for the fitting holidays.
 
 [B]Do players need a resource pack?[/B]
 

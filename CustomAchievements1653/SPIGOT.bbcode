@@ -48,6 +48,18 @@
 
 
 
+[CENTER][SIZE=5][B]Daily, weekly and monthly goals[/B][/SIZE][/CENTER]
+
+[CENTER]Add repeat: DAILY, WEEKLY, MONTHLY or a time like 12h and players can earn the reward again. A bonus for finishing all daily goals is possible too.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Goal tracker[/B][/SIZE][/CENTER]
+
+[CENTER]Players pin an advancement with a click or /ca track. A boss bar shows every step, stays after a rejoin and moves on to the next goal. Daily goals come back the next day.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Admin menu[/B][/SIZE][/CENTER]
 
 [CENTER]Create and manage advancements in game with /ca admin, or write them in advancements.yml.[/CENTER]
@@ -68,7 +80,8 @@
 
 [LIST]
 [*][B]Player menu[/B]: /ca gui lists every advancement with progress.
-[*][B]Item submission[/B]: SUBMIT_ITEM advancements take items with /ca submit.
+[*][B]Item submission[/B]: players hand in items with a click in the menu or /ca submit, all at once or in parts.
+[*][B]Rarity[/B]: the menu shows how many percent of all players completed an advancement.
 [*][B]Notifications[/B]: toast, BossBar, action bar, title and chat, each with its own settings.
 [*][B]Tracking filters[/B]: no progress in chosen worlds or game modes.
 [*][B]Anti exploit[/B]: placed blocks, own drops, repeated player kills, rejoins and AFK farms earn nothing. Every protection can be switched off.
@@ -102,6 +115,7 @@
 [TR][TD]/ca progress [player][/TD][TD]Show progress[/TD][TD]customachievements.use[/TD][/TR]
 [TR][TD]/ca top[/TD][TD]Show the leaderboard[/TD][TD]customachievements.top[/TD][/TR]
 [TR][TD]/ca submit <advancement>[/TD][TD]Hand in items[/TD][TD]customachievements.submit[/TD][/TR]
+[TR][TD]/ca track <advancement|off>[/TD][TD]Pin an advancement to the screen[/TD][TD]customachievements.track[/TD][/TR]
 [TR][TD]/ca help[/TD][TD]Help[/TD][TD]customachievements.use[/TD][/TR]
 [TR][TD]/ca admin[/TD][TD]Open the admin menu[/TD][TD]customachievements.admin[/TD][/TR]
 [TR][TD]/ca grant <player> <advancement>[/TD][TD]Grant an advancement[/TD][TD]customachievements.admin.grant[/TD][/TR]
@@ -126,6 +140,7 @@ Aliases: /customachievements, /cach, /achievements
 [TR][TD]customachievements.gui[/TD][TD]Advancement menu[/TD][TD]true[/TD][/TR]
 [TR][TD]customachievements.top[/TD][TD]Leaderboard[/TD][TD]true[/TD][/TR]
 [TR][TD]customachievements.submit[/TD][TD]Hand in items[/TD][TD]true[/TD][/TR]
+[TR][TD]customachievements.track[/TD][TD]Track an advancement[/TD][TD]true[/TD][/TR]
 [TR][TD]customachievements.progress.others[/TD][TD]Progress of other players[/TD][TD]op[/TD][/TR]
 [TR][TD]customachievements.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]customachievements.admin.create[/TD][TD]Create advancements in the menu[/TD][TD]op[/TD][/TR]
@@ -149,6 +164,9 @@ Aliases: /customachievements, /cach, /achievements
 [TR][TD]%ca_top_<n>_name% / %ca_top_<n>_value%[/TD][TD]Leaderboard place n[/TD][/TR]
 [TR][TD]%ca_login_streak% / %ca_play_time% / %ca_play_time_formatted%[/TD][TD]Login streak and time played[/TD][/TR]
 [TR][TD]%ca_next_name% / %ca_next_progress% / %ca_next_target% / %ca_next_percentage% / %ca_next_key%[/TD][TD]Next goal: the open advancement closest to completion, great for scoreboards[/TD][/TR]
+[TR][TD]%ca_tracked_name% / %ca_tracked_key% / %ca_tracked_progress% / %ca_tracked_target% / %ca_tracked_percentage%[/TD][TD]The advancement the player tracks[/TD][/TR]
+[TR][TD]%ca_repeat_<advancement>% / %ca_reset_in_<advancement>%[/TD][TD]Rhythm of a repeatable advancement and time until it starts again[/TD][/TR]
+[TR][TD]%ca_rarity_<advancement>%[/TD][TD]Percent of all players who completed it[/TD][/TR]
 [TR][TD]%ca_afk%[/TD][TD]true while the player is AFK[/TD][/TR]
 [/TABLE]
 
@@ -209,6 +227,10 @@ Yes. Your own advancements appear as extra tabs next to them.
 [B]Can players farm achievements?[/B]
 
 Placing and breaking the same block, dropping and picking up items, killing the same player again, rejoining and AFK farms earn nothing. See anti-exploit in config.yml.
+
+[B]Can I make daily or weekly goals?[/B]
+
+Yes. Add repeat: DAILY or WEEKLY to an advancement and run /ca reload. Reset time and time zone are in config.yml.
 
 [B]How do I report a bug?[/B]
 

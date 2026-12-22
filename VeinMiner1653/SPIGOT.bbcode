@@ -32,6 +32,24 @@
 
 
 
+[CENTER][SIZE=5][B]Tunnels, walls and stairs[/B][/SIZE][/CENTER]
+
+[CENTER]Dig a walkable 1x2 tunnel, a big 3x3 tunnel, a 3x3 wall or stairs up and down with one block. The outline shows the shape before you dig, ores inside the stone stay.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Harvest and replant whole fields[/B][/SIZE][/CENTER]
+
+[CENTER]Break one ripe plant with a hoe and all connected ripe plants follow. Each one is planted again for one seed from its drops, and holding the mouse button does not break the new plants. Wheat, carrots, potatoes, beetroots and nether wart.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Settings menu[/B][/SIZE][/CENTER]
+
+[CENTER]Players open /vm menu and click: vein mining on or off, start mode, pattern, outline and every block group.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Fortune, Silk Touch and durability[/B][/SIZE][/CENTER]
 
 [CENTER]Every block drops like a normal break, with Fortune and Silk Touch. The tool takes durability per block (Unbreaking counts) and the vein stops before your tool breaks.[/CENTER]
@@ -56,9 +74,9 @@
 
 
 
-[CENTER][SIZE=5][B]Groups, limits and patterns[/B][/SIZE][/CENTER]
+[CENTER][SIZE=5][B]Groups and limits[/B][/SIZE][/CENTER]
 
-[CENTER]Any block groups with tools, limits and permissions. Vein or straight tunnel: the stone group digs tunnels through stone but never takes whole stone walls in vein mode. Limits per permission, cooldown.[/CENTER]
+[CENTER]Any block groups with tools, limits and permissions. The stone group digs tunnels through stone but never takes whole stone walls in vein mode. Limits per permission, cooldown.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/tunnel.gif?v=df13031f[/IMG][/CENTER]
 
@@ -94,8 +112,9 @@
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
 [TR][TD]/vm toggle [group][/TD][TD]Vein mining on or off, all or one group[/TD][TD]veinminer.toggle[/TD][/TR]
+[TR][TD]/vm menu[/TD][TD]Your settings in a menu[/TD][TD]veinminer.menu[/TD][/TR]
 [TR][TD]/vm mode <sneak|stand|always>[/TD][TD]How vein mining starts for you[/TD][TD]veinminer.mode[/TD][/TR]
-[TR][TD]/vm pattern <vein|tunnel>[/TD][TD]Vein or straight tunnel (also through stone)[/TD][TD]veinminer.pattern[/TD][/TR]
+[TR][TD]/vm pattern <pattern>[/TD][TD]vein, tunnel, tunnel_1x2, tunnel_3x3, wall_3x3, stairs_up, stairs_down[/TD][TD]veinminer.pattern[/TD][/TR]
 [TR][TD]/vm preview [on|off][/TD][TD]Outline on or off[/TD][TD]veinminer.preview[/TD][/TR]
 [TR][TD]/vm info[/TD][TD]Your settings, limit and costs[/TD][TD]veinminer.info[/TD][/TR]
 [TR][TD]/vm groups[/TD][TD]What can be vein mined[/TD][TD]veinminer.groups[/TD][/TR]
@@ -119,6 +138,8 @@ Aliases: /veinminer, /veinminer1653, /veinmine
 [TR][TD]veinminer.player[/TD][TD]All player permissions[/TD][TD]true[/TD][/TR]
 [TR][TD]veinminer.use[/TD][TD]Vein mining[/TD][TD]true[/TD][/TR]
 [TR][TD]veinminer.group.<group>[/TD][TD]Vein mining of one group[/TD][TD]true[/TD][/TR]
+[TR][TD]veinminer.pattern.<pattern>[/TD][TD]Use one digging pattern[/TD][TD]true[/TD][/TR]
+[TR][TD]veinminer.menu[/TD][TD]Settings menu[/TD][TD]true[/TD][/TR]
 [TR][TD]veinminer.limit.<number>[/TD][TD]Max blocks per vein, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]veinminer.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]veinminer.bypass.cost / cooldown[/TD][TD]No costs, no cooldown[/TD][TD]none[/TD][/TR]
@@ -133,6 +154,7 @@ Aliases: /veinminer, /veinminer1653, /veinmine
 [TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
 [TR][TD]%veinminer_enabled%[/TD][TD]Vein mining on for the player[/TD][/TR]
 [TR][TD]%veinminer_mode% / _pattern%[/TD][TD]Activation mode and pattern[/TD][/TR]
+[TR][TD]%veinminer_pattern_id%[/TD][TD]Pattern name like tunnel_3x3[/TD][/TR]
 [TR][TD]%veinminer_blocks% / _veins%[/TD][TD]Vein mined blocks and veins[/TD][/TR]
 [TR][TD]%veinminer_last_vein%[/TD][TD]Size of the last vein[/TD][/TR]
 [TR][TD]%veinminer_cooldown_left%[/TD][TD]Seconds until the next vein[/TD][/TR]
@@ -153,6 +175,10 @@ activation:
 limits:
   max-blocks: 64
   connect: ALL          # FACES, EDGES, ALL
+patterns:
+  allowed: [VEIN, TUNNEL, TUNNEL_1X2, TUNNEL_3X3, WALL_3X3, STAIRS_UP, STAIRS_DOWN]
+  length: 5             # blocks forward
+  ores-as-vein: true    # patterns for stone, ores as a vein
 durability:
   per-block: 1          # 0 free, 1 vanilla, 2 double
   protect-tool: true
@@ -169,6 +195,11 @@ groups:
   iron:
     blocks: [IRON_ORE, DEEPSLATE_IRON_ORE]
     tools: [PICKAXE]
+  crops:
+    crops: true         # only ripe plants
+    replant: true
+    blocks: [WHEAT, CARROTS, POTATOES, BEETROOTS, NETHER_WART]
+    tools: [HOE]
 [/CODE]
 [/SPOILER]
 
@@ -195,7 +226,11 @@ No. The outline uses glowing blocks or particles, everything is vanilla.
 
 [B]Why does the tunnel stop?[/B]
 
-A tunnel goes through blocks of one group: a stone tunnel stops at ores. Its length is max-blocks of the group (stone: 12).
+The 1x1 tunnel stops at ores and is at most 12 blocks long. The bigger patterns go 5 blocks forward, both can be changed in config.yml.
+
+[B]Can I turn off 3x3 tunnels?[/B]
+
+Yes. Remove the pattern from patterns.allowed in config.yml or deny veinminer.pattern.tunnel_3x3.
 
 [B]Does it work with claims and regions?[/B]
 

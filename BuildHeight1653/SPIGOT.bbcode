@@ -54,9 +54,21 @@
 
 
 
+[CENTER][SIZE=5][B]Connected worlds[/B][/SIZE][/CENTER]
+
+[CENTER]Fall out of the End and drop from the sky of the overworld, fall through the bottom into the Nether, or climb over the top into the world above. Always a safe arrival, one command to connect: /bh link.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Visible build limit[/B][/SIZE][/CENTER]
+
+[CENTER]Particles show the build limit when a player comes close to it with a block in hand. Follows world, group and WorldGuard limits, /bh border turns it off per player.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Void rescue, flight limit, height display[/B][/SIZE][/CENTER]
 
-[CENTER]Teleport instead of dying in the void, a height limit for elytra and creative flight, thin air zones and your Y in the action bar or boss bar.[/CENTER]
+[CENTER]Teleport instead of dying in the void, a height limit for elytra and creative flight, thin air zones with protective armor and your Y in the action bar or boss bar.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/void.gif?v=169ce827[/IMG] [IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/display.gif?v=dab94b1a[/IMG][/CENTER]
 
@@ -73,7 +85,7 @@
 [*][B]Setup assistant[/B]: /bh setup with clickable options.
 [*][B]Folia[/B]: region and entity schedulers, async teleports.
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
-[*][B]Developer API[/B]: BuildHeightAPI and four events.
+[*][B]Developer API[/B]: BuildHeightAPI and five events.
 [/LIST]
 
 
@@ -96,6 +108,7 @@
 [TR][TD]/bh info [world][/TD][TD]Height rules of a world[/TD][TD]buildheight.info[/TD][/TR]
 [TR][TD]/bh limits [player][/TD][TD]Where you can build[/TD][TD]buildheight.limits[/TD][/TR]
 [TR][TD]/bh display [on|off][/TD][TD]Height display[/TD][TD]buildheight.display[/TD][/TR]
+[TR][TD]/bh border [on|off][/TD][TD]Visible build limit[/TD][TD]buildheight.border[/TD][/TR]
 [TR][TD]/bh unstuck[/TD][TD]Leave the nether roof[/TD][TD]buildheight.unstuck[/TD][/TR]
 [TR][TD]/bh height[/TD][TD]World heights and status[/TD][TD]buildheight.height[/TD][/TR]
 [TR][TD]/bh height set <dimension> <min-y> <top> [terrain][/TD][TD]New world height, optional deep terrain[/TD][TD]buildheight.height[/TD][/TR]
@@ -105,6 +118,8 @@
 [TR][TD]/bh height cancel[/TD][TD]Drop or undo a change before the restart[/TD][TD]buildheight.height[/TD][/TR]
 [TR][TD]/bh confirm[/TD][TD]Confirm a height change[/TD][TD]buildheight.height[/TD][/TR]
 [TR][TD]/bh backup[/TD][TD]Back up all worlds now[/TD][TD]buildheight.backup[/TD][/TR]
+[TR][TD]/bh link[/TD][TD]List connected worlds[/TD][TD]buildheight.link[/TD][/TR]
+[TR][TD]/bh link <below|above> <world|off> [from-world] [both][/TD][TD]Connect a world at the bottom or top, both ways with both[/TD][TD]buildheight.link[/TD][/TR]
 [TR][TD]/bh setup[/TD][TD]Setup assistant[/TD][TD]buildheight.setup[/TD][/TR]
 [TR][TD]/bh reload[/TD][TD]Reload config and language[/TD][TD]buildheight.reload[/TD][/TR]
 [TR][TD]/bh dump[/TD][TD]Diagnosis link for bug reports[/TD][TD]buildheight.dump[/TD][/TR]
@@ -120,6 +135,8 @@ Aliases: /buildheight, /bh, /worldheight
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
 [TR][TD]buildheight.player[/TD][TD]All player permissions[/TD][TD]true[/TD][/TR]
 [TR][TD]buildheight.rescue[/TD][TD]Rescued from the void[/TD][TD]true[/TD][/TR]
+[TR][TD]buildheight.link.use[/TD][TD]Get to connected worlds[/TD][TD]true[/TD][/TR]
+[TR][TD]buildheight.border[/TD][TD]Visible build limit[/TD][TD]true[/TD][/TR]
 [TR][TD]buildheight.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]buildheight.bypass.limit[/TD][TD]Build outside the limits[/TD][TD]op[/TD][/TR]
 [TR][TD]buildheight.bypass.netherroof[/TD][TD]Use the nether roof[/TD][TD]op[/TD][/TR]
@@ -136,11 +153,12 @@ Aliases: /buildheight, /bh, /worldheight
 [TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
 [TR][TD]%buildheight_y%[/TD][TD]Player Y[/TD][/TR]
 [TR][TD]%buildheight_build_max% / _build_min%[/TD][TD]Build limits at the player[/TD][/TR]
-[TR][TD]%buildheight_to_limit%[/TD][TD]Blocks up to the build limit[/TD][/TR]
+[TR][TD]%buildheight_to_limit% / _to_bottom%[/TD][TD]Blocks up to and down to the build limits[/TD][/TR]
 [TR][TD]%buildheight_world_max% / _world_min%[/TD][TD]Height of the player world[/TD][/TR]
 [TR][TD]%buildheight_height_overworld_max%[/TD][TD]Data pack height per dimension[/TD][/TR]
 [TR][TD]%buildheight_above_roof%[/TD][TD]Player is on the nether roof[/TD][/TR]
-[TR][TD]%buildheight_zone%[/TD][TD]Current height effect zone[/TD][/TR]
+[TR][TD]%buildheight_zone% / _zone_protected%[/TD][TD]Current height effect zone, protected by armor[/TD][/TR]
+[TR][TD]%buildheight_link_below% / _link_above%[/TD][TD]Connected world[/TD][/TR]
 [/TABLE]
 
 
@@ -166,6 +184,12 @@ worlds:
   world_nether:
     nether-roof:
       enabled: true
+  world_the_end:
+    world-link:
+      below:
+        world: world   # fall from the End into the overworld
+limit-border:
+  default-on: true
 world-height:
   backup:
     enabled: true

@@ -32,6 +32,18 @@
 
 
 
+[CENTER][SIZE=5][B]Find the lag machine[/B][/SIZE][/CENTER]
+
+[CENTER]Type /redstoneload and see which machines cause the load, with position, block and share. The spots glow in the world, only for you. After a lock the plot members are told the worst spot.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Limits per rank[/B][/SIZE][/CENTER]
+
+[CENTER]Give ranks more redstone and more hoppers with a simple permission like plotredstone.limit.4000. It works for all plots the player owns, also while the owner is offline.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Redstone boost[/B][/SIZE][/CENTER]
 
 [CENTER]Players raise the limit of their plot for a while with /redstoneboost. The quota is set per permission.[/CENTER]
@@ -42,7 +54,7 @@
 
 [CENTER][SIZE=5][B]Hopper limit[/B][/SIZE][/CENTER]
 
-[CENTER]A maximum number of hoppers per plot, with a bonus for merged plots.[/CENTER]
+[CENTER]A maximum number of hoppers per plot, with a bonus for merged plots. Hopper minecarts can count too, and /redstoneload shows how many are used.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/hopper.gif?v=1cb91a64[/IMG][/CENTER]
 
@@ -50,7 +62,7 @@
 
 [CENTER][SIZE=5][B]Staff tools[/B][/SIZE][/CENTER]
 
-[CENTER]See the plots with the highest load, lift locks, exempt plots and set custom limits.[/CENTER]
+[CENTER]See the plots with the highest load, find the machine behind it, lift locks, exempt plots and set custom limits.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/staff.gif?v=dd811144[/IMG][/CENTER]
 
@@ -64,15 +76,15 @@
 [*][B]Pistons[/B]: piston clocks and flying machines are measured per pushed block and stopped on locked and empty plots.
 [*][B]No loopholes[/B]: merging or unlinking plots never lifts a lock, deleted plots leave no data behind.
 [*][B]Warning[/B]: an action bar warning shortly before the limit is reached.
-[*][B]Alerts[/B]: notify staff and log every lock to the console.
+[*][B]Alerts[/B]: notify staff and log every lock to the console, with the spot that caused most of the load.
 [*][B]Worlds[/B]: limit the plugin to chosen plot worlds.
 [*][B]Restart[/B]: clocks run on by themselves after a lock and when someone steps back onto an empty plot.
 [*][B]Levers[/B]: still work on a locked plot, so the part that caused the lock can be switched off.
-[*][B]PlaceholderAPI[/B]: load, limit, lock, boost and top list placeholders, and placeholders of other plugins in every message.
+[*][B]PlaceholderAPI[/B]: load, limit, lock, hotspot, rank, boost and top list placeholders, and placeholders of other plugins in every message.
 [*][B]Messages[/B]: every text can go to chat, action bar or title, play a sound, or be switched off.
 [*][B]Diagnostics[/B]: status, inspect, a live debug view and /plotredstone dump for bug reports.
 [*][B]Tab completion[/B]: plot arguments suggest the plot you stand on and the locked, exempt or custom limit plots.
-[*][B]Developers[/B]: API with lock and unlock events.
+[*][B]Developers[/B]: API with lock and unlock events, including the spots that caused a lock.
 [*][B]Folia[/B]: ready, needs a PlotSquared build that runs on Folia.
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, versioned config migration with backups.
 [/LIST]
@@ -84,7 +96,7 @@
 [LIST]
 [*]Install the PlotSquared version that fits your server.
 [*]Put PlotRedstone1653.jar into your plugins folder and restart the server.
-[*]Give players plotredstone.boost if they may boost their plot.
+[*]Give players plotredstone.boost if they may boost their plot, and ranks plotredstone.limit.<number> for a higher limit.
 [*]Adjust config.yml and the language file, then run /plotredstone reload.
 [/LIST]
 
@@ -95,7 +107,9 @@
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
 [TR][TD]/redstoneboost[/TD][TD]Boost the plot you stand on[/TD][TD]plotredstone.boost[/TD][/TR]
+[TR][TD]/redstoneload[/TD][TD]Load of your plot, hoppers used and where the load comes from[/TD][TD]plotredstone.load[/TD][/TR]
 [TR][TD]/plotredstone top[/TD][TD]Plots with the highest load[/TD][TD]plotredstone.top[/TD][/TR]
+[TR][TD]/plotredstone find [world/id][/TD][TD]Where the load of any plot comes from[/TD][TD]plotredstone.find[/TD][/TR]
 [TR][TD]/plotredstone status [world/id][/TD][TD]Lock state, load and limit[/TD][TD]plotredstone.admin[/TD][/TR]
 [TR][TD]/plotredstone unlock [world/id][/TD][TD]Lift a lock[/TD][TD]plotredstone.unlock[/TD][/TR]
 [TR][TD]/plotredstone unlockall[/TD][TD]Lift every lock[/TD][TD]plotredstone.unlock[/TD][/TR]
@@ -107,7 +121,7 @@
 [TR][TD]/plotredstone reload[/TD][TD]Reload config and language[/TD][TD]plotredstone.reload[/TD][/TR]
 [/TABLE]
 
-Aliases: /pr1653
+Aliases: /pr1653, /plotload
 
 
 
@@ -117,8 +131,11 @@ Aliases: /pr1653
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
 [TR][TD]plotredstone.boost[/TD][TD]Boost with the default quota[/TD][TD]op[/TD][/TR]
 [TR][TD]plotredstone.boost.<number>[/TD][TD]Boosts per time window, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]plotredstone.load[/TD][TD]See the load of the plot and its source on own plots[/TD][TD]everyone[/TD][/TR]
+[TR][TD]plotredstone.limit.<number>[/TD][TD]Redstone limit for all plots of the player, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]plotredstone.hoppers.<number>[/TD][TD]Hopper limit for all plots of the player, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]plotredstone.admin[/TD][TD]Admin command[/TD][TD]op[/TD][/TR]
-[TR][TD]plotredstone.unlock / exempt / setlimit / top[/TD][TD]Staff tools[/TD][TD]op[/TD][/TR]
+[TR][TD]plotredstone.unlock / exempt / setlimit / top / find[/TD][TD]Staff tools[/TD][TD]op[/TD][/TR]
 [TR][TD]plotredstone.reload[/TD][TD]Reload[/TD][TD]op[/TD][/TR]
 [TR][TD]plotredstone.notify[/TD][TD]Message when a plot is locked[/TD][TD]op[/TD][/TR]
 [TR][TD]plotredstone.bypass[/TD][TD]Plot is never locked while the holder stands on it[/TD][TD]none[/TD][/TR]
@@ -156,9 +173,17 @@ bossbar:
   thresholds:
     yellow: 0.8
     red: 0.95
+rankLimits:
+  enabled: true
+loadFinder:
+  enabled: true
+  spots: 3
+  markSeconds: 10
+  tellOnLock: true
 hopperLimit:
   base: 20
   mergeBonusCap: 10
+  countMinecarts: true
 [/CODE]
 [/SPOILER]
 
@@ -173,6 +198,7 @@ hopperLimit:
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Required[/TD][TD]PlotSquared legacy 3.x, v4, v5, v6 or v7[/TD][/TR]
 [TR][TD]BossBar[/TD][TD]1.9+, on 1.8.8 messages go to chat[/TD][/TR]
+[TR][TD]Glowing spots[/TD][TD]1.19.4+, flames on older versions[/TD][/TR]
 [/TABLE]
 
 
@@ -185,7 +211,11 @@ No. Only the plot over its budget is paused, every other plot keeps running.
 
 [B]Can I give big builders more room?[/B]
 
-Yes. Set a custom limit with /plotredstone setlimit or exempt the plot.
+Yes. Give the rank a permission like plotredstone.limit.4000, set a custom limit with /plotredstone setlimit or exempt the plot.
+
+[B]How do I find the machine that causes the lag?[/B]
+
+Stand on the plot and type /redstoneload, or use /plotredstone find as staff. The spots with the highest load are listed and marked in the world.
 
 [B]Do players have to restart their machines after a lock?[/B]
 
@@ -193,7 +223,7 @@ No. Clocks run on by themselves when the lock ends. Flip off the part that cause
 
 [B]Which placeholders are there?[/B]
 
-Load, limit, status, lock time, hoppers, boost and a top list, all under %plotredstone_...%. The full table is in the README.
+Load, limit, status, lock time, hotspot, hoppers, rank limits, boost and a top list, all under %plotredstone_...%. The full table is in the README.
 
 [B]Can players dodge a lock with pistons or by merging plots?[/B]
 

@@ -64,6 +64,30 @@
 
 
 
+[CENTER][SIZE=5][B]Change the price of an open order[/B][/SIZE][/CENTER]
+
+[CENTER]Right click your order and pick a new price. No cancelling, the filled part stays, buy orders only pay the difference.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Outbid message[/B][/SIZE][/CENTER]
+
+[CENTER]You are told when another player offers a better price than your best order. The order list shows the better price too.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Price alerts and favorites[/B][/SIZE][/CENTER]
+
+[CENTER]Get a message when an item is cheap enough to buy or worth enough to sell, also right after joining. Favorite items have their own category.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Live price signs[/B][/SIZE][/CENTER]
+
+[CENTER]Write [Bazaar] and an item on a sign. It shows the current buy and sell price, a right click opens the item in the market.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
 
 [LIST]
@@ -75,6 +99,7 @@
 [*][B]Input[/B]: dialog window on 1.21.6+, Bedrock forms with Floodgate, chat everywhere else.
 [*][B]Notifications[/B]: sale messages with sound on every server, a summary on join, /bz notify to switch them off, trade history and top traders.
 [*][B]Price history[/B]: 7 day chart, recent trades of every item, trend in /bz price.
+[*][B]Resell[/B]: sell items straight from the collection box (right click or /bz resell), they never touch the inventory.
 [*][B]Search[/B]: find items by any word of the name, one match opens the item directly.
 [*][B]Staff tools[/B]: remove orders, block items, pause the whole market, statistics, daily log files.
 [*][B]Menus[/B]: items can not be taken out (shift, number keys, F, double click, drag).
@@ -104,13 +129,17 @@
 [TR][TD]/bz instasell [hand|all][/TD][TD]Sell instantly to buy orders[/TD][TD]bazaar.sell[/TD][/TR]
 [TR][TD]/bz buy <item> [amount][/TD][TD]Buy instantly[/TD][TD]bazaar.buy[/TD][/TR]
 [TR][TD]/bz order <item> <amount> <price>[/TD][TD]Create a buy order[/TD][TD]bazaar.order[/TD][/TR]
-[TR][TD]/bz orders[/TD][TD]Own orders, click to cancel[/TD][TD]bazaar.use[/TD][/TR]
+[TR][TD]/bz orders[/TD][TD]Own orders, cancel or change the price[/TD][TD]bazaar.use[/TD][/TR]
+[TR][TD]/bz reprice <id> <price|best|undercut>[/TD][TD]New price for an open order[/TD][TD]bazaar.reprice[/TD][/TR]
+[TR][TD]/bz resell <item> <price|best|undercut> [amount][/TD][TD]Sell offer straight from the collection box[/TD][TD]bazaar.offer[/TD][/TR]
+[TR][TD]/bz favorite [item][/TD][TD]Add or remove a favorite[/TD][TD]bazaar.favorite[/TD][/TR]
+[TR][TD]/bz alert [item] [below|above|off] [price][/TD][TD]Price alerts, without arguments a list[/TD][TD]bazaar.alert[/TD][/TR]
 [TR][TD]/bz collect[/TD][TD]Collection box[/TD][TD]bazaar.use[/TD][/TR]
 [TR][TD]/bz collect all[/TD][TD]Take all money and items at once[/TD][TD]bazaar.use[/TD][/TR]
 [TR][TD]/bz price [item][/TD][TD]Prices in chat[/TD][TD]bazaar.price[/TD][/TR]
 [TR][TD]/bz history[/TD][TD]Own trades[/TD][TD]bazaar.history[/TD][/TR]
 [TR][TD]/bz top[/TD][TD]Top traders[/TD][TD]bazaar.top[/TD][/TR]
-[TR][TD]/bz notify [on|off][/TD][TD]Own sale and purchase messages on or off[/TD][TD]bazaar.notify[/TD][/TR]
+[TR][TD]/bz notify [on|off][/TD][TD]Own sale, purchase and outbid messages on or off[/TD][TD]bazaar.notify[/TD][/TR]
 [TR][TD]/bz admin <remove|cancelall|orders|history|block|unblock|freeze|additem|stats>[/TD][TD]Staff tools[/TD][TD]bazaar.admin.*[/TD][/TR]
 [TR][TD]/bz reload[/TD][TD]Reload config, language and items[/TD][TD]bazaar.reload[/TD][/TR]
 [TR][TD]/bz dump[/TD][TD]Diagnosis link for bug reports[/TD][TD]bazaar.dump[/TD][/TR]
@@ -128,6 +157,7 @@ Aliases: /bazaar, /market
 [TR][TD]bazaar.limit.<group>[/TD][TD]More and bigger orders (config groups)[/TD][TD]none[/TD][/TR]
 [TR][TD]bazaar.tax.<group>[/TD][TD]Lower sell tax (config groups)[/TD][TD]none[/TD][/TR]
 [TR][TD]bazaar.admin[/TD][TD]All staff permissions[/TD][TD]op[/TD][/TR]
+[TR][TD]bazaar.sign[/TD][TD]Create and break price signs[/TD][TD]op[/TD][/TR]
 [TR][TD]bazaar.limit.bypass[/TD][TD]No order limits[/TD][TD]op[/TD][/TR]
 [TR][TD]bazaar.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
 [/TABLE]
@@ -145,6 +175,7 @@ Aliases: /bazaar, /market
 [TR][TD]%bazaar_collect_money% / %bazaar_collect_items%[/TD][TD]Waiting in the collection box[/TD][/TR]
 [TR][TD]%bazaar_earned% / %bazaar_trades%[/TD][TD]Own statistics[/TD][/TR]
 [TR][TD]%bazaar_notify%[/TD][TD]Own sale messages on or off[/TD][/TR]
+[TR][TD]%bazaar_favorites% / %bazaar_alerts%[/TD][TD]Own favorites and active price alerts[/TD][/TR]
 [TR][TD]%bazaar_top_<n>_name% / %bazaar_top_<n>_value%[/TD][TD]Top traders[/TD][/TR]
 [/TABLE]
 
@@ -169,6 +200,10 @@ orders:
   undercut-step: 0.1
 instant:
   price-tolerance-percent: 5
+watchlist:
+  max-alerts: 10        # price alerts per player
+signs:
+  header: "[Bazaar]"    # first line of a price sign
 products:
   any-item:
     enabled: false
@@ -199,6 +234,10 @@ Yes. With payout DIRECT the money is paid via Vault right away, otherwise it wai
 [B]Can players dupe items with fast clicks or server crashes?[/B]
 
 No. Every action is one database transaction, one action per player at a time, and the player file is saved right after items move.
+
+[B]How do I create a price sign?[/B]
+
+Place a sign with [Bazaar] on the first line and the item below, for example diamond. You need bazaar.sign.
 
 [B]Does it work on a network?[/B]
 

@@ -1,8 +1,8 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/hero.png?v=e7256025[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/hero.png?v=7ece830a[/IMG][/CENTER]
 
 
 
-[CENTER][SIZE=4]Know your community. Playtime tracker with leaderboards, player stats, server analytics, peak hours and where your players come from (GeoIP with VPN check), all in game.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Reward playtime and know your community. Playtime rewards, a statistics menu with leaderboards, leaderboard signs, server analytics and where your players come from (GeoIP with VPN check), all in game.[/SIZE][/CENTER]
 
 [CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1. Built in SQLite database, no setup needed.[/SIZE][/CENTER]
 
@@ -13,6 +13,36 @@
 
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Playtime rewards[/B][/SIZE][/CENTER]
+
+[CENTER]Reward players for their playtime: once at a goal like 24 hours, or again after every hour. Console commands, title, sound, broadcast and permission per reward. Given automatically or picked up in a menu with progress bars. Nine milestones are ready to use.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]AFK time[/B][/SIZE][/CENTER]
+
+[CENTER]AFK players earn no rewards, and AFK pools do not help. Your choice if AFK time counts as playtime.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Statistics menu[/B][/SIZE][/CENTER]
+
+[CENTER]/stats shows kills, deaths, mob kills, mined blocks, distance, jumps, fish and playtime with the rank of the player, offline players included. One click opens the top 10 with player heads.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Leaderboard signs[/B][/SIZE][/CENTER]
+
+[CENTER]Put any top list on a sign: playtime, today, this week, this month or a statistic. A player head above the sign shows who holds the place.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Welcome message[/B][/SIZE][/CENTER]
+
+[CENTER]On the first join of the day players see their playtime, their rank and how long it takes to the next reward. On every join or off, your choice.[/CENTER]
 
 
 
@@ -59,6 +89,8 @@
 [CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
 
 [LIST]
+[*][B]Import[/B]: /playerstats import takes over the playtime and statistics Minecraft already counted, so nobody starts at 0.
+[*][B]Hidden players[/B]: /playerstats hide leaves staff or test accounts out of every leaderboard and rank.
 [*][B]Player origins[/B]: /playerorigin shows where your players come from by country.
 [*][B]Sessions[/B]: average session length and current session per player.
 [*][B]Placeholders[/B]: playtime, rank and top lists for scoreboards and holograms.
@@ -91,6 +123,12 @@
 [TR][TD]/playtime [player][/TD][TD]Playtime, today, this week, this month and rank[/TD][TD]playerstats1653.playtime[/TD][/TR]
 [TR][TD]/playtimetop [page][/TD][TD]Playtime leaderboard[/TD][TD]playerstats1653.playtimetop[/TD][/TR]
 [TR][TD]/playtimetop <today|week|month> [page][/TD][TD]Leaderboard for a period[/TD][TD]playerstats1653.playtimetop.period[/TD][/TR]
+[TR][TD]/stats [player][/TD][TD]Statistics menu with ranks, chat version for the console[/TD][TD]playerstats1653.stats[/TD][/TR]
+[TR][TD]/statstop <category> [page][/TD][TD]Top list: playtime, kills, deaths, mobkills, blocks, distance, jumps, fish[/TD][TD]playerstats1653.stats.top[/TD][/TR]
+[TR][TD]/playtimerewards[/TD][TD]Playtime rewards with progress[/TD][TD]playerstats1653.rewards[/TD][/TR]
+[TR][TD]/playtimerewards reset <player> <reward|all>[/TD][TD]Forget the rewards a player already got[/TD][TD]playerstats1653.rewards.reset[/TD][/TR]
+[TR][TD]/playerstats import[/TD][TD]Import statistics and playtime from Minecraft[/TD][TD]playerstats1653.import[/TD][/TR]
+[TR][TD]/playerstats hide <player>[/TD][TD]Hide a player from all leaderboards, again to show[/TD][TD]playerstats1653.hide[/TD][/TR]
 [TR][TD]/serverstats[/TD][TD]Server analytics[/TD][TD]playerstats1653.serverstats[/TD][/TR]
 [TR][TD]/playerorigin[/TD][TD]Players by country[/TD][TD]playerstats1653.playerorigin[/TD][/TR]
 [TR][TD]/iplookup <player>[/TD][TD]Country, timezone and local time[/TD][TD]playerstats1653.iplookup[/TD][/TR]
@@ -100,7 +138,7 @@
 [TR][TD]/playerstats backup[/TD][TD]Copy the database to the backups folder[/TD][TD]playerstats1653.backup[/TD][/TR]
 [/TABLE]
 
-Aliases: /pinfo, /pi, /pt, /pttop, /topplaytime, /sstats, /serveranalytics, /porigin, /origins, /iplook, /geoip, /pstats, /ps1653, /ps
+Aliases: /pinfo, /pi, /pt, /pttop, /topplaytime, /mystats, /topstats, /ptrewards, /ptr, /sstats, /serveranalytics, /porigin, /origins, /iplook, /geoip, /pstats, /ps1653, /ps
 
 
 
@@ -110,7 +148,14 @@ Aliases: /pinfo, /pi, /pt, /pttop, /topplaytime, /sstats, /serveranalytics, /por
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
 [TR][TD]playerstats1653.playtime[/TD][TD]Own playtime[/TD][TD]true[/TD][/TR]
 [TR][TD]playerstats1653.playtimetop / .period[/TD][TD]Leaderboards[/TD][TD]true[/TD][/TR]
+[TR][TD]playerstats1653.stats / .stats.others / .stats.top[/TD][TD]Statistics menu, other players, top lists[/TD][TD]true[/TD][/TR]
+[TR][TD]playerstats1653.rewards[/TD][TD]Playtime rewards[/TD][TD]true[/TD][/TR]
 [TR][TD]playerstats1653.help[/TD][TD]Help and version[/TD][TD]true[/TD][/TR]
+[TR][TD]playerstats1653.rewards.reset[/TD][TD]Reset rewards of a player[/TD][TD]op[/TD][/TR]
+[TR][TD]playerstats1653.sign[/TD][TD]Leaderboard signs[/TD][TD]op[/TD][/TR]
+[TR][TD]playerstats1653.import[/TD][TD]Import from Minecraft[/TD][TD]op[/TD][/TR]
+[TR][TD]playerstats1653.hide[/TD][TD]Hide players from the leaderboards[/TD][TD]op[/TD][/TR]
+[TR][TD]playerstats1653.afk.bypass[/TD][TD]Never counted as AFK[/TD][TD]false[/TD][/TR]
 [TR][TD]playerstats1653.playtime.others[/TD][TD]Playtime of other players[/TD][TD]op[/TD][/TR]
 [TR][TD]playerstats1653.playerinfo[/TD][TD]Player details[/TD][TD]op[/TD][/TR]
 [TR][TD]playerstats1653.ip[/TD][TD]IP and geo data in player details[/TD][TD]op[/TD][/TR]
@@ -136,6 +181,13 @@ Aliases: /pinfo, /pi, /pt, /pttop, /topplaytime, /sstats, /serveranalytics, /por
 [TR][TD]%playerstats1653_first_join% / _last_join%[/TD][TD]Join dates[/TD][/TR]
 [TR][TD]%playerstats1653_top_<n>_name% / _value% / _hours%[/TD][TD]Leaderboard place n[/TD][/TR]
 [TR][TD]%playerstats1653_top_<today|week|month>_<n>_name% / _value%[/TD][TD]Leaderboard place n of a period[/TD][/TR]
+[TR][TD]%playerstats1653_playtime_active%[/TD][TD]Playtime without AFK time[/TD][/TR]
+[TR][TD]%playerstats1653_afk% / %playerstats1653_afk_time%[/TD][TD]true or false / all AFK time[/TD][/TR]
+[TR][TD]%playerstats1653_next_reward% / %playerstats1653_next_reward_time% / %playerstats1653_next_reward_percent%[/TD][TD]Next playtime reward: name, missing time, progress 0 to 100[/TD][/TR]
+[TR][TD]%playerstats1653_rewards_ready%[/TD][TD]Rewards ready to pick up[/TD][/TR]
+[TR][TD]%playerstats1653_stat_<statistic>%[/TD][TD]kills, deaths, mobkills, blocks, distance, jumps, fish; add _raw for the plain number (distance in meters)[/TD][/TR]
+[TR][TD]%playerstats1653_stat_kdr%[/TD][TD]Kills per death[/TD][/TR]
+[TR][TD]%playerstats1653_top_<statistic>_<n>_name% / _value%[/TD][TD]Place n of a statistic[/TD][/TR]
 [TR][TD]%playerstats1653_total_players% / _unique_today% / _unique_week%[/TD][TD]Known players, joins today and this week[/TD][/TR]
 [/TABLE]
 
@@ -150,6 +202,16 @@ language: en_US
 playtime:
   top-page-size: 10
   top-show-own-rank: true  # your place below the list
+  join-message: DAILY      # playtime on join: DAILY, ALWAYS or NEVER
+afk:
+  enabled: true
+  after-minutes: 5
+  count-as-playtime: true  # false = playtime stops while AFK
+menus:
+  enabled: true            # false = answers in chat
+signs:
+  update-seconds: 60
+  heads: true
 placeholders:
   cache-seconds: 30
   top-size: 10
@@ -166,6 +228,7 @@ features:
   geoip-on-join: true
   name-history: true
   server-stats: true
+  statistics: true
   skin-tracking: true
   vpn-detection: true
 [/CODE]
@@ -191,6 +254,14 @@ features:
 [B]Do I need MySQL?[/B]
 
 No. Everything is stored in a local SQLite file.
+
+[B]How do I set up playtime rewards?[/B]
+
+Edit rewards.yml: a goal with at: 24h or a repeating reward with every: 1h, plus the commands to run. Then /playerstats reload. Goals without commands are milestones with a title and a sound.
+
+[B]Do players keep the playtime they had before?[/B]
+
+Yes. Run /playerstats import once: it takes over the playtime Minecraft counted itself. Goals that are already reached are given at the next join.
 
 [B]Can players see IP addresses?[/B]
 

@@ -1,4 +1,4 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/hero.png?v=67321a41[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/hero.png?v=b77545bb[/IMG][/CENTER]
 
 
 
@@ -40,6 +40,24 @@
 
 
 
+[CENTER][SIZE=5][B]Quick deposit[/B][/SIZE][/CENTER]
+
+[CENTER]Sneak and punch a chest: every item it already holds moves from your inventory into it. No command, no menu.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Find items[/B][/SIZE][/CENTER]
+
+[CENTER]/finditem diamond shows which chests around you hold the item, even inside shulker boxes and bundles. /finditem mending finds enchanted gear and books. Particles only you see mark the chests and lead to the nearest one.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Locked slots[/B][/SIZE][/CENTER]
+
+[CENTER]Click the slots that belong to your gear. Sorting, /unload, /dump, quick deposit, refill and best tools never take anything out of them.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Hotbar refill[/B][/SIZE][/CENTER]
 
 [CENTER]Used up blocks, food, pearls, ice balls, potions and arrows refill themselves. Broken tools are replaced from your inventory.[/CENTER]
@@ -69,7 +87,7 @@
 [LIST]
 [*][B]Sort order[/B]: categories like tools, weapons, armor, food and ores in categories.yml.
 [*][B]Items stay intact[/B]: names, enchantments and NBT are never changed.
-[*][B]Protection aware[/B]: /unload only uses chests the player may open (WorldGuard, GriefPrevention, PlotSquared, Lands, Towny, LWC).
+[*][B]Protection aware[/B]: /unload, quick deposit and /finditem only use chests the player may open (WorldGuard, GriefPrevention, PlotSquared, Lands, Towny, LWC).
 [*][B]Other plugins[/B]: menus and backpacks of other plugins are never sorted.
 [*][B]Dupe safe[/B]: every action runs in one step on the right thread.
 [*][B]Paper[/B]: best tool uses the real break speed including enchantments.
@@ -107,6 +125,9 @@
 [TR][TD]/invsort <player>[/TD][TD]Sort the inventory of another player (also console)[/TD][TD]inventorytools.sort.inventory.others[/TD][/TR]
 [TR][TD]/unload [radius][/TD][TD]Into chests with the same items[/TD][TD]inventorytools.unload[/TD][/TR]
 [TR][TD]/dump [radius][/TD][TD]Into all nearby chests[/TD][TD]inventorytools.dump[/TD][/TR]
+[TR][TD]Sneak + punch a chest[/TD][TD]Quick deposit into this chest[/TD][TD]inventorytools.quickdeposit[/TD][/TR]
+[TR][TD]/finditem [item] [radius][/TD][TD]Which nearby chests hold the item or enchantment (no item: the one in your hand)[/TD][TD]inventorytools.find[/TD][/TR]
+[TR][TD]/lockslots[/TD][TD]Lock slots of your inventory[/TD][TD]inventorytools.lockslots[/TD][/TR]
 [TR][TD]/refill [on|off][/TD][TD]Refill on or off[/TD][TD]inventorytools.refill[/TD][/TR]
 [TR][TD]/besttools [on|off][/TD][TD]Best tool on or off[/TD][TD]inventorytools.besttools[/TD][/TR]
 [TR][TD]/besttools weapon [on|off][/TD][TD]Best weapon on or off[/TD][TD]inventorytools.besttools.weapon[/TD][/TR]
@@ -117,7 +138,7 @@
 [TR][TD]/invtools dump[/TD][TD]Upload a diagnosis for bug reports (mclo.gs link)[/TD][TD]inventorytools.debugdump[/TD][/TR]
 [/TABLE]
 
-Aliases: /inventorytools, /inventorytools1653, /it1653, /chestsort, /isort, /bt, /besttool
+Aliases: /inventorytools, /inventorytools1653, /it1653, /chestsort, /isort, /bt, /besttool, /searchitem, /itemfind, /lockslot, /slotlock
 
 
 
@@ -130,9 +151,12 @@ Aliases: /inventorytools, /inventorytools1653, /it1653, /chestsort, /isort, /bt,
 [TR][TD]inventorytools.unload / dump[/TD][TD]Unload and dump[/TD][TD]true[/TD][/TR]
 [TR][TD]inventorytools.refill[/TD][TD]Refill[/TD][TD]true[/TD][/TR]
 [TR][TD]inventorytools.besttools / besttools.weapon[/TD][TD]Best tool and weapon[/TD][TD]true[/TD][/TR]
+[TR][TD]inventorytools.quickdeposit / lockslots / find[/TD][TD]Quick deposit, locked slots, /finditem[/TD][TD]true[/TD][/TR]
 [TR][TD]inventorytools.help / settings[/TD][TD]Help and settings menu[/TD][TD]true[/TD][/TR]
 [TR][TD]inventorytools.admin[/TD][TD]All permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]inventorytools.unload.radius.<n>[/TD][TD]Radius up to n (max. 64)[/TD][TD]false[/TD][/TR]
+[TR][TD]inventorytools.find.radius.<n>[/TD][TD]/finditem radius up to n (max. 64)[/TD][TD]false (op: 64)[/TD][/TR]
+[TR][TD]inventorytools.find.nocooldown[/TD][TD]No /finditem cooldown[/TD][TD]op[/TD][/TR]
 [TR][TD]inventorytools.unload.anyradius[/TD][TD]Radius up to 64[/TD][TD]op[/TD][/TR]
 [TR][TD]inventorytools.unload.nocooldown[/TD][TD]No /unload and /dump cooldown[/TD][TD]op[/TD][/TR]
 [TR][TD]inventorytools.toggle.others / sort.inventory.others[/TD][TD]Settings and sorting of other players[/TD][TD]op[/TD][/TR]
@@ -147,10 +171,12 @@ Aliases: /inventorytools, /inventorytools1653, /it1653, /chestsort, /isort, /bt,
 
 [TABLE]
 [TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
-[TR][TD]%inventorytools_<setting>%[/TD][TD]true or false: autosort, clicksort, invclicksort, refill, besttools, weapon[/TD][/TR]
+[TR][TD]%inventorytools_<setting>%[/TD][TD]true or false: autosort, clicksort, invclicksort, refill, besttools, weapon, quickdeposit[/TD][/TR]
 [TR][TD]%inventorytools_<setting>_status%[/TD][TD]ON or OFF text from the language file[/TD][/TR]
 [TR][TD]%inventorytools_unload_cooldown%[/TD][TD]Seconds until /unload works again[/TD][/TR]
 [TR][TD]%inventorytools_unload_max_radius%[/TD][TD]Highest /unload radius of the player[/TD][/TR]
+[TR][TD]%inventorytools_locked_slots%[/TD][TD]Number of slots the player locked[/TD][/TR]
+[TR][TD]%inventorytools_find_cooldown%[/TD][TD]Seconds until /finditem works again[/TD][/TR]
 [TR][TD]%inventorytools_version%[/TD][TD]Plugin version[/TD][/TR]
 [/TABLE]
 
@@ -165,6 +191,7 @@ defaults:
   click-sort: true
   refill: true
   best-tools: false
+  quick-deposit: true
 sorting:
   enabled: true
   click:
@@ -174,6 +201,13 @@ unload:
   default-radius: 8
   max-radius: 16
   check-protection: true
+quick-deposit:
+  ignore-tools: true
+search:
+  default-radius: 16
+  max-radius: 24
+  shulker-boxes: 300
+  only-visible: true
 refill:
   blocks: true
   tools: true
@@ -211,6 +245,18 @@ No. Only real container blocks and the own ender chest are sorted.
 [B]Can /unload lose or duplicate items?[/B]
 
 No. Every stack is copied into the chests in one step, whatever does not fit stays in the same slot. Oversized stacks from other plugins stay in your inventory.
+
+[B]/unload takes items I want to keep?[/B]
+
+Run /lockslots and click their slots. Nothing is taken out of a locked slot.
+
+[B]Can /finditem find hidden chests of other players?[/B]
+
+No. It only shows chests the player may open and has in sight. Set search.only-visible to false to search through walls, for servers where every chest is protected.
+
+[B]Quick deposit does nothing after the update?[/B]
+
+On servers updated from an older version it starts switched off. Players turn it on in /invtools settings, or set defaults.quick-deposit to true.
 
 [B]How do I report a bug?[/B]
 

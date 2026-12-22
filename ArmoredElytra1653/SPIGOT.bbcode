@@ -60,9 +60,27 @@
 
 [CENTER][SIZE=5][B]Flight rules[/B][/SIZE][/CENTER]
 
-[CENTER]World list, glide permission per tier, firework cooldown, max speed and no gliding in combat (own combat tag or CombatLog1653).[/CENTER]
+[CENTER]World list, glide permission per tier, firework cooldown, max speed, less damage when flying into walls and no gliding in combat (own combat tag or CombatLog1653).[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/ArmoredElytra1653/img/flight.gif?v=bc4bd0a3[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Takeoff from the ground[/B][/SIZE][/CENTER]
+
+[CENTER]Hold sneak, look up and let go: you are thrown up and start to glide. Costs one firework rocket by default, height, charge time and price are up to you. Players can switch it off with /ae takeoff.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Elytra trails[/B][/SIZE][/CENTER]
+
+[CENTER]Ten particle trails from flame to rainbow with /ae trail, own trails in the config and one permission per trail. Invisible and vanished players never show one.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Flight display[/B][/SIZE][/CENTER]
+
+[CENTER]Speed, height, durability and rockets while gliding, as action bar or boss bar. Every player switches it with /ae hud.[/CENTER]
 
 
 
@@ -88,6 +106,7 @@
 [*]Put ArmoredElytra1653.jar into your plugins folder and restart the server.
 [*]Anvil: elytra left, chestplate right. Take the armored elytra.
 [*]Grindstone: put it in to get both parts back.
+[*]Take off: wear it, hold sneak and look up until the bar is full, then let go.
 [*]Adjust config.yml and the language file, then run /ae reload.
 [/LIST]
 
@@ -101,6 +120,9 @@
 [TR][TD]/ae split[/TD][TD]Split the held armored elytra[/TD][TD]armoredelytra.command.split[/TD][/TR]
 [TR][TD]/ae info[/TD][TD]Tier, form, armor and durability (held or worn)[/TD][TD]armoredelytra.info[/TD][/TR]
 [TR][TD]/ae look <elytra|chestplate|armor_look>[/TD][TD]Change the form[/TD][TD]armoredelytra.look[/TD][/TR]
+[TR][TD]/ae takeoff [on|off][/TD][TD]Your own takeoff from the ground on or off[/TD][TD]armoredelytra.takeoff[/TD][/TR]
+[TR][TD]/ae trail [name|off][/TD][TD]Particle trail while gliding[/TD][TD]armoredelytra.trail[/TD][/TR]
+[TR][TD]/ae hud [on|off|actionbar|bossbar][/TD][TD]Flight display[/TD][TD]armoredelytra.hud[/TD][/TR]
 [TR][TD]/ae tiers[/TD][TD]All tiers and costs[/TD][TD]armoredelytra.tiers[/TD][/TR]
 [TR][TD]/ae give <player> <tier> [form] [amount][/TD][TD]Give armored elytras[/TD][TD]armoredelytra.give[/TD][/TR]
 [TR][TD]/ae reload[/TD][TD]Reload config and language[/TD][TD]armoredelytra.reload[/TD][/TR]
@@ -122,6 +144,9 @@ Aliases: /armoredelytra, /armoredelytra1653, own names in the config
 [TR][TD]armoredelytra.fly.<tier>[/TD][TD]Glide with this tier[/TD][TD]true[/TD][/TR]
 [TR][TD]armoredelytra.split / repair / enchant[/TD][TD]Grindstone, repair, books[/TD][TD]true[/TD][/TR]
 [TR][TD]armoredelytra.look.<form>[/TD][TD]Switch to this form[/TD][TD]true[/TD][/TR]
+[TR][TD]armoredelytra.takeoff[/TD][TD]Take off from the ground[/TD][TD]true[/TD][/TR]
+[TR][TD]armoredelytra.hud[/TD][TD]Flight display[/TD][TD]true[/TD][/TR]
+[TR][TD]armoredelytra.trail / .trail.<name>[/TD][TD]Trails, one permission per trail[/TD][TD]true[/TD][/TR]
 [TR][TD]armoredelytra.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]armoredelytra.bypass.firework[/TD][TD]No firework cooldown[/TD][TD]op[/TD][/TR]
 [TR][TD]armoredelytra.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
@@ -141,6 +166,8 @@ Aliases: /armoredelytra, /armoredelytra1653, own names in the config
 [TR][TD]%armoredelytra_can_fly%[/TD][TD]May glide here now[/TD][/TR]
 [TR][TD]%armoredelytra_in_combat%[/TD][TD]Combat tag[/TD][/TR]
 [TR][TD]%armoredelytra_firework_cooldown%[/TD][TD]Seconds until the next boost[/TD][/TR]
+[TR][TD]%armoredelytra_gliding_speed%[/TD][TD]Blocks per second while gliding[/TD][/TR]
+[TR][TD]%armoredelytra_trail% / _hud% / _takeoff%[/TD][TD]Trail, flight display and takeoff of the player[/TD][/TR]
 [/TABLE]
 
 
@@ -161,6 +188,10 @@ crafting:
 flight:
   worlds: {mode: BLACKLIST, list: []}
   firework: {enabled: true, cooldown-seconds: 0}
+  crash-damage-percent: 100
+  takeoff: {enabled: true, start: RELEASE, height: 12}
+  hud: {enabled: true, default-on: false, display: ACTIONBAR}
+  trails: {enabled: true, default: none}
 tiers:
   diamond:
     chestplate: DIAMOND_CHESTPLATE

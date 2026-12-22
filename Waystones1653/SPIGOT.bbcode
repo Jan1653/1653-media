@@ -34,9 +34,27 @@
 
 [CENTER][SIZE=5][B]Travel menu[/B][/SIZE][/CENTER]
 
-[CENTER]All known waystones with pages, search, sorting by name, distance or newest and custom icons.[/CENTER]
+[CENTER]All known waystones with pages, search, sorting by name, distance or newest and custom icons. It remembers how you sorted it.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Waystones1653/img/menu.gif?v=c10dcc9a[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Your animals travel along[/B][/SIZE][/CENTER]
+
+[CENTER]The horse you ride, animals on a lead and your own pets arrive with you. You sit on your horse again and the lead stays on.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Warp scroll[/B][/SIZE][/CENTER]
+
+[CENTER]A craftable item for one trip. Right click it anywhere, pick a waystone and go. It is only used up when you arrive.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Favorites[/B][/SIZE][/CENTER]
+
+[CENTER]Press Q on a waystone in the menu to pin it to the top with a gold star.[/CENTER]
 
 
 
@@ -71,11 +89,13 @@
 [*][B]Fair payments[/B]: the cost is taken right before the teleport and refunded if it fails.
 [*][B]Safe teleports[/B]: no landing in lava, walls, holes, portals, water plants, icicles or brittle ice. Portals or world changes during the warmup cancel it.
 [*][B]Countdown[/B]: the warmup countdown as a title, in the action bar or both. It disappears as soon as you arrive.
+[*][B]Particles[/B]: runes float above waystones and a burst shows where players leave and arrive. Both can be changed or turned off.
+[*][B]Animals[/B]: each one gets its own safe spot with enough room, else it stays and you get the lead back. Animals tamed by other players never come along.
 [*][B]PlaceholderAPI[/B]: own placeholders (nearest waystone, cooldown, top owners ...) and placeholders of other plugins in every message.
 [*][B]Messages[/B]: every message as chat, action bar, title or sound.
 [*][B]Bug reports[/B]: /waystones dump uploads a diagnosis and gives you a link.
 [*][B]Developers[/B]: API with events for create, discover, teleport and remove.
-[*][B]Worlds[/B]: allow or deny travel between worlds, world blacklist, optional travel only from a waystone.
+[*][B]Worlds[/B]: allow or deny travel between worlds, world blacklist, optional travel only from a waystone or with a warp scroll.
 [*][B]Limits[/B]: waystone limit per permission and a minimum distance between waystones.
 [*][B]Menus[/B]: items can not be taken out (shift, number keys, F, double click, drag).
 [*][B]Folia[/B]: region and entity schedulers, async teleports.
@@ -106,6 +126,8 @@
 [TR][TD]/waystones visibility <waystone> <public|private|global>[/TD][TD]Who can use it[/TD][TD]waystones1653.visibility[/TD][/TR]
 [TR][TD]/waystones share <waystone> <player>[/TD][TD]Give a player access[/TD][TD]waystones1653.share[/TD][/TR]
 [TR][TD]/waystones unshare <waystone> <player>[/TD][TD]Remove access[/TD][TD]waystones1653.share[/TD][/TR]
+[TR][TD]/waystones favorite <waystone>[/TD][TD]Pin a waystone to the top of the menu[/TD][TD]waystones1653.favorite[/TD][/TR]
+[TR][TD]/waystones givescroll [player] [amount][/TD][TD]Give warp scrolls[/TD][TD]waystones1653.admin.give[/TD][/TR]
 [TR][TD]/waystones give [player] [amount][/TD][TD]Give waystone items[/TD][TD]waystones1653.admin.give[/TD][/TR]
 [TR][TD]/waystones admin <list|tp|delete|rename>[/TD][TD]Admin tools, tp also for another player[/TD][TD]waystones1653.admin.*[/TD][/TR]
 [TR][TD]/waystones reload[/TD][TD]Reload config and language[/TD][TD]waystones1653.reload[/TD][/TR]
@@ -124,6 +146,9 @@ Aliases: /waystone, /ws, /waypoints, /wp
 [TABLE]
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
 [TR][TD]waystones1653.player[/TD][TD]All player permissions[/TD][TD]true[/TD][/TR]
+[TR][TD]waystones1653.companions[/TD][TD]Animals travel along[/TD][TD]true[/TD][/TR]
+[TR][TD]waystones1653.scroll.use / scroll.craft[/TD][TD]Use and craft warp scrolls[/TD][TD]true[/TD][/TR]
+[TR][TD]waystones1653.favorite[/TD][TD]Pin waystones in the menu[/TD][TD]true[/TD][/TR]
 [TR][TD]waystones1653.waypoints.<number>[/TD][TD]Waypoint limit, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]waystones1653.limit.<number>[/TD][TD]Waystone limit, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]waystones1653.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
@@ -141,6 +166,7 @@ Aliases: /waystone, /ws, /waypoints, /wp
 [TABLE]
 [TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
 [TR][TD]%waystones1653_discovered%[/TD][TD]Waystones in the player list[/TD][/TR]
+[TR][TD]%waystones1653_favorites%[/TD][TD]Favorites of the player[/TD][/TR]
 [TR][TD]%waystones1653_owned% / _owned_limit%[/TD][TD]Owned waystones and limit[/TD][/TR]
 [TR][TD]%waystones1653_waypoints% / _waypoints_limit%[/TD][TD]Waypoints and limit[/TD][/TR]
 [TR][TD]%waystones1653_cooldown% / _cooldown_formatted%[/TD][TD]Time until the next teleport[/TD][/TR]
@@ -175,6 +201,14 @@ costs:
     per-blocks: 1000
     max: 5
     cross-world: 3
+warp-scroll:
+  enabled: true
+  free: true           # false = scroll and normal cost
+companions:
+  mount: true
+  leashed: true
+  pets: true
+  max: 8
 [/CODE]
 [/SPOILER]
 
@@ -202,6 +236,10 @@ No. Everything is vanilla.
 [B]Can I change the recipe?[/B]
 
 Yes. Shape and ingredients are in config.yml.
+
+[B]Can players only travel from waystones?[/B]
+
+Yes. Set teleport.require-waystone to true. Warp scrolls still work, warp-scroll.enabled turns them off.
 
 [B]How do I report a bug?[/B]
 

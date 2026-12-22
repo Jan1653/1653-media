@@ -48,6 +48,24 @@
 
 
 
+[CENTER][SIZE=5][B]Trusted friends[/B][/SIZE][/CENTER]
+
+[CENTER]Use /graves trust to let a friend open your graves, even during the protection and while you are offline. You are told who took items from your grave, and what happened while you were away when you join. Ranks can get a bigger friend list.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Grave looks[/B][/SIZE][/CENTER]
+
+[CENTER]Players pick the look of their graves in a menu: head, chest, tombstone, pumpkin, ender chest, bones or crystal. Every look is free or needs a permission, a nice perk for ranks. Add your own blocks in the config.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Light beam to the grave[/B][/SIZE][/CENTER]
+
+[CENTER]A beam of light above the grave shows the way from up to 96 blocks. Only you and players you trust see it, so no stranger is led to the loot. Minecraft 1.9 and newer.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Safe placement, items never lost[/B][/SIZE][/CENTER]
 
 [CENTER]Lava deaths go to the surface or the last safe spot, void deaths to the last safe spot, with a glass support block. No space or a forbidden region? The grave becomes virtual and stays reachable with /graves.[/CENTER]
@@ -79,7 +97,7 @@
 [*][B]Items[/B]: blacklist that drops or deletes, keep list for soulbound items by material, name or lore.
 [*][B]Expiry[/B]: drop, delete or keep virtual, warning to the owner a few minutes before. Unloaded chunks are never force loaded.
 [*][B]XP[/B]: vanilla amount, every point or a percentage.
-[*][B]Bedrock[/B]: grave list as Floodgate form, chest menus and looting work for Geyser players.
+[*][B]Bedrock[/B]: grave list and grave looks as Floodgate forms, chest menus and looting work for Geyser players.
 [*][B]PlaceholderAPI[/B]: grave count, newest grave place, time, distance, deaths top list; placeholders of other plugins in all texts.
 [*][B]Developers[/B]: API and events for create, loot and remove.
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, chat, action bar, title and sound per message, config auto update.
@@ -107,6 +125,9 @@
 [TR][TD]/graves compass [number][/TD][TD]Compass to a grave[/TD][TD]graves.compass[/TD][/TR]
 [TR][TD]/graves retrieve [number][/TD][TD]Loot from far away (optional)[/TD][TD]graves.retrieve[/TD][/TR]
 [TR][TD]/graves unlock [number][/TD][TD]Make a grave public[/TD][TD]graves.unlock[/TD][/TR]
+[TR][TD]/graves trust [player][/TD][TD]Let a friend open your graves, or show your list[/TD][TD]graves.trust[/TD][/TR]
+[TR][TD]/graves untrust <player>[/TD][TD]Take that back[/TD][TD]graves.trust[/TD][/TR]
+[TR][TD]/graves style [name][/TD][TD]Pick the look of your graves[/TD][TD]graves.style[/TD][/TR]
 [TR][TD]/graves list <player>[/TD][TD]Graves of a player[/TD][TD]graves.list.others[/TD][/TR]
 [TR][TD]/graves open <player> [number][/TD][TD]Open any grave[/TD][TD]graves.admin.open[/TD][/TR]
 [TR][TD]/graves remove <player> <number|all> [drop][/TD][TD]Remove graves[/TD][TD]graves.admin.remove[/TD][/TR]
@@ -125,12 +146,15 @@ Aliases: /grave, /graves1653, /deaths
 
 [TABLE]
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
-[TR][TD]graves.player[/TD][TD]All player permissions (create, list, teleport, compass, unlock, retrieve, loot public graves)[/TD][TD]true[/TD][/TR]
+[TR][TD]graves.player[/TD][TD]All player permissions (create, list, teleport, compass, unlock, retrieve, trust, style, loot public graves)[/TD][TD]true[/TD][/TR]
 [TR][TD]graves.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]graves.keep.inventory / graves.keep.xp[/TD][TD]Keep items or levels, no grave[/TD][TD]false[/TD][/TR]
 [TR][TD]graves.bypass.cost / cooldown / limit[/TD][TD]No costs, no teleport wait, no limit[/TD][TD]false[/TD][/TR]
 [TR][TD]graves.limit.<number>[/TD][TD]Own grave limit, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]graves.trust.limit.<number>[/TD][TD]Own number of trusted players, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]graves.group.<name>[/TD][TD]Group from the config[/TD][TD]none[/TD][/TR]
+[TR][TD]graves.loot.trusted[/TD][TD]Loot protected graves of players who trust you[/TD][TD]true[/TD][/TR]
+[TR][TD]graves.style.<look>[/TD][TD]Grave look that is not free[/TD][TD]op[/TD][/TR]
 [TR][TD]graves.dump[/TD][TD]Diagnosis upload with /graves dump[/TD][TD]op[/TD][/TR]
 [TR][TD]graves.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
 [/TABLE]
@@ -144,6 +168,8 @@ Aliases: /grave, /graves1653, /deaths
 [TR][TD]%graves1653_count%[/TD][TD]Active graves of the player[/TD][/TR]
 [TR][TD]%graves1653_limit%[/TD][TD]Grave limit[/TD][/TR]
 [TR][TD]%graves1653_deaths% / _looted%[/TD][TD]Graves created and looted[/TD][/TR]
+[TR][TD]%graves1653_trusted% / _trusted_limit%[/TD][TD]Trusted players and how many are allowed[/TD][/TR]
+[TR][TD]%graves1653_style%[/TD][TD]Picked grave look[/TD][/TR]
 [TR][TD]%graves1653_total%[/TD][TD]Active graves on the server[/TD][/TR]
 [TR][TD]%graves1653_latest_world% / _x% / _y% / _z%[/TD][TD]Place of the newest grave[/TD][/TR]
 [TR][TD]%graves1653_latest_time% / _protection% / _status%[/TD][TD]Time left and state[/TD][/TR]
@@ -182,6 +208,14 @@ groups:
   vip:
     permission: graves.group.vip
     lifetime: 6h
+styles:
+  list:
+    tombstone:
+      block: MOSSY_COBBLESTONE_WALL
+      free: true          # false = graves.style.tombstone
+beam:
+  range: 96               # light beam for the owner
+  for-trusted: true       # friends see it too
 hologram:
   text-display: true      # 1.19.4+, else armor stands
   see-through: false
@@ -199,7 +233,7 @@ hologram:
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Optional[/TD][TD]Vault, PlaceholderAPI, WorldGuard 6 and 7, Geyser with Floodgate[/TD][/TR]
 [TR][TD]Lodestone compass[/TD][TD]1.16 and newer, compass target before[/TD][/TR]
-[TR][TD]Particles[/TD][TD]1.9 and newer[/TD][/TR]
+[TR][TD]Particles and light beam[/TD][TD]1.9 and newer[/TD][/TR]
 [TR][TD]Text display hologram[/TD][TD]1.19.4 and newer, armor stands before[/TD][/TR]
 [/TABLE]
 

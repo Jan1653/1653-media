@@ -40,9 +40,27 @@
 
 
 
+[CENTER][SIZE=5][B]Region menu[/B][/SIZE][/CENTER]
+
+[CENTER]Rent, buy, extend, manage members, teleport or end a rent in one menu. Open it with /rm menu, in the browser or by sneaking and right clicking a market sign.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Visible region borders[/B][/SIZE][/CENTER]
+
+[CENTER]Colored particles show where a region ends, only for the player who asks. Works on every version and with WorldGuard polygons.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Info when you walk in[/B][/SIZE][/CENTER]
+
+[CENTER]The action bar shows if a region is free, what it costs or who owns it.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Region browser[/B][/SIZE][/CENTER]
 
-[CENTER]Filter free, rent, buy and own regions, sort by price and click to teleport.[/CENTER]
+[CENTER]Filter free, rent, buy and own regions, sort by price or distance, click for the menu or to teleport.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/gui.gif?v=0493a37f[/IMG][/CENTER]
 
@@ -67,6 +85,8 @@
 [CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
 
 [LIST]
+[*][B]Prices per block[/B]: write 2/m2 or 0.1/m3 as price and the size of the region is counted for you.
+[*][B]Region groups[/B]: change price, period or any other setting for a whole group with one command, prices also in percent like +10%.
 [*][B]Members[/B]: add friends to a region, synced to WorldGuard and PlotSquared.
 [*][B]Limits[/B]: per permission group and per region group, total, rent and buy.
 [*][B]Reminders[/B]: chat and title before a rent runs out, warning on login.
@@ -96,6 +116,8 @@
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
 [TR][TD]/rm gui [mine][/TD][TD]Region browser[/TD][TD]regionmarket.gui[/TD][/TR]
+[TR][TD]/rm menu [region][/TD][TD]Region menu[/TD][TD]regionmarket.menu[/TD][/TR]
+[TR][TD]/rm show [region][/TD][TD]Show the region border[/TD][TD]regionmarket.border[/TD][/TR]
 [TR][TD]/rm list [free|rent|buy|mine|all] [page][/TD][TD]List regions[/TD][TD]regionmarket.list[/TD][/TR]
 [TR][TD]/rm info [region][/TD][TD]Region details, owners see their refund right now[/TD][TD]regionmarket.info[/TD][/TR]
 [TR][TD]/rm rent | buy [region][/TD][TD]Rent or buy a region[/TD][TD]regionmarket.rent / buy[/TD][/TR]
@@ -106,7 +128,8 @@
 [TR][TD]/rm autoextend <region> <on|off>[/TD][TD]Automatic extension[/TD][TD]regionmarket.autoextend[/TD][/TR]
 [TR][TD]/rm tp [region][/TD][TD]Teleport to a region[/TD][TD]regionmarket.teleport[/TD][/TR]
 [TR][TD]/rm wand | pos1 | pos2 | create[/TD][TD]Create cuboid market regions[/TD][TD]regionmarket.create[/TD][/TR]
-[TR][TD]/rm set <region> <setting> <value>[/TD][TD]Price, period, group and more[/TD][TD]regionmarket.set[/TD][/TR]
+[TR][TD]/rm set <region> <setting> <value>[/TD][TD]Price (100, 2/m2, +10%), period, group and more[/TD][TD]regionmarket.set[/TD][/TR]
+[TR][TD]/rm set group:<group> <setting> <value>[/TD][TD]Same setting for a whole region group[/TD][TD]regionmarket.set[/TD][/TR]
 [TR][TD]/rm snapshot | reset <region>[/TD][TD]Save or apply the reset state[/TD][TD]regionmarket.snapshot / reset[/TD][/TR]
 [TR][TD]/rm import <areashop|arm>[/TD][TD]Import regions[/TD][TD]regionmarket.import[/TD][/TR]
 [TR][TD]/rm reload[/TD][TD]Reload config and language[/TD][TD]regionmarket.reload[/TD][/TR]
@@ -146,6 +169,7 @@ Aliases: /regionmarket, /regionmarket1653
 [TR][TD]%regionmarket_total%[/TD][TD]All market regions[/TD][/TR]
 [TR][TD]%regionmarket_region_<name>_time%[/TD][TD]Time left of a region[/TD][/TR]
 [TR][TD]%regionmarket_region_<name>_owner% / _price% / _status%[/TD][TD]Owner, price and status[/TD][/TR]
+[TR][TD]%regionmarket_here% / _here_<field>%[/TD][TD]Region the player stands in, and its price, owner, status ...[/TD][/TR]
 [TR][TD]%regionmarket_next_expiry% / _next_expiry_region%[/TD][TD]Rent of the player that ends first[/TD][/TR]
 [TR][TD]%regionmarket_member% / _rented%[/TD][TD]Member regions of the player, rented regions[/TD][/TR]
 [TR][TD]%regionmarket_limit_total% / _limit_rent% / _limit_buy%[/TD][TD]Limits of the player[/TD][/TR]
@@ -173,6 +197,11 @@ buy:
 expiry:
   reminders: [3d, 1d, 1h, 10m]
   offline-notices: true   # messages for offline owners on their next join
+border:
+  enabled: true
+  seconds: 15
+entry-info:
+  show: ALL               # ALL, FREE, NONE
 inactivity:
   enabled: false
   rent-days: 14
