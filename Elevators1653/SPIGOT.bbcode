@@ -1,0 +1,248 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/hero.png?v=bfcf4d12[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]Put an elevator block on every floor, jump on it to go up and sneak to go down. No commands, no signs, no redstone. Players craft their own elevators in 16 colors, give every floor a name, choose who may use it and hide it as any other block. A simple lift and teleport block plugin for survival, skyblock, towny and city servers.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]Looking for an Iron Elevators or Simple Elevators alternative? Plain blocks like iron blocks work too, and /elevator import takes over your old setup. One jar for every version from 1.8.8 to 26.4.1 on Spigot, Paper and Folia.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Jump up, sneak down[/B][/SIZE][/CENTER]
+
+[CENTER]Every elevator brings you to the next one above or below it, up to 64 blocks away and through any ceiling. The action bar shows the floor and where you can go.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/ride.gif?v=1c434232[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Easy to build[/B][/SIZE][/CENTER]
+
+[CENTER]Craft two elevators from 8 wool and an ender pearl and place one on every floor. Only the same color connects, so several lifts fit next to each other or into one shaft. A dye changes the color.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/build.gif?v=dc9f0ea6[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Floor menu with names[/B][/SIZE][/CENTER]
+
+[CENTER]Right click an elevator to see all floors of the shaft and click the one you want. Name floors in the menu, with a command or in an anvil.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/menu.gif?v=4abb89f0[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Camouflage[/B][/SIZE][/CENTER]
+
+[CENTER]Click a block in the settings menu and the elevator looks like it, perfect for hidden bases and nice floors. You keep the block.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/camouflage.gif?v=24c340e0[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Public, members or private[/B][/SIZE][/CENTER]
+
+[CENTER]Every owner decides who may use a floor. New floors take over the settings of the shaft, and one click changes all floors at once.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Animals and vehicles come along[/B][/SIZE][/CENTER]
+
+[CENTER]Horses, boats and minecarts, animals on a lead, and animals or villagers that stand on the elevator.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]No escape from fights[/B][/SIZE][/CENTER]
+
+[CENTER]No rides for 15 seconds after a hit between players. CombatLog1653, CombatLogX and PvPManager are supported.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Safe and protected[/B][/SIZE][/CENTER]
+
+[CENTER]Nobody ends up in a wall. Pistons, explosions, fire and other players can not move or destroy an elevator, and they survive a server crash without duplicates.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Plain block elevators[/B]: iron blocks or combinations of up to 5 blocks without item and owner, with an own permission per type.
+[*][B]Costs per ride[/B] (optional): Vault money, XP levels or items. Own elevators are free.
+[*][B]Rules[/B]: longest and shortest way, solid blocks in between, cooldown, warmup, limits per permission, worlds.
+[*][B]WorldGuard[/B]: flags elevators-use and elevators-place.
+[*][B]Claims[/B]: GriefPrevention, Lands, Towny and PlotSquared.
+[*][B]WorldEdit[/B]: a removed elevator is off and comes back with //undo. Elevators of a reset world do not count for limits.
+[*][B]Bedrock[/B]: menus as Floodgate forms.
+[*][B]PlaceholderAPI[/B]: floor, floor name, next floors, owner, count and limit; placeholders of other plugins in all messages.
+[*][B]Developers[/B]: API and three events (place, remove, ride).
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, chat, action bar, title and sound per message, config auto update.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/sec_setup.png?v=be926dd3[/IMG][/CENTER]
+
+[LIST]
+[*]Put Elevators1653.jar into the plugins folder and restart.
+[*]Craft elevators (8 wool of one color around an ender pearl) or use /elevator give <player>.
+[*]Place one on every floor, exactly above each other. Jump to go up, sneak to go down.
+[*]Coming from Simple Elevators or Iron Elevators: run /elevator import, remove the old plugin and restart.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/sec_commands.png?v=ebea557b[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/elevator[/TD][TD]Floor menu of the elevator you stand on[/TD][TD]elevators.menu[/TD][/TR]
+[TR][TD]/elevator floor <number>[/TD][TD]Ride straight to this floor[/TD][TD]elevators.menu[/TD][/TR]
+[TR][TD]/elevator up | down[/TD][TD]Ride one floor, also from a horse or boat[/TD][TD]elevators.use[/TD][/TR]
+[TR][TD]/elevator settings[/TD][TD]Settings of your elevator[/TD][TD]elevators.settings[/TD][/TR]
+[TR][TD]/elevator name [text][/TD][TD]Name of this floor[/TD][TD]elevators.settings[/TD][/TR]
+[TR][TD]/elevator access <public|members|private> [all][/TD][TD]Who may use it[/TD][TD]elevators.settings[/TD][/TR]
+[TR][TD]/elevator trust | untrust <player>[/TD][TD]Add or remove a member[/TD][TD]elevators.settings[/TD][/TR]
+[TR][TD]/elevator members[/TD][TD]Members of this elevator[/TD][TD]elevators.settings[/TD][/TR]
+[TR][TD]/elevator color <color>[/TD][TD]New color, takes a dye[/TD][TD]elevators.dye[/TD][/TR]
+[TR][TD]/elevator camouflage [block|off][/TD][TD]Look like another block[/TD][TD]elevators.camouflage[/TD][/TR]
+[TR][TD]/elevator info[/TD][TD]Owner, floor and access[/TD][TD]elevators.info[/TD][/TR]
+[TR][TD]/elevator list [player][/TD][TD]Placed elevators[/TD][TD]elevators.list[/TD][/TR]
+[TR][TD]/elevator give <player> [color] [amount][/TD][TD]Give elevators[/TD][TD]elevators.admin.give[/TD][/TR]
+[TR][TD]/elevator create [color][/TD][TD]Turn the block below you into an elevator[/TD][TD]elevators.admin.create[/TD][/TR]
+[TR][TD]/elevator remove [x y z world][/TD][TD]Remove an elevator without item[/TD][TD]elevators.admin.remove[/TD][/TR]
+[TR][TD]/elevator tp <x> <y> <z> [world][/TD][TD]Teleport to an elevator[/TD][TD]elevators.admin.tp[/TD][/TR]
+[TR][TD]/elevator import[/TD][TD]Take over Simple Elevators or Iron Elevators[/TD][TD]elevators.admin.import[/TD][/TR]
+[TR][TD]/elevator reload[/TD][TD]Reload config and language[/TD][TD]elevators.reload[/TD][/TR]
+[TR][TD]/elevator dump[/TD][TD]Upload a diagnosis for bug reports (mclo.gs link)[/TD][TD]elevators.dump[/TD][/TR]
+[/TABLE]
+
+Aliases: /elevators, /lift, /elevators1653
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/sec_permissions.png?v=5d3e9ff5[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]elevators.player[/TD][TD]All player permissions (use, place, craft, menu, settings, dye, camouflage, info, list, help)[/TD][TD]true[/TD][/TR]
+[TR][TD]elevators.limit.<number>[/TD][TD]Placed elevators, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]elevators.distance.<number>[/TD][TD]Longest way between two floors, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]elevators.name.color[/TD][TD]Colors in floor names[/TD][TD]op[/TD][/TR]
+[TR][TD]elevators.bypass.limit / distance / cooldown / cost / combat / access[/TD][TD]Ignore one of the rules[/TD][TD]false[/TD][/TR]
+[TR][TD]elevators.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
+[TR][TD]elevators.dump[/TD][TD]Diagnosis upload with /elevator dump[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/sec_placeholders.png?v=d7d8d5f4[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%elevators1653_count% / _limit%[/TD][TD]Placed elevators and limit[/TD][/TR]
+[TR][TD]%elevators1653_total% / _rides%[/TD][TD]Elevators on the server, rides since the start[/TD][/TR]
+[TR][TD]%elevators1653_on_elevator%[/TD][TD]Player stands on an elevator[/TD][/TR]
+[TR][TD]%elevators1653_floor% / _floors%[/TD][TD]Number of this floor, floors in the shaft[/TD][/TR]
+[TR][TD]%elevators1653_floor_name% / _up_name% / _down_name%[/TD][TD]Names of this floor and the next ones[/TD][/TR]
+[TR][TD]%elevators1653_owner% / _access%[/TD][TD]Owner and access of the elevator[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+elevator:
+  material: "{COLOR}_WOOL"  # or {COLOR}_CONCRETE, IRON_BLOCK ...
+  only-same-color: true
+recipe:
+  enabled: true
+  amount: 2
+block-elevators:
+  enabled: false            # plain blocks without item
+  types:
+    iron:
+      blocks: [IRON_BLOCK]
+ride:
+  max-distance: 64
+  min-distance: 3
+  max-solid-blocks: -1      # 0 = open shafts only
+  skip-blocked-floors: true
+  cooldown: 0.5
+  warmup: 0
+costs:
+  money: 0
+  xp-levels: 0
+  items: []
+access:
+  default: PUBLIC           # PUBLIC, MEMBERS, PRIVATE
+limits:
+  default: 50
+combat:
+  block: true
+  seconds: 15
+protection:
+  break: OWNER_OR_CLAIM     # OWNER, OWNER_OR_CLAIM, ANYONE
+  explosions: PROTECT       # PROTECT or DROP
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/sec_compatibility.png?v=b03dfa78[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Folia[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Optional[/TD][TD]Vault, PlaceholderAPI, WorldGuard 6 and 7, GriefPrevention, Towny, Lands, PlotSquared, CombatLog1653, CombatLogX, PvPManager, Geyser with Floodgate[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]Do I need an open shaft?[/B]
+
+No. Elevators work through any floor and ceiling. Set ride.max-solid-blocks to 0 if you want open shafts.
+
+[B]Can I use iron blocks like in other elevator plugins?[/B]
+
+Yes, turn on block-elevators in the config. Single blocks and combinations of up to 5 blocks work.
+
+[B]Can somebody ride into my base?[/B]
+
+Only over elevators you placed yourself. Set them to members or private. An elevator of somebody else above or below your claim does not lead in either.
+
+[B]Can players flee from a fight with it?[/B]
+
+Not for 15 seconds after a hit. You can change or turn off this rule.
+
+[B]Does it lag with many players?[/B]
+
+No. The server counts jumps itself, the plugin has no check on every step of a player.
+
+[B]How do I report a bug?[/B]
+
+Run /elevator dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 36194 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]
