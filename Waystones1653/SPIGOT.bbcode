@@ -4,7 +4,7 @@
 
 [CENTER][SIZE=4]Fast travel for survival and SMP servers. Players craft a waystone, give it a name and everyone who finds it can travel back to it from any other waystone.[/SIZE][/CENTER]
 
-[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1. No dependencies, no NMS.[/SIZE][/CENTER]
+[CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1. No dependencies.[/SIZE][/CENTER]
 
 
 
@@ -37,6 +37,14 @@
 [CENTER]All known waystones with pages, search, sorting by name, distance or newest and custom icons. It remembers how you sorted it.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Waystones1653/img/menu.gif?v=c10dcc9a[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Custom heads[/B][/SIZE][/CENTER]
+
+[CENTER]Turn waystones into any player head. Use a Base64 texture, a texture link or a player name. Heads also work as icons in the menu.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Waystones1653/img/head.gif?v=b1c1a550[/IMG][/CENTER]
 
 
 
@@ -85,7 +93,7 @@
 [CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
 
 [LIST]
-[*][B]Protection[/B]: only the owner or admins can break a waystone. Safe against explosions, pistons, fire and mobs. No duplication.
+[*][B]Protection[/B]: only the owner or admins can break a waystone. Safe against explosions, pistons, fire, liquids and mobs. No duplication.
 [*][B]Fair payments[/B]: the cost is taken right before the teleport and refunded if it fails.
 [*][B]Safe teleports[/B]: no landing in lava, walls, holes, portals, water plants, icicles or brittle ice. Portals or world changes during the warmup cancel it.
 [*][B]Countdown[/B]: the warmup countdown as a title, in the action bar or both. It disappears as soon as you arrive.
@@ -95,7 +103,10 @@
 [*][B]Messages[/B]: every message as chat, action bar, title or sound.
 [*][B]Bug reports[/B]: /waystones dump uploads a diagnosis and gives you a link.
 [*][B]Developers[/B]: API with events for create, discover, teleport and remove.
-[*][B]Worlds[/B]: allow or deny travel between worlds, world blacklist, optional travel only from a waystone or with a warp scroll.
+[*][B]Worlds[/B]: blacklist and whitelist with patterns such as arena_*, allow or deny travel between worlds. Blocked targets are marked in the menu or hidden.
+[*][B]World names[/B]: show Survival instead of world, with colors, in menus, chat, holograms and placeholders.
+[*][B]Head waystones[/B]: they work on the floor and on walls and are safe against water, pistons and explosions. Breaking gives back the waystone, never a head.
+[*][B]Travel rules[/B]: optional travel only from a waystone or with a warp scroll.
 [*][B]Limits[/B]: waystone limit per permission and a minimum distance between waystones.
 [*][B]Menus[/B]: items can not be taken out (shift, number keys, F, double click, drag).
 [*][B]Folia[/B]: region and entity schedulers, async teleports.
@@ -171,6 +182,7 @@ Aliases: /waystone, /ws, /waypoints, /wp
 [TR][TD]%waystones1653_waypoints% / _waypoints_limit%[/TD][TD]Waypoints and limit[/TD][/TR]
 [TR][TD]%waystones1653_cooldown% / _cooldown_formatted%[/TD][TD]Time until the next teleport[/TD][/TR]
 [TR][TD]%waystones1653_nearest% / _nearest_distance%[/TD][TD]Nearest known waystone and its distance[/TD][/TR]
+[TR][TD]%waystones1653_world% / _world_<name>%[/TD][TD]World name as set in the config[/TD][/TR]
 [TR][TD]%waystones1653_teleporting%[/TD][TD]true while a teleport runs[/TD][/TR]
 [TR][TD]%waystones1653_total% / _public% / _private% / _global%[/TD][TD]Waystones on the server[/TD][/TR]
 [TR][TD]%waystones1653_top_<n>_name% / _top_<n>_value%[/TD][TD]Players with the most waystones[/TD][/TR]
@@ -183,6 +195,7 @@ Aliases: /waystone, /ws, /waypoints, /wp
 [SPOILER="config.yml (short)"]
 [CODE=YAML]
 waystone:
+  head: ""             # custom head: texture or player name
   limit: 10
   default-visibility: PUBLIC
 naming:
@@ -201,6 +214,12 @@ costs:
     per-blocks: 1000
     max: 5
     cross-world: 3
+worlds:
+  blacklist: ["arena_*"]
+  whitelist: []        # empty = all worlds
+  names:
+    world: "<green>Survival"
+    world_nether: "&cNether"
 warp-scroll:
   enabled: true
   free: true           # false = scroll and normal cost
@@ -236,6 +255,14 @@ No. Everything is vanilla.
 [B]Can I change the recipe?[/B]
 
 Yes. Shape and ingredients are in config.yml.
+
+[B]Can I use my own block or a custom head?[/B]
+
+Yes. waystone.block takes any block, waystone.head takes a head texture or a player name. Waystones that are already placed keep their block.
+
+[B]Can I limit waystones to some worlds?[/B]
+
+Yes. Use worlds.whitelist or worlds.blacklist, patterns such as arena_* work too.
 
 [B]Can players only travel from waystones?[/B]
 
