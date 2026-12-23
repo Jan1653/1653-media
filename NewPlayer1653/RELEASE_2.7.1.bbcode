@@ -1,0 +1,6 @@
+[LIST]
+[*]New: motd.first-join. Set it to false and new players no longer get the MOTD on top of all the welcome messages, it starts with their second join
+[*]New installations use false. If your MOTD is already on, the update keeps it as it was (true): set motd.first-join: false in config.yml and run /newplayer1653 reload
+[*]Servers before 1.18.1 (for example 1.8.8): add the line "first-join: false" below "motd:" in your config.yml yourself, there the plugin does not write into an existing file
+[*]/newplayer1653 test shows the first join, so with false it shows no MOTD
+[/LIST]
