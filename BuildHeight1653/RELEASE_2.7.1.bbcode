@@ -1,0 +1,9 @@
+[LIST]
+[*]Fixed: world height did not apply on Paper 26.1 and newer (Folia too). The data pack was written to a folder these servers never read
+[*]Affected servers repair themselves: install 2.7.1, start the server, then restart it one more time
+[*]No block gets lost: a smaller height that never took effect is not applied until you set it again
+[*]Fixed: backups on Paper 26.1 and newer now contain level.dat, the data packs and the player data
+[*]Fixed: the pack guard could stop the server at every start when height-state.json was missing
+[*]Clear console message when a height is not active: pack disabled, another data pack (with its name) or not loaded by the server
+[*]Going from 1.21.11 or older to 26.x with a changed height: run "java -jar BuildHeight1653-2.7.1.jar <server folder>" once before the first start, Minecraft 26 refuses the old data pack
+[/LIST]
