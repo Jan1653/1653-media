@@ -16,6 +16,12 @@
 
 
 
+[CENTER][SIZE=5][B]Never an empty market[/B][/SIZE][/CENTER]
+
+[CENTER]Switch on the server market and the server itself sells and buys 175 items in limited amounts. Prices follow supply and demand, and the default prices are set so that crafting makes no money out of nothing.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Shop style menu with live prices[/B][/SIZE][/CENTER]
 
 [CENTER]Categories like a GUI shop. Every item shows buy and sell price, stock, demand, 24h average, trend and volume.[/CENTER]
@@ -61,6 +67,36 @@
 [CENTER]One click sells everything someone wants to buy, to the best buy orders.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sellinv.gif?v=a5ae8f06[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Big price chart[/B][/SIZE][/CENTER]
+
+[CENTER]Colored bars show how a price moved over the last hours or up to 27 days, with average, lowest and highest price and the traded amount.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Market board[/B][/SIZE][/CENTER]
+
+[CENTER]Deals below their usual price, items others pay for right now, most traded, rising and falling prices. Items you carry come first.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Smart price[/B][/SIZE][/CENTER]
+
+[CENTER]Set the lowest price you accept. Your sell offer stays the cheapest one on its own and goes up again when the others are gone, also while you are offline.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Quick sell[/B][/SIZE][/CENTER]
+
+[CENTER]Everything you can sell on one page, with the price right now and a suggested price as an offer. Two clicks per item.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Setup by click[/B][/SIZE][/CENTER]
+
+[CENTER]Language, taxes, payout and the server market are set in a menu. No config editing needed to start.[/CENTER]
 
 
 
@@ -112,8 +148,9 @@
 
 [LIST]
 [*]Put Bazaar1653.jar, Vault and an economy plugin (for example EssentialsX) into your plugins folder and restart.
+[*]Type /bz setup as an operator: language, taxes and the server market by click.
 [*]Open the market with /bz.
-[*]Edit categories.yml for items and categories, config.yml for taxes and limits, then run /bz reload.
+[*]Optional: categories.yml for items and categories, prices.yml for the server market, config.yml for limits, then /bz reload.
 [*]Network: set storage.type to MYSQL on every server, optional redis.enabled.
 [/LIST]
 
@@ -132,6 +169,10 @@
 [TR][TD]/bz orders[/TD][TD]Own orders, cancel or change the price[/TD][TD]bazaar.use[/TD][/TR]
 [TR][TD]/bz reprice <id> <price|best|undercut>[/TD][TD]New price for an open order[/TD][TD]bazaar.reprice[/TD][/TR]
 [TR][TD]/bz resell <item> <price|best|undercut> [amount][/TD][TD]Sell offer straight from the collection box[/TD][TD]bazaar.offer[/TD][/TR]
+[TR][TD]/bz smart <id> <lowest price|off>[/TD][TD]Sell offer that stays the cheapest one[/TD][TD]bazaar.smart[/TD][/TR]
+[TR][TD]/bz quick[/TD][TD]Quick sell menu[/TD][TD]bazaar.quick[/TD][/TR]
+[TR][TD]/bz board[/TD][TD]Market board with deals and price changes[/TD][TD]bazaar.board[/TD][/TR]
+[TR][TD]/bz chart [item][/TD][TD]Big price chart[/TD][TD]bazaar.chart[/TD][/TR]
 [TR][TD]/bz favorite [item][/TD][TD]Add or remove a favorite[/TD][TD]bazaar.favorite[/TD][/TR]
 [TR][TD]/bz alert [item] [below|above|off] [price][/TD][TD]Price alerts, without arguments a list[/TD][TD]bazaar.alert[/TD][/TR]
 [TR][TD]/bz collect[/TD][TD]Collection box[/TD][TD]bazaar.use[/TD][/TR]
@@ -141,6 +182,8 @@
 [TR][TD]/bz top[/TD][TD]Top traders[/TD][TD]bazaar.top[/TD][/TR]
 [TR][TD]/bz notify [on|off][/TD][TD]Own sale, purchase and outbid messages on or off[/TD][TD]bazaar.notify[/TD][/TR]
 [TR][TD]/bz admin <remove|cancelall|orders|history|block|unblock|freeze|additem|stats>[/TD][TD]Staff tools[/TD][TD]bazaar.admin.*[/TD][/TR]
+[TR][TD]/bz setup[/TD][TD]Setup menu[/TD][TD]bazaar.admin.setup[/TD][/TR]
+[TR][TD]/bz admin price <item> <price|off>[/TD][TD]Price in the server market[/TD][TD]bazaar.admin.setup[/TD][/TR]
 [TR][TD]/bz reload[/TD][TD]Reload config, language and items[/TD][TD]bazaar.reload[/TD][/TR]
 [TR][TD]/bz dump[/TD][TD]Diagnosis link for bug reports[/TD][TD]bazaar.dump[/TD][/TR]
 [/TABLE]
@@ -170,6 +213,8 @@ Aliases: /bazaar, /market
 [TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
 [TR][TD]%bazaar_buy_<item>% / %bazaar_sell_<item>%[/TD][TD]Instant buy and sell price[/TD][/TR]
 [TR][TD]%bazaar_avg_<item>% / %bazaar_volume_<item>%[/TD][TD]24h average and volume[/TD][/TR]
+[TR][TD]%bazaar_usual_<item>% / %bazaar_deal_<item>%[/TD][TD]7 day average and percent below it[/TD][/TR]
+[TR][TD]%bazaar_best_deal%[/TD][TD]Item with the best deal right now[/TD][/TR]
 [TR][TD]%bazaar_supply_<item>% / %bazaar_demand_<item>%[/TD][TD]Items on offer and wanted[/TD][/TR]
 [TR][TD]%bazaar_orders% / %bazaar_orders_limit%[/TD][TD]Own open orders and limit[/TD][/TR]
 [TR][TD]%bazaar_collect_money% / %bazaar_collect_items%[/TD][TD]Waiting in the collection box[/TD][/TR]
@@ -200,6 +245,12 @@ orders:
   undercut-step: 0.1
 instant:
   price-tolerance-percent: 5
+smart-price:
+  enabled: true
+server-market:
+  enabled: false        # server sells and buys the items of prices.yml
+  price-level: 1        # multiplies all prices
+  restock-every: 1h
 watchlist:
   max-alerts: 10        # price alerts per player
 signs:
@@ -227,6 +278,10 @@ products:
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
 
+[B]My server is new, is the market empty?[/B]
+
+Not with the server market. Turn it on in /bz setup and the server sells and buys everyday items until your players take over.
+
 [B]Do sellers get their money while offline?[/B]
 
 Yes. With payout DIRECT the money is paid via Vault right away, otherwise it waits in /bz collect.
@@ -246,6 +301,17 @@ Yes. Use MySQL or MariaDB on every server, Redis makes updates instant.
 [B]How do I report a bug?[/B]
 
 Run /bz dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Bazaar1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 

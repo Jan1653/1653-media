@@ -2,7 +2,7 @@
 
 
 
-[CENTER][SIZE=4]Seasonal events for your server that start by themselves: Christmas, New Year, Valentine's Day, St. Patrick's Day, Easter, Summer, Halloween and Thanksgiving. Each holiday announces itself, runs its commands and opens its advent calendar, daily login rewards or Easter egg hunt.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Seasonal events for your server that start by themselves: Christmas, New Year, Valentine's Day, St. Patrick's Day, Easter, Summer, Halloween and Thanksgiving. Each holiday announces itself, runs its commands and opens its advent calendar, daily quests, event shop, boss fight or Easter egg hunt.[/SIZE][/CENTER]
 
 [CENTER][SIZE=4]Advent calendar plugin, egg hunt and head hunt plugin and holiday scheduler in one jar. A HeadBlocks, HolidayHunt and AdvancedHunt alternative that runs on plain Spigot 1.8.8 to 26.4.1 without PacketEvents or NBT-API.[/SIZE][/CENTER]
 
@@ -27,6 +27,42 @@
 [CENTER][SIZE=5][B]Announced and exactly once[/B][/SIZE][/CENTER]
 
 [CENTER]Start, end and "starts in" messages as chat, title, action bar or boss bar. Console commands at start and end run exactly once per run, also after a restart or crash. Test every holiday with /seasonal simulate.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Daily quests for every holiday[/B][/SIZE][/CENTER]
+
+[CENTER]/seasonal quests shows three new quests every day: bake cookies, defeat zombies, hit players with snowballs, open the calendar door, give a present. 14 kinds of quests, the same for everybody, with a bonus for all of them.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Candy canes and an event shop[/B][/SIZE][/CENTER]
+
+[CENTER]Quests, bosses, doors, hunts, presents and monsters give candy canes, pumpkin coins or golden eggs. Players spend them in /seasonal shop on items, decorative heads and a mystery box. Add your own offers with the item in your hand.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Bosses that bring players together[/B][/SIZE][/CENTER]
+
+[CENTER]The Frost King at Christmas and the Pumpkin King at Halloween appear near players every few hours. They throw snowballs, call minions, leap and stomp. Everybody who fights gets a reward, the best three a better one. No block damage.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Firework shows[/B][/SIZE][/CENTER]
+
+[CENTER]Christmas Eve at 20:00 and New Year at midnight: a show in the sky around the players or at your fixed places, with a big finale. Rockets hurt nobody. Start one any time with /seasonal fireworks.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Merry Christmas to everybody[/B][/SIZE][/CENTER]
+
+[CENTER]/seasonal greet <player> sends a holiday greeting with hearts and a small reward for both, once per player and day.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Setup menu for admins[/B][/SIZE][/CENTER]
+
+[CENTER]/seasonal setup switches events and features on and off, changes the first and last day, starts and previews an event. Try a feature with a right click. No file editing needed.[/CENTER]
 
 
 
@@ -140,7 +176,7 @@
 [*][B]Event menu[/B]: /seasonal shows running events with time left, the next ones with a countdown and your hunt progress.
 [*][B]Mob drops[/B]: any item, chance, amount and mob list per event, named candy at Halloween out of the box.
 [*][B]Present for everybody[/B]: /seasonal giftall sends every player online a copy of the item in your hand.
-[*][B]Feature switch[/B]: turn particles, candy, hats, falling presents and gifts on or off per event with one command.
+[*][B]Feature switch[/B]: turn every feature on or off per event with one command.
 [*][B]Manual control[/B]: start, stop or back to automatic by command, survives restarts.
 [*][B]Crash safe[/B]: doors and finds are saved before the reward, a lost reward follows on the next join. Double clicks never pay twice.
 [*][B]Networks[/B]: MySQL or MariaDB for doors and finds, Redis locks every door network wide.
@@ -159,6 +195,7 @@
 [*]Put SeasonalEvents1653.jar into your plugins folder and restart the server.
 [*]All holidays, the advent calendar and five hunts are ready. Christmas and its calendar start on December 1st.
 [*]Test any date with /seasonal simulate 12-24, back with /seasonal simulate off.
+[*]Switch features and change dates in the menu: /seasonal setup.
 [*]Hide hunt heads with /seasonal hunt tool easter, change calendar rewards with /advent editor advent.
 [*]Your own: /seasonal create <name>, /advent create <name> <template>, /seasonal hunt create <name>.
 [/LIST]
@@ -171,6 +208,14 @@
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
 [TR][TD]/seasonal[/TD][TD]Event menu[/TD][TD]seasonalevents.events[/TD][/TR]
 [TR][TD]/seasonal list | info <event>[/TD][TD]All events, details of one[/TD][TD]seasonalevents.events[/TD][/TR]
+[TR][TD]/seasonal quests [event][/TD][TD]Your daily quests[/TD][TD]seasonalevents.quests[/TD][/TR]
+[TR][TD]/seasonal shop [event][/TD][TD]Event shop and your points[/TD][TD]seasonalevents.shop[/TD][/TR]
+[TR][TD]/seasonal greet <player>[/TD][TD]Greet a player[/TD][TD]seasonalevents.greet[/TD][/TR]
+[TR][TD]/seasonal setup [event][/TD][TD]Menu for events, dates and features[/TD][TD]seasonalevents.event.manage[/TD][/TR]
+[TR][TD]/seasonal boss <event> [player|remove|place][/TD][TD]Boss now, remove it, add a fixed place[/TD][TD]seasonalevents.event.manage[/TD][/TR]
+[TR][TD]/seasonal fireworks <event> [seconds|stop|place][/TD][TD]Firework show now, stop it, add a fixed place[/TD][TD]seasonalevents.event.manage[/TD][/TR]
+[TR][TD]/seasonal shop add <price> [limit] | remove <item>[/TD][TD]Offer the item in your hand, remove an offer[/TD][TD]seasonalevents.points.admin[/TD][/TR]
+[TR][TD]/seasonal points give | take | set <player> <amount>[/TD][TD]Change event points[/TD][TD]seasonalevents.points.admin[/TD][/TR]
 [TR][TD]/seasonal start <event> [duration][/TD][TD]Start an event now[/TD][TD]seasonalevents.event.manage[/TD][/TR]
 [TR][TD]/seasonal stop | auto <event>[/TD][TD]Stop it, back to the automatic dates[/TD][TD]seasonalevents.event.manage[/TD][/TR]
 [TR][TD]/seasonal gift <player> [message][/TD][TD]Send the item in your hand as a present[/TD][TD]seasonalevents.gift[/TD][/TR]
@@ -212,6 +257,10 @@ Aliases: /events, /seasonalevents, /calendar, /adventcalendar
 [TR][TD]seasonalevents.events[/TD][TD]Event menu, list and info[/TD][TD]true[/TD][/TR]
 [TR][TD]seasonalevents.hunt[/TD][TD]Find hunt heads, progress, top list, hints[/TD][TD]true[/TD][/TR]
 [TR][TD]seasonalevents.gift[/TD][TD]Send presents to other players[/TD][TD]true[/TD][/TR]
+[TR][TD]seasonalevents.quests[/TD][TD]Daily quests[/TD][TD]true[/TD][/TR]
+[TR][TD]seasonalevents.shop[/TD][TD]Earn and spend event points[/TD][TD]true[/TD][/TR]
+[TR][TD]seasonalevents.greet[/TD][TD]Greet other players[/TD][TD]true[/TD][/TR]
+[TR][TD]seasonalevents.boss[/TD][TD]Bosses appear nearby, rewards for the fight[/TD][TD]true[/TD][/TR]
 [TR][TD]seasonalevents.presents[/TD][TD]Collect falling presents[/TD][TD]true[/TD][/TR]
 [TR][TD]seasonalevents.gift.limit.<number>[/TD][TD]Presents per day for this player[/TD][TD]none[/TD][/TR]
 [TR][TD]seasonalevents.effects[/TD][TD]See the particles of running events[/TD][TD]true[/TD][/TR]
@@ -221,7 +270,8 @@ Aliases: /events, /seasonalevents, /calendar, /adventcalendar
 [TR][TD]seasonalevents.notify[/TD][TD]Announcements, join notice, reminders[/TD][TD]true[/TD][/TR]
 [TR][TD]seasonalevents.catchup.limit.<number>[/TD][TD]Catch-up limit for this player[/TD][TD]none[/TD][/TR]
 [TR][TD]seasonalevents.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
-[TR][TD]seasonalevents.event.manage[/TD][TD]Start, stop, auto, features, falling present[/TD][TD]op[/TD][/TR]
+[TR][TD]seasonalevents.event.manage[/TD][TD]Setup menu, start, stop, features, boss, fireworks[/TD][TD]op[/TD][/TR]
+[TR][TD]seasonalevents.points.admin[/TD][TD]Event points and shop offers[/TD][TD]op[/TD][/TR]
 [TR][TD]seasonalevents.gift.all[/TD][TD]Send a present to every player online[/TD][TD]op[/TD][/TR]
 [TR][TD]seasonalevents.event.simulate[/TD][TD]Simulate a date[/TD][TD]op[/TD][/TR]
 [TR][TD]seasonalevents.hunt.admin[/TD][TD]Place and manage hunt heads[/TD][TD]op[/TD][/TR]
@@ -242,6 +292,10 @@ Aliases: /events, /seasonalevents, /calendar, /adventcalendar
 [TR][TD]%seasonalevents_next_event_in%[/TD][TD]Time until the next event (_seconds)[/TD][/TR]
 [TR][TD]%seasonalevents_event_<id>_active%[/TD][TD]Event running, also _name, _remaining, _starts_in, _enabled[/TD][/TR]
 [TR][TD]%seasonalevents_gifts_waiting%[/TD][TD]Presents waiting to be unwrapped[/TD][/TR]
+[TR][TD]%seasonalevents_points%[/TD][TD]Points to spend (_earned, _name, _<event> for a certain event)[/TD][/TR]
+[TR][TD]%seasonalevents_points_top_<n>_name% / _value[/TD][TD]Top list of the points[/TD][/TR]
+[TR][TD]%seasonalevents_quests_done%[/TD][TD]Quests done today (_total, _left)[/TD][/TR]
+[TR][TD]%seasonalevents_boss_next_<event>%[/TD][TD]Time until the next boss, also boss_alive_, boss_health_[/TD][/TR]
 [TR][TD]%seasonalevents_hunt_<id>_found%[/TD][TD]Heads found, also _total, _left, _percent, _completed, _active, _name[/TD][/TR]
 [TR][TD]%seasonalevents_hunt_<id>_top_<n>_name% / _value[/TD][TD]Hunt top list[/TD][/TR]
 [TR][TD]%seasonalevents_opened%[/TD][TD]Opened doors (_<calendar> for another calendar)[/TD][/TR]
@@ -259,25 +313,29 @@ Aliases: /events, /seasonalevents, /calendar, /adventcalendar
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/SeasonalEvents1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
 
-[SPOILER="hunts/easter.yml (short)"]
+[SPOILER="events/christmas.yml (short)"]
 [CODE=YAML]
-enabled: true
-event: "easter"            # runs while the Easter event runs
-reset: YEARLY              # YEARLY, EVERY_RUN, NEVER
-out-of-season: REMOVE      # heads disappear and come back
-click: BOTH
-rewards:
-  common: {materials: ["COOKIE:4"], xp: 10}
-  legendary: {materials: ["DIAMOND:5"], xp: 250}
-milestones:
-  "5": {name: "&e5 found", materials: ["EMERALD:3"]}
-completion-reward:
-  name: "&6&lEgg Master"
-  materials: ["NETHER_STAR:1"]
-hints:
-  particles: {enabled: true, radius: 10}
-  sound: {enabled: true, radius: 6}
-  command: {enabled: true, cooldown-seconds: 300}
+schedule: {repeat: YEARLY, start: "12-01", end: "12-26"}
+calendars: [advent]
+effects:
+  quests:
+    enabled: true
+    per-day: 3
+    bonus: {points: 30, xp: 100, materials: ["DIAMOND:1"]}
+    list:
+      cookies: {type: CRAFT, target: "COOKIE", amount: 16, reward: {points: 10}}
+      trees: {type: MINE, target: ["*_LOG"], amount: 32, reward: {points: 10}}
+  shop:
+    enabled: true
+    earn: {monster-kill: 1, calendar-door: 10}
+    items:
+      golden-apples: {price: 120, limit: 10, materials: ["GOLDEN_APPLE:3"]}
+  boss:
+    enabled: true
+    interval-minutes: "120-180"
+    health: 200
+    abilities: [SNOWBALLS, MINIONS, LEAP, STOMP]
+  firework-show: {enabled: true, at: ["12-24 20:00"], duration-seconds: 60}
 [/CODE]
 [/SPOILER]
 
@@ -292,7 +350,7 @@ hints:
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Storage[/TD][TD]SQLite, MySQL or MariaDB, Redis for networks[/TD][/TR]
 [TR][TD]Optional[/TD][TD]Vault (money), PlaceholderAPI[/TD][/TR]
-[TR][TD]1.8.8[/TD][TD]No action bar and particles, chat and fireworks instead[/TD][/TR]
+[TR][TD]1.8.8[/TD][TD]No action bar, boss bar and particles, chat and fireworks instead[/TD][/TR]
 [/TABLE]
 
 
@@ -301,11 +359,15 @@ hints:
 
 [B]Can I test Christmas in summer?[/B]
 
-Yes. /seasonal simulate 12-24 simulates any date for the events, /advent test 12-05 for calendar doors. Nothing is saved.
+Yes. /seasonal simulate 12-24 simulates any date for the events, /advent test 12-05 for calendar doors. Simulated events are real: messages, commands and rewards run, so best on a test server.
 
-[B]How do I switch on presents after an update?[/B]
+[B]I updated, where are the quests, the shop and the boss?[/B]
 
-Run /seasonal feature christmas gifts on, the same for falling-presents and mob-hats. New installs have them on for the fitting holidays.
+New features stay off in event files you already have. Open /seasonal setup, click the event and switch them on. New installs have them on for the fitting holidays.
+
+[B]Are points lost after the holiday?[/B]
+
+The shop stays open three more days. With reset: NEVER points stay for the next year.
 
 [B]Do players need a resource pack?[/B]
 
@@ -322,6 +384,17 @@ Yes. Use MySQL on every server with the same files. Redis with SQLite locks door
 [B]How do I report a bug?[/B]
 
 Run /seasonal dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/SeasonalEvents1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 
