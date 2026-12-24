@@ -34,9 +34,45 @@
 
 [CENTER][SIZE=5][B]Travel menu[/B][/SIZE][/CENTER]
 
-[CENTER]All known waystones with pages, search, sorting by name, distance or newest and custom icons. It remembers how you sorted it.[/CENTER]
+[CENTER]All known waystones with pages, search, filter, sorting by name, distance or newest and custom icons. It remembers how you sorted it.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Waystones1653/img/menu.gif?v=c10dcc9a[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Travel effects[/B][/SIZE][/CENTER]
+
+[CENTER]Runes, flames, souls or hearts swirl around you while you wait and burst when you arrive. Every player picks a favorite in the menu.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Ancient waystones[/B][/SIZE][/CENTER]
+
+[CENTER]Small ruins with an old waystone appear in new chunks. A column of light shows the way. Find it, discover it and travel back any time.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Guide to a waystone[/B][/SIZE][/CENTER]
+
+[CENTER]Shift and right click a target in the menu. A trail of particles and an arrow with the distance lead you there.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Setup in the game[/B][/SIZE][/CENTER]
+
+[CENTER]Run /waystones setup and click: limits, costs, warmup, ruins, effects and more. It works at once and your config keeps its comments.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Change the look[/B][/SIZE][/CENTER]
+
+[CENTER]Give a placed waystone another block from its menu, from deepslate to amethyst.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Share with a click[/B][/SIZE][/CENTER]
+
+[CENTER]Click the heads of your friends to give them access to a private waystone.[/CENTER]
 
 
 
@@ -98,11 +134,13 @@
 [*][B]Safe teleports[/B]: no landing in lava, walls, holes, portals, water plants, icicles or brittle ice. Portals or world changes during the warmup cancel it.
 [*][B]Countdown[/B]: the warmup countdown as a title, in the action bar or both. It disappears as soon as you arrive.
 [*][B]Particles[/B]: runes float above waystones and a burst shows where players leave and arrive. Both can be changed or turned off.
+[*][B]Own effects[/B]: add travel effects in config.yml with shape, particles, icon and a permission.
+[*][B]Ruins[/B]: spacing, chance and worlds can be set. Chunks that exist already are never changed, only admins can break ancient waystones.
 [*][B]Animals[/B]: each one gets its own safe spot with enough room, else it stays and you get the lead back. Animals tamed by other players never come along.
 [*][B]PlaceholderAPI[/B]: own placeholders (nearest waystone, cooldown, top owners ...) and placeholders of other plugins in every message.
 [*][B]Messages[/B]: every message as chat, action bar, title or sound.
 [*][B]Bug reports[/B]: /waystones dump uploads a diagnosis and gives you a link.
-[*][B]Developers[/B]: API with events for create, discover, teleport and remove.
+[*][B]Developers[/B]: API with events for create, generate, discover, teleport and remove.
 [*][B]Worlds[/B]: blacklist and whitelist with patterns such as arena_*, allow or deny travel between worlds. Blocked targets are marked in the menu or hidden.
 [*][B]World names[/B]: show Survival instead of world, with colors, in menus, chat, holograms and placeholders.
 [*][B]Head waystones[/B]: they work on the floor and on walls and are safe against water, pistons and explosions. Breaking gives back the waystone, never a head.
@@ -122,7 +160,7 @@
 [*]Put Waystones1653.jar into your plugins folder and restart the server.
 [*]Craft a waystone or use /waystones give.
 [*]Place it, give it a name and right click it to discover it.
-[*]Adjust config.yml and the language file, then run /waystones reload.
+[*]Run /waystones setup for the most important options. Everything else is in config.yml and the language file, then run /waystones reload.
 [/LIST]
 
 
@@ -138,9 +176,12 @@
 [TR][TD]/waystones share <waystone> <player>[/TD][TD]Give a player access[/TD][TD]waystones1653.share[/TD][/TR]
 [TR][TD]/waystones unshare <waystone> <player>[/TD][TD]Remove access[/TD][TD]waystones1653.share[/TD][/TR]
 [TR][TD]/waystones favorite <waystone>[/TD][TD]Pin a waystone to the top of the menu[/TD][TD]waystones1653.favorite[/TD][/TR]
+[TR][TD]/waystones guide <waystone|stop>[/TD][TD]Show the way to a waystone[/TD][TD]waystones1653.guide[/TD][/TR]
+[TR][TD]/waystones effect [name][/TD][TD]Choose your travel effect[/TD][TD]waystones1653.effect[/TD][/TR]
+[TR][TD]/waystones setup[/TD][TD]Change settings in a menu[/TD][TD]waystones1653.setup[/TD][/TR]
 [TR][TD]/waystones givescroll [player] [amount][/TD][TD]Give warp scrolls[/TD][TD]waystones1653.admin.give[/TD][/TR]
 [TR][TD]/waystones give [player] [amount][/TD][TD]Give waystone items[/TD][TD]waystones1653.admin.give[/TD][/TR]
-[TR][TD]/waystones admin <list|tp|delete|rename>[/TD][TD]Admin tools, tp also for another player[/TD][TD]waystones1653.admin.*[/TD][/TR]
+[TR][TD]/waystones admin <list|tp|delete|rename|ruin>[/TD][TD]Admin tools, tp also for another player[/TD][TD]waystones1653.admin.*[/TD][/TR]
 [TR][TD]/waystones reload[/TD][TD]Reload config and language[/TD][TD]waystones1653.reload[/TD][/TR]
 [TR][TD]/waystones version[/TD][TD]Version and status[/TD][TD]waystones1653.version[/TD][/TR]
 [TR][TD]/waystones dump[/TD][TD]Upload a diagnosis for bug reports[/TD][TD]waystones1653.dump[/TD][/TR]
@@ -160,10 +201,15 @@ Aliases: /waystone, /ws, /waypoints, /wp
 [TR][TD]waystones1653.companions[/TD][TD]Animals travel along[/TD][TD]true[/TD][/TR]
 [TR][TD]waystones1653.scroll.use / scroll.craft[/TD][TD]Use and craft warp scrolls[/TD][TD]true[/TD][/TR]
 [TR][TD]waystones1653.favorite[/TD][TD]Pin waystones in the menu[/TD][TD]true[/TD][/TR]
+[TR][TD]waystones1653.effect[/TD][TD]Choose a travel effect[/TD][TD]true[/TD][/TR]
+[TR][TD]waystones1653.guide[/TD][TD]Use the guide[/TD][TD]true[/TD][/TR]
+[TR][TD]waystones1653.look[/TD][TD]Change the block of own waystones[/TD][TD]true[/TD][/TR]
 [TR][TD]waystones1653.waypoints.<number>[/TD][TD]Waypoint limit, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]waystones1653.limit.<number>[/TD][TD]Waystone limit, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]waystones1653.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]waystones1653.global[/TD][TD]Create global waystones[/TD][TD]op[/TD][/TR]
+[TR][TD]waystones1653.setup[/TD][TD]Setup menu[/TD][TD]op[/TD][/TR]
+[TR][TD]waystones1653.admin.ruin[/TD][TD]Build a ruin[/TD][TD]op[/TD][/TR]
 [TR][TD]waystones1653.admin.break[/TD][TD]Break waystones of other players[/TD][TD]op[/TD][/TR]
 [TR][TD]waystones1653.bypass.cost / warmup / cooldown[/TD][TD]Bypass costs and timers[/TD][TD]op[/TD][/TR]
 [TR][TD]waystones1653.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
@@ -183,6 +229,8 @@ Aliases: /waystone, /ws, /waypoints, /wp
 [TR][TD]%waystones1653_cooldown% / _cooldown_formatted%[/TD][TD]Time until the next teleport[/TD][/TR]
 [TR][TD]%waystones1653_nearest% / _nearest_distance%[/TD][TD]Nearest known waystone and its distance[/TD][/TR]
 [TR][TD]%waystones1653_world% / _world_<name>%[/TD][TD]World name as set in the config[/TD][/TR]
+[TR][TD]%waystones1653_ancient% / _ancient_found%[/TD][TD]Ancient waystones, total and found[/TD][/TR]
+[TR][TD]%waystones1653_effect% / _guide%[/TD][TD]Travel effect and target of the guide[/TD][/TR]
 [TR][TD]%waystones1653_teleporting%[/TD][TD]true while a teleport runs[/TD][/TR]
 [TR][TD]%waystones1653_total% / _public% / _private% / _global%[/TD][TD]Waystones on the server[/TD][/TR]
 [TR][TD]%waystones1653_top_<n>_name% / _top_<n>_value%[/TD][TD]Players with the most waystones[/TD][/TR]
@@ -228,6 +276,12 @@ companions:
   leashed: true
   pets: true
   max: 8
+travel-effects:
+  default: runes       # classic = only a small burst
+ancient-waystones:
+  enabled: true        # ruins in new chunks
+  spacing: 40
+  chance: 70
 [/CODE]
 [/SPOILER]
 
@@ -260,6 +314,10 @@ Yes. Shape and ingredients are in config.yml.
 
 Yes. waystone.block takes any block, waystone.head takes a head texture or a player name. Waystones that are already placed keep their block.
 
+[B]Do ruins change my existing world?[/B]
+
+No. They only appear in chunks that are generated from now on. After an update they are off until you turn them on.
+
 [B]Can I limit waystones to some worlds?[/B]
 
 Yes. Use worlds.whitelist or worlds.blacklist, patterns such as arena_* work too.
@@ -275,6 +333,17 @@ Run /waystones dump and send the link in our Discord.
 [B]Can the warmup message go to the action bar?[/B]
 
 Yes. Put [actionbar] in front of the text in your language file. For the countdown itself set teleport.countdown-style to ACTIONBAR.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Waystones1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 
