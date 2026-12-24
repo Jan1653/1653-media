@@ -66,6 +66,42 @@
 
 
 
+[CENTER][SIZE=5][B]Boost without rockets[/B][/SIZE][/CENTER]
+
+[CENTER]Press F while gliding for a boost. Three charges come back on their own, speed, charges and key are up to you. Bedrock players press sneak twice.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Player menu[/B][/SIZE][/CENTER]
+
+[CENTER]/ae menu puts everything in one place: look, trail, flight display, takeoff, boost, brake, combine and split. No commands to remember.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Brake and soft landing[/B][/SIZE][/CENTER]
+
+[CENTER]Hold sneak while gliding to slow down and sink slowly. Landing or touching a wall while braking does no damage.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Updrafts over campfires[/B][/SIZE][/CENTER]
+
+[CENTER]Burning campfires lift gliding players, so you can build flight routes without a single rocket. Blocks, height and lift are in the config.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Combine in the inventory[/B][/SIZE][/CENTER]
+
+[CENTER]Right click an elytra onto a chestplate in your inventory, or the other way round. Same costs and permissions as in the anvil.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Setup menu for admins[/B][/SIZE][/CENTER]
+
+[CENTER]/ae setup turns features on and off with one click and has three presets: Vanilla, Survival and Fun. Your config comments stay as they are.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Takeoff from the ground[/B][/SIZE][/CENTER]
 
 [CENTER]Hold sneak, look up and let go: you are thrown up and start to glide. Costs one firework rocket by default, height, charge time and price are up to you. Players can switch it off with /ae takeoff.[/CENTER]
@@ -107,7 +143,7 @@
 [*]Anvil: elytra left, chestplate right. Take the armored elytra.
 [*]Grindstone: put it in to get both parts back.
 [*]Take off: wear it, hold sneak and look up until the bar is full, then let go.
-[*]Adjust config.yml and the language file, then run /ae reload.
+[*]Run /ae setup for the main switches, or adjust config.yml and the language file, then run /ae reload.
 [/LIST]
 
 
@@ -116,6 +152,10 @@
 
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/ae menu[/TD][TD]Own settings, combine and split in a menu[/TD][TD]armoredelytra.menu[/TD][/TR]
+[TR][TD]/ae setup[/TD][TD]Features on and off, presets[/TD][TD]armoredelytra.setup[/TD][/TR]
+[TR][TD]/ae boost [on|off][/TD][TD]Your own boost with F on or off[/TD][TD]armoredelytra.boost[/TD][/TR]
+[TR][TD]/ae brake [on|off][/TD][TD]Your own brake with sneak on or off[/TD][TD]armoredelytra.brake[/TD][/TR]
 [TR][TD]/ae combine[/TD][TD]Combine the elytra and chestplate in your hands[/TD][TD]armoredelytra.command.combine[/TD][/TR]
 [TR][TD]/ae split[/TD][TD]Split the held armored elytra[/TD][TD]armoredelytra.command.split[/TD][/TR]
 [TR][TD]/ae info[/TD][TD]Tier, form, armor and durability (held or worn)[/TD][TD]armoredelytra.info[/TD][/TR]
@@ -145,10 +185,15 @@ Aliases: /armoredelytra, /armoredelytra1653, own names in the config
 [TR][TD]armoredelytra.split / repair / enchant[/TD][TD]Grindstone, repair, books[/TD][TD]true[/TD][/TR]
 [TR][TD]armoredelytra.look.<form>[/TD][TD]Switch to this form[/TD][TD]true[/TD][/TR]
 [TR][TD]armoredelytra.takeoff[/TD][TD]Take off from the ground[/TD][TD]true[/TD][/TR]
+[TR][TD]armoredelytra.menu[/TD][TD]Player menu[/TD][TD]true[/TD][/TR]
+[TR][TD]armoredelytra.boost / brake / updraft[/TD][TD]Boost, brake, updrafts[/TD][TD]true[/TD][/TR]
+[TR][TD]armoredelytra.inventory.combine[/TD][TD]Combine by right click in the inventory[/TD][TD]true[/TD][/TR]
 [TR][TD]armoredelytra.hud[/TD][TD]Flight display[/TD][TD]true[/TD][/TR]
 [TR][TD]armoredelytra.trail / .trail.<name>[/TD][TD]Trails, one permission per trail[/TD][TD]true[/TD][/TR]
 [TR][TD]armoredelytra.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
+[TR][TD]armoredelytra.setup[/TD][TD]Setup menu[/TD][TD]op[/TD][/TR]
 [TR][TD]armoredelytra.bypass.firework[/TD][TD]No firework cooldown[/TD][TD]op[/TD][/TR]
+[TR][TD]armoredelytra.bypass.boost[/TD][TD]Boosts use no charges[/TD][TD]op[/TD][/TR]
 [TR][TD]armoredelytra.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
 [/TABLE]
 
@@ -166,6 +211,7 @@ Aliases: /armoredelytra, /armoredelytra1653, own names in the config
 [TR][TD]%armoredelytra_can_fly%[/TD][TD]May glide here now[/TD][/TR]
 [TR][TD]%armoredelytra_in_combat%[/TD][TD]Combat tag[/TD][/TR]
 [TR][TD]%armoredelytra_firework_cooldown%[/TD][TD]Seconds until the next boost[/TD][/TR]
+[TR][TD]%armoredelytra_boosts% / _boosts_max%[/TD][TD]Boost charges[/TD][/TR]
 [TR][TD]%armoredelytra_gliding_speed%[/TD][TD]Blocks per second while gliding[/TD][/TR]
 [TR][TD]%armoredelytra_trail% / _hud% / _takeoff%[/TD][TD]Trail, flight display and takeoff of the player[/TD][/TR]
 [/TABLE]
@@ -189,6 +235,9 @@ flight:
   worlds: {mode: BLACKLIST, list: []}
   firework: {enabled: true, cooldown-seconds: 0}
   crash-damage-percent: 100
+  boost: {enabled: true, trigger: SWAP_HANDS, charges: 3, recharge-seconds: 20}
+  brake: {enabled: true, soft-landing: true}
+  updrafts: {enabled: true, height: 16, lift: 12}
   takeoff: {enabled: true, start: RELEASE, height: 12}
   hud: {enabled: true, default-on: false, display: ACTIONBAR}
   trails: {enabled: true, default: none}
@@ -232,9 +281,24 @@ Yes. A grindstone or /ae split gives both parts back with their enchantments.
 
 Yes. Remove the old plugin, the old armored elytras become ArmoredElytra1653 items on join or when worn.
 
+[B]I updated and F does not boost?[/B]
+
+New controls are off after an update so nothing changes for your players. Turn them on with /ae setup.
+
 [B]How do I report a bug?[/B]
 
 Run /ae dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/ArmoredElytra1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 

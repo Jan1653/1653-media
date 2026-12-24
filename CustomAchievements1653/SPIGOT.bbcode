@@ -2,7 +2,9 @@
 
 
 
-[CENTER][SIZE=4]Build your own advancement system. Players see it in the normal advancement screen, get toasts and earn rewards like money, items, XP and titles.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Build your own achievements and advancements. Players see them in the normal advancement screen, get toasts, collect points and earn rewards like money, items, XP and titles.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]Start with ready-made packs in one click or create your own in the admin menu.[/SIZE][/CENTER]
 
 [CENTER][SIZE=4]One jar for every version from 1.12.2 to 26.4.1. Vault and PlaceholderAPI are optional.[/SIZE][/CENTER]
 
@@ -48,6 +50,36 @@
 
 
 
+[CENTER][SIZE=5][B]Pick up rewards[/B][/SIZE][/CENTER]
+
+[CENTER]Completed advancements keep their reward until the player takes it with /ca rewards or a click in the menu. A full inventory, a quit or a crash loses nothing.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Points and milestones[/B][/SIZE][/CENTER]
+
+[CENTER]Every completed advancement gives points. Enough points unlock milestones with their own rewards in /ca milestones.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Levels[/B][/SIZE][/CENTER]
+
+[CENTER]Mine 64 ores, then 500, then 2500. One entry in the menu, the progress goes on and every level has its own reward.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Ready-made packs[/B][/SIZE][/CENTER]
+
+[CENTER]Mining, farming, combat, explorer, fishing, builder and challenges. Install a pack with one click in /ca admin and change it as you like.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Player menu with search[/B][/SIZE][/CENTER]
+
+[CENTER]Search, filter, sort by progress or rarity and see the next goals. /ca view shows the achievements of other players, also offline.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Daily, weekly and monthly goals[/B][/SIZE][/CENTER]
 
 [CENTER]Add repeat: DAILY, WEEKLY, MONTHLY or a time like 12h and players can earn the reward again. A bonus for finishing all daily goals is possible too.[/CENTER]
@@ -62,7 +94,7 @@
 
 [CENTER][SIZE=5][B]Admin menu[/B][/SIZE][/CENTER]
 
-[CENTER]Create and manage advancements in game with /ca admin, or write them in advancements.yml.[/CENTER]
+[CENTER]Create and manage advancements in game with /ca admin. Click an item in your own inventory to use it as icon, trigger or reward. Or write everything in advancements.yml.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CustomAchievements1653/img/admin.gif?v=b50c88fe[/IMG][/CENTER]
 
@@ -79,13 +111,13 @@
 [CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
 
 [LIST]
-[*][B]Player menu[/B]: /ca gui lists every advancement with progress.
 [*][B]Item submission[/B]: players hand in items with a click in the menu or /ca submit, all at once or in parts.
 [*][B]Rarity[/B]: the menu shows how many percent of all players completed an advancement.
 [*][B]Notifications[/B]: toast, BossBar, action bar, title and chat, each with its own settings.
 [*][B]Tracking filters[/B]: no progress in chosen worlds or game modes.
 [*][B]Anti exploit[/B]: placed blocks, own drops, repeated player kills, rejoins and AFK farms earn nothing. Every protection can be switched off.
 [*][B]Storage[/B]: SQLite or MySQL, auto save in a set interval.
+[*][B]Database outage[/B]: the plugin starts without MySQL and writes missed changes as soon as it is back.
 [*][B]Networks[/B]: one MySQL database for Velocity or BungeeCord, no double rewards on a server switch.
 [*][B]Startup check[/B]: unknown triggers and materials are reported in the console.
 [*][B]Folia[/B]: region aware scheduling.
@@ -98,7 +130,7 @@
 
 [LIST]
 [*]Put CustomAchievements1653.jar into your plugins folder and restart the server.
-[*]Look at the examples in advancements.yml or open /ca admin.
+[*]Open /ca admin and install a ready-made pack, or look at the examples in advancements.yml.
 [*]Optional: install Vault for money rewards and PlaceholderAPI for placeholders.
 [*]Adjust config.yml and the language file, then run /ca reload.
 [/LIST]
@@ -110,6 +142,11 @@
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
 [TR][TD]/ca gui[/TD][TD]Open the advancement menu[/TD][TD]customachievements.gui[/TD][/TR]
+[TR][TD]/ca rewards[/TD][TD]Pick up rewards[/TD][TD]customachievements.rewards[/TD][/TR]
+[TR][TD]/ca milestones[/TD][TD]Points and milestones[/TD][TD]customachievements.milestones[/TD][/TR]
+[TR][TD]/ca goals[/TD][TD]Your next goals[/TD][TD]customachievements.gui[/TD][/TR]
+[TR][TD]/ca search <text>[/TD][TD]Search advancements[/TD][TD]customachievements.gui[/TD][/TR]
+[TR][TD]/ca view <player>[/TD][TD]Achievements of another player[/TD][TD]customachievements.view[/TD][/TR]
 [TR][TD]/ca list [category][/TD][TD]List advancements[/TD][TD]customachievements.use[/TD][/TR]
 [TR][TD]/ca info <advancement>[/TD][TD]Show details[/TD][TD]customachievements.use[/TD][/TR]
 [TR][TD]/ca progress [player][/TD][TD]Show progress[/TD][TD]customachievements.use[/TD][/TR]
@@ -118,6 +155,7 @@
 [TR][TD]/ca track <advancement|off>[/TD][TD]Pin an advancement to the screen[/TD][TD]customachievements.track[/TD][/TR]
 [TR][TD]/ca help[/TD][TD]Help[/TD][TD]customachievements.use[/TD][/TR]
 [TR][TD]/ca admin[/TD][TD]Open the admin menu[/TD][TD]customachievements.admin[/TD][/TR]
+[TR][TD]/ca pack <list|install|remove> [pack][/TD][TD]Ready-made packs[/TD][TD]customachievements.admin.packs[/TD][/TR]
 [TR][TD]/ca grant <player> <advancement>[/TD][TD]Grant an advancement[/TD][TD]customachievements.admin.grant[/TD][/TR]
 [TR][TD]/ca revoke <player> <advancement>[/TD][TD]Revoke an advancement[/TD][TD]customachievements.admin.revoke[/TD][/TR]
 [TR][TD]/ca reset <player> [advancement][/TD][TD]Reset progress[/TD][TD]customachievements.admin.reset[/TD][/TR]
@@ -141,9 +179,13 @@ Aliases: /customachievements, /cach, /achievements
 [TR][TD]customachievements.top[/TD][TD]Leaderboard[/TD][TD]true[/TD][/TR]
 [TR][TD]customachievements.submit[/TD][TD]Hand in items[/TD][TD]true[/TD][/TR]
 [TR][TD]customachievements.track[/TD][TD]Track an advancement[/TD][TD]true[/TD][/TR]
+[TR][TD]customachievements.rewards[/TD][TD]Pick up rewards[/TD][TD]true[/TD][/TR]
+[TR][TD]customachievements.milestones[/TD][TD]Points and milestones[/TD][TD]true[/TD][/TR]
+[TR][TD]customachievements.view[/TD][TD]Achievements of other players[/TD][TD]true[/TD][/TR]
 [TR][TD]customachievements.progress.others[/TD][TD]Progress of other players[/TD][TD]op[/TD][/TR]
 [TR][TD]customachievements.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]customachievements.admin.create[/TD][TD]Create advancements in the menu[/TD][TD]op[/TD][/TR]
+[TR][TD]customachievements.admin.packs[/TD][TD]Install and remove packs[/TD][TD]op[/TD][/TR]
 [TR][TD]customachievements.admin.grant / revoke / reset[/TD][TD]Change player progress[/TD][TD]op[/TD][/TR]
 [TR][TD]customachievements.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
 [TR][TD]customachievements.dump[/TD][TD]Diagnostics upload (/ca dump)[/TD][TD]op[/TD][/TR]
@@ -166,6 +208,9 @@ Aliases: /customachievements, /cach, /achievements
 [TR][TD]%ca_next_name% / %ca_next_progress% / %ca_next_target% / %ca_next_percentage% / %ca_next_key%[/TD][TD]Next goal: the open advancement closest to completion, great for scoreboards[/TD][/TR]
 [TR][TD]%ca_tracked_name% / %ca_tracked_key% / %ca_tracked_progress% / %ca_tracked_target% / %ca_tracked_percentage%[/TD][TD]The advancement the player tracks[/TD][/TR]
 [TR][TD]%ca_repeat_<advancement>% / %ca_reset_in_<advancement>%[/TD][TD]Rhythm of a repeatable advancement and time until it starts again[/TD][/TR]
+[TR][TD]%ca_points% / %ca_points_total% / %ca_points_<advancement>%[/TD][TD]Achievement points of the player, all points, points of one advancement[/TD][/TR]
+[TR][TD]%ca_claimable%[/TD][TD]Rewards ready to pick up[/TD][/TR]
+[TR][TD]%ca_next_milestone% / %ca_next_milestone_points% / %ca_next_milestone_percentage%[/TD][TD]Next milestone and the progress to it[/TD][/TR]
 [TR][TD]%ca_rarity_<advancement>%[/TD][TD]Percent of all players who completed it[/TD][/TR]
 [TR][TD]%ca_afk%[/TD][TD]true while the player is AFK[/TD][/TR]
 [/TABLE]
@@ -232,9 +277,28 @@ Placing and breaking the same block, dropping and picking up items, killing the 
 
 Yes. Add repeat: DAILY or WEEKLY to an advancement and run /ca reload. Reset time and time zone are in config.yml.
 
+[B]Do I have to write all achievements myself?[/B]
+
+No. Seven ready-made packs can be installed with one click in /ca admin.
+
+[B]How do I switch on points and rewards to pick up on an existing server?[/B]
+
+Set points.enabled and claim-rewards.enabled to true in config.yml and run /ca reload. New installations have both on.
+
 [B]How do I report a bug?[/B]
 
 Run /ca dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CustomAchievements1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 
