@@ -16,6 +16,12 @@
 
 
 
+[CENTER][SIZE=5][B]Everything in one menu[/B][/SIZE][/CENTER]
+
+[CENTER]/bh menu: players switch their height display, build limit particles, parachute and color. Admins change the rules of every world, turn features on or off and set the world height with a few clicks.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Higher build limit and below Y 0[/B][/SIZE][/CENTER]
 
 [CENTER]Overworld, Nether and End each get their own height, written as a data pack from the server's own vanilla files. Presets or any range, then one restart.[/CENTER]
@@ -35,6 +41,36 @@
 [CENTER][SIZE=5][B]Safe by design[/B][/SIZE][/CENTER]
 
 [CENTER]Every change shows what happens, needs a confirmation and makes a zip backup first. If the pack ever goes missing or gets disabled, it is written and turned on again and the server stops without saving, so no block is lost.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Parachute[/B][/SIZE][/CENTER]
+
+[CENTER]Sneak during a long fall and glide down without fall damage. Steer by looking around, pick one of 16 colors. The canopy is made of blocks on 1.20.2 and newer, particles on older versions. No mod, no resource pack.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Elytra updrafts[/B][/SIZE][/CENTER]
+
+[CENTER]Hot air over campfires and fire lifts elytra pilots, so players build their own flight routes without rockets.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Layer mode[/B][/SIZE][/CENTER]
+
+[CENTER]/bh layer keeps you on one layer: no wrong block above or below while you build floors, roofs or map art. Particles show the layer, one click moves it up.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Height milestones and rewards[/B][/SIZE][/CENTER]
+
+[CENTER]A title, a sound and your own reward commands the first time a player gets above the clouds, to the top of the world or deep below. Ready to use, own milestones in config.yml.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Sky and deep ambience[/B][/SIZE][/CENTER]
+
+[CENTER]Clouds drift by at cloud height, wind blows far above and cave sounds echo deep below. Only the player himself sees and hears it.[/CENTER]
 
 
 
@@ -82,10 +118,11 @@
 [*][B]Minecraft updates[/B]: the pack already has the files for newer versions, so the height works at the first start, also from 1.21.11 to 26.x. Update the plugin and start once, then update Minecraft. Already updated and the server does not start: run the offline repair (java -jar) once.
 [*][B]Conflicts[/B]: other data packs that change heights are detected and named.
 [*][B]Bedrock[/B]: Geyser players can not build outside the range their client can show.
-[*][B]Setup assistant[/B]: /bh setup with clickable options.
+[*][B]Setup assistant[/B]: /bh setup with clickable options in the chat, /bh menu as a menu.
+[*][B]Updating[/B]: parachute, updrafts, milestones and ambience stay off after an update until you turn them on in /bh menu. New servers have them on.
 [*][B]Folia[/B]: region and entity schedulers, async teleports.
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, config auto update.
-[*][B]Developer API[/B]: BuildHeightAPI and five events.
+[*][B]Developer API[/B]: BuildHeightAPI and seven events.
 [/LIST]
 
 
@@ -94,7 +131,7 @@
 
 [LIST]
 [*]Put BuildHeight1653.jar into your plugins folder and restart the server.
-[*]Run /bh setup and click the options you want.
+[*]Run /bh menu and click the options you want.
 [*]For a higher world: /bh height preset tall, then /bh confirm and restart.
 [*]Fine tune config.yml and the language file, then run /bh reload.
 [/LIST]
@@ -105,9 +142,15 @@
 
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/bh menu[/TD][TD]Own settings, for admins all rules[/TD][TD]buildheight.menu[/TD][/TR]
+[TR][TD]/bh layer [y|up|down|off] [blocks][/TD][TD]Build on one layer only[/TD][TD]buildheight.layer[/TD][/TR]
+[TR][TD]/bh parachute [on|off|color][/TD][TD]Own parachute[/TD][TD]buildheight.parachute[/TD][/TR]
+[TR][TD]/bh ambience [on|off][/TD][TD]Sky and deep ambience[/TD][TD]buildheight.ambience[/TD][/TR]
+[TR][TD]/bh milestones [player][/TD][TD]Reached height milestones[/TD][TD]buildheight.milestones[/TD][/TR]
+[TR][TD]/bh milestones reset <player>[/TD][TD]Forget reached milestones[/TD][TD]buildheight.milestones.reset[/TD][/TR]
 [TR][TD]/bh info [world][/TD][TD]Height rules of a world[/TD][TD]buildheight.info[/TD][/TR]
 [TR][TD]/bh limits [player][/TD][TD]Where you can build[/TD][TD]buildheight.limits[/TD][/TR]
-[TR][TD]/bh display [on|off][/TD][TD]Height display[/TD][TD]buildheight.display[/TD][/TR]
+[TR][TD]/bh display [on|off|actionbar|bossbar][/TD][TD]Height display[/TD][TD]buildheight.display[/TD][/TR]
 [TR][TD]/bh border [on|off][/TD][TD]Visible build limit[/TD][TD]buildheight.border[/TD][/TR]
 [TR][TD]/bh unstuck[/TD][TD]Leave the nether roof[/TD][TD]buildheight.unstuck[/TD][/TR]
 [TR][TD]/bh height[/TD][TD]World heights and status[/TD][TD]buildheight.height[/TD][/TR]
@@ -137,6 +180,12 @@ Aliases: /buildheight, /bh, /worldheight
 [TR][TD]buildheight.rescue[/TD][TD]Rescued from the void[/TD][TD]true[/TD][/TR]
 [TR][TD]buildheight.link.use[/TD][TD]Get to connected worlds[/TD][TD]true[/TD][/TR]
 [TR][TD]buildheight.border[/TD][TD]Visible build limit[/TD][TD]true[/TD][/TR]
+[TR][TD]buildheight.menu[/TD][TD]The menu[/TD][TD]true[/TD][/TR]
+[TR][TD]buildheight.parachute[/TD][TD]Use a parachute[/TD][TD]true[/TD][/TR]
+[TR][TD]buildheight.updraft[/TD][TD]Get lifted by hot air[/TD][TD]true[/TD][/TR]
+[TR][TD]buildheight.layer[/TD][TD]Layer mode[/TD][TD]true[/TD][/TR]
+[TR][TD]buildheight.milestones[/TD][TD]Reach height milestones[/TD][TD]true[/TD][/TR]
+[TR][TD]buildheight.ambience[/TD][TD]Sky and deep ambience[/TD][TD]true[/TD][/TR]
 [TR][TD]buildheight.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]buildheight.bypass.limit[/TD][TD]Build outside the limits[/TD][TD]op[/TD][/TR]
 [TR][TD]buildheight.bypass.netherroof[/TD][TD]Use the nether roof[/TD][TD]op[/TD][/TR]
@@ -159,6 +208,8 @@ Aliases: /buildheight, /bh, /worldheight
 [TR][TD]%buildheight_above_roof%[/TD][TD]Player is on the nether roof[/TD][/TR]
 [TR][TD]%buildheight_zone% / _zone_protected%[/TD][TD]Current height effect zone, protected by armor[/TD][/TR]
 [TR][TD]%buildheight_link_below% / _link_above%[/TD][TD]Connected world[/TD][/TR]
+[TR][TD]%buildheight_milestones% / _milestones_total%[/TD][TD]Reached height milestones[/TD][/TR]
+[TR][TD]%buildheight_parachute% / _layer%[/TD][TD]Parachute open, layer of the layer mode[/TD][/TR]
 [/TABLE]
 
 
@@ -180,6 +231,13 @@ defaults:
   void-rescue:
     enabled: false
     target: LAST_SAFE
+  parachute:
+    enabled: true
+    min-fall: 20
+    open-with: SNEAK   # SNEAK, AUTO, BOTH
+  updrafts:
+    enabled: true
+    height: 40
 worlds:
   world_nether:
     nether-roof:
@@ -190,6 +248,12 @@ worlds:
         world: world   # fall from the End into the overworld
 limit-border:
   default-on: true
+height-milestones:
+  enabled: true
+  list:
+    top:
+      above: 319
+      commands: ["give {player} diamond 1"]
 world-height:
   backup:
     enabled: true
@@ -233,6 +297,17 @@ Yes. /bh height reset makes it vanilla again. Blocks outside the old height woul
 [B]How do I report a bug?[/B]
 
 Run /bh dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/BuildHeight1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 
