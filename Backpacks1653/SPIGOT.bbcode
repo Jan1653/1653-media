@@ -24,6 +24,18 @@
 
 
 
+[CENTER][SIZE=5][B]One menu for everything[/B][/SIZE][/CENTER]
+
+[CENTER]All your backpacks with their fill level, every switch, search, look and upgrades. Open it with /backpack menu, the star button or a click next to the backpack.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Upgrade your backpack[/B][/SIZE][/CENTER]
+
+[CENTER]Players buy more rows and pages with levels, items or money. You set the price of every step. Upgrades stay, even without a rank.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Craftable backpacks[/B][/SIZE][/CENTER]
 
 [CENTER]A textured backpack item with its own recipe. Right click to open it, shaped and shapeless recipes are fully configurable.[/CENTER]
@@ -32,9 +44,39 @@
 
 
 
+[CENTER][SIZE=5][B]Find any item[/B][/SIZE][/CENTER]
+
+[CENTER]/backpack search looks through every backpack you have with you. One click takes the item out.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Name, colour and icon[/B][/SIZE][/CENTER]
+
+[CENTER]Give every backpack its own name, one of 16 colours and an icon. The window title and the backpack item follow.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Item magnet[/B][/SIZE][/CENTER]
+
+[CENTER]Items around you fly to you and into the backpack. Items you threw away, shop displays and items next to other players stay.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Auto feeding[/B][/SIZE][/CENTER]
+
+[CENTER]Hungry in the mine? You eat plain food from your backpack, without wasting any. Golden apples and special food are never touched.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Compact ores[/B][/SIZE][/CENTER]
+
+[CENTER]One click turns nuggets into ingots and ingots into blocks, right inside the backpack. Recipes can be changed.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Sort and privacy[/B][/SIZE][/CENTER]
 
-[CENTER]/backpack sort merges stacks and orders everything. Backpacks are private by default. Made public, others can look inside but not take anything.[/CENTER]
+[CENTER]/backpack sort merges stacks and orders by type, amount or category. Backpacks are private by default. Made public, others can look inside but not take anything.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/sort.gif?v=06dde695[/IMG][/CENTER]
 
@@ -54,21 +96,27 @@
 
 [CENTER][SIZE=5][B]Buttons in the backpack[/B][/SIZE][/CENTER]
 
-[CENTER]Sort, deposit, auto pickup and restock sit in the bottom row of the backpack. Slots and items can be changed in the config.[/CENTER]
+[CENTER]Compact, sort, deposit, auto pickup, restock and the menu sit in the bottom row of the backpack. Slots and items can be changed in the config.[/CENTER]
 
 
 
 [CENTER][SIZE=5][B]Settings in game[/B][/SIZE][/CENTER]
 
-[CENTER]Change the most important options in a menu with /bpadmin settings, auto pickup, deposit and restock included. No file editing needed.[/CENTER]
+[CENTER]Change the most important options in a menu with /bpadmin settings, magnet, feeding and upgrades included. No file editing needed.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/settings.gif?v=f6ec5f04[/IMG][/CENTER]
 
 
 
+[CENTER][SIZE=5][B]Help every player[/B][/SIZE][/CENTER]
+
+[CENTER]Admins open backpacks of offline players, see all backpacks of a player and hand out a new item for a lost backpack.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Safe storage[/B][/SIZE][/CENTER]
 
-[CENTER]Open backpacks are saved while they stay open. Automatic backups that you restore for everyone or for one player.[/CENTER]
+[CENTER]Backpack and player are saved together, so a server crash neither doubles nor loses items. Automatic backups that you restore for everyone or for one player.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/restore.gif?v=ea5ba335[/IMG][/CENTER]
 
@@ -117,13 +165,21 @@
 [TR][TD]/backpack [page][/TD][TD]Open your backpack[/TD][TD]backpacks1653.use[/TD][/TR]
 [TR][TD]/backpack shortcut [remove][/TD][TD]Get or remove the shortcut item[/TD][TD]backpacks1653.use[/TD][/TR]
 [TR][TD]/backpack private [on|off][/TD][TD]Make your backpack private or public[/TD][TD]backpacks1653.private.toggle[/TD][/TR]
-[TR][TD]/backpack sort[/TD][TD]Sort your backpack[/TD][TD]backpacks1653.sort[/TD][/TR]
+[TR][TD]/backpack menu[/TD][TD]All backpacks, switches, search, look, upgrades[/TD][TD]backpacks1653.menu[/TD][/TR]
+[TR][TD]/backpack search <text>[/TD][TD]Find items in your backpacks[/TD][TD]backpacks1653.search[/TD][/TR]
+[TR][TD]/backpack sort [type|amount|category][/TD][TD]Sort your backpack[/TD][TD]backpacks1653.sort[/TD][/TR]
+[TR][TD]/backpack compact[/TD][TD]Nine items become one block[/TD][TD]backpacks1653.compact[/TD][/TR]
+[TR][TD]/backpack magnet [on|off][/TD][TD]Pull items around you[/TD][TD]backpacks1653.magnet[/TD][/TR]
+[TR][TD]/backpack feed [on|off][/TD][TD]Eat from the backpack when hungry[/TD][TD]backpacks1653.feed[/TD][/TR]
+[TR][TD]/backpack rename <name|reset>[/TD][TD]Name your backpack[/TD][TD]backpacks1653.customize[/TD][/TR]
+[TR][TD]/backpack upgrade[/TD][TD]Buy rows and pages[/TD][TD]backpacks1653.upgrade[/TD][/TR]
 [TR][TD]/backpack deposit [all][/TD][TD]Move matching items or everything into the backpack[/TD][TD]backpacks1653.deposit[/TD][/TR]
 [TR][TD]/backpack pickup [off|full|matching][/TD][TD]Choose what auto pickup does[/TD][TD]backpacks1653.pickup[/TD][/TR]
 [TR][TD]/backpack restock [on|off][/TD][TD]Refill used up items from the backpack[/TD][TD]backpacks1653.restock[/TD][/TR]
 [TR][TD]/backpack help[/TD][TD]The commands you may use[/TD][TD]-[/TD][/TR]
-[TR][TD]/bpadmin view <player> [page][/TD][TD]Look into a backpack[/TD][TD]backpacks1653.admin.view[/TD][/TR]
-[TR][TD]/bpadmin edit <player> [page][/TD][TD]Edit a backpack[/TD][TD]backpacks1653.admin.edit[/TD][/TR]
+[TR][TD]/bpadmin view <player> [page][/TD][TD]Look into a backpack, also of offline players[/TD][TD]backpacks1653.admin.view[/TD][/TR]
+[TR][TD]/bpadmin list <player>[/TD][TD]All backpacks of a player, new item for a lost one[/TD][TD]backpacks1653.admin.view[/TD][/TR]
+[TR][TD]/bpadmin edit <player> [page][/TD][TD]Edit a backpack, also of offline players[/TD][TD]backpacks1653.admin.edit[/TD][/TR]
 [TR][TD]/bpadmin give <player>[/TD][TD]Give a backpack item[/TD][TD]backpacks1653.admin.give[/TD][/TR]
 [TR][TD]/bpadmin link | unlink[/TD][TD]Link held backpack items[/TD][TD]backpacks1653.link[/TD][/TR]
 [TR][TD]/bpadmin settings[/TD][TD]Settings menu[/TD][TD]backpacks1653.admin.settings[/TD][/TR]
@@ -146,6 +202,9 @@ Aliases: /bp, /backpackadmin
 [TR][TD]backpacks1653.use / item.use / craft[/TD][TD]Use and craft backpacks[/TD][TD]true[/TD][/TR]
 [TR][TD]backpacks1653.private.toggle / sort[/TD][TD]Privacy switch and sorting[/TD][TD]true[/TD][/TR]
 [TR][TD]backpacks1653.deposit / pickup / restock[/TD][TD]Deposit, auto pickup and restock[/TD][TD]true[/TD][/TR]
+[TR][TD]backpacks1653.menu / search / compact[/TD][TD]Menu, search and compacting[/TD][TD]true[/TD][/TR]
+[TR][TD]backpacks1653.magnet / feed[/TD][TD]Magnet and auto feeding[/TD][TD]true[/TD][/TR]
+[TR][TD]backpacks1653.customize / upgrade[/TD][TD]Name, colour, icon and buying upgrades[/TD][TD]true[/TD][/TR]
 [TR][TD]backpacks1653.size.<size>[/TD][TD]Size 18, 27, 36, 45 or 54[/TD][TD]false[/TD][/TR]
 [TR][TD]backpacks1653.pages.<number>[/TD][TD]Pages, capped at max-pages[/TD][TD]false[/TD][/TR]
 [TR][TD]backpacks1653.keepondeath[/TD][TD]Keep the backpack on death[/TD][TD]false[/TD][/TR]
@@ -170,6 +229,9 @@ Aliases: /bp, /backpackadmin
 [TR][TD]%backpacks1653_size% / _max_size%[/TD][TD]Slots per page and size by permission[/TD][/TR]
 [TR][TD]%backpacks1653_item_count% / _max_items% / _fill_slots_int%[/TD][TD]Items, item limit, fill level rounded[/TD][/TR]
 [TR][TD]%backpacks1653_pickup% / _restock%[/TD][TD]Auto pickup mode (off, full, matching), restock on or off[/TD][/TR]
+[TR][TD]%backpacks1653_magnet% / _feeding% / _sort%[/TD][TD]Magnet and feeding on or off, sort order[/TD][/TR]
+[TR][TD]%backpacks1653_name% / _color%[/TD][TD]Name and colour of the main backpack[/TD][/TR]
+[TR][TD]%backpacks1653_bought_rows% / _bought_pages%[/TD][TD]Upgrades of the main backpack[/TD][/TR]
 [TR][TD]%backpacks1653_cooldown% / _combat%[/TD][TD]Seconds until the backpack can be opened again[/TD][/TR]
 [TR][TD]%backpacks1653_loaded% / _has_backpack% / _is_open% / _page_limit%[/TD][TD]State and page limit[/TD][/TR]
 [/TABLE]
@@ -198,6 +260,19 @@ auto-pickup:
   default-mode: "FULL"    # OFF, FULL, MATCHING
 restock:
   default: false
+magnet:
+  enabled: true
+  radius: 5.0
+feeding:
+  enabled: true
+  food-level: 14
+upgrades:
+  enabled: true
+  rows:
+    max-slots: 45
+    costs:                # levels, items, money:<amount> or free
+      - "levels:10, LEATHER:16"
+      - "levels:20, DIAMOND:4"
 gui:
   toolbar:
     show: "ALWAYS"        # ALWAYS, MULTI_PAGE, OFF
@@ -220,7 +295,7 @@ database:
 [TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia, Arclight[/TD][/TR]
 [TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
-[TR][TD]Optional[/TD][TD]PlaceholderAPI, MySQL or Redis[/TD][/TR]
+[TR][TD]Optional[/TD][TD]PlaceholderAPI, Vault, MySQL or Redis[/TD][/TR]
 [TR][TD]Backpack heads[/TD][TD]Custom textures on 1.18.1+, plain head before[/TD][/TR]
 [/TABLE]
 
@@ -236,6 +311,10 @@ No. With MySQL or Redis the new server waits until the old one has saved the bac
 
 No. Items only reference their backpack, everyone who opens the same page shares one live inventory, open backpacks are saved together with the world, and death, server switch and restore are handled without second copies.
 
+[B]Where are magnet, feeding and upgrades after an update?[/B]
+
+They are off on existing servers, so nothing changes by surprise. Switch them on in /bpadmin settings.
+
 [B]Can I change the recipe?[/B]
 
 Yes. Shape and ingredients are in config.yml, more than one recipe is possible.
@@ -243,6 +322,17 @@ Yes. Shape and ingredients are in config.yml, more than one recipe is possible.
 [B]How do I report a bug?[/B]
 
 Run /bpadmin dump and send the link in our Discord. It uploads versions, the plugin list, config.yml and the language file with masked passwords and hosts, and the plugin errors from the log. No database contents, no player data.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Backpacks1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 

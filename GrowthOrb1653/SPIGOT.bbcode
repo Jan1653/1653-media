@@ -2,7 +2,7 @@
 
 
 
-[CENTER][SIZE=4]Place a growth orb and your farm becomes a protected zone in which wheat, carrots, potatoes, nether wart, sugar cane, melons, pumpkins and saplings grow faster. Nobody else can break, harvest or change anything there unless you add them as a member. A crop growth booster, growth crystal and farm claim plugin in one, free, with upgrades, auto harvest into chests and growth boosters.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Place a growth orb and your farm becomes a protected zone in which wheat, carrots, potatoes, nether wart, sugar cane, melons, pumpkins and saplings grow faster. Nobody else can break, harvest or change anything there unless you add them as a member. A crop growth booster, growth crystal and farm claim plugin in one, free, with upgrades, area harvest with a hoe, auto harvest and auto planting from chests, golden crops and growth boosters.[/SIZE][/CENTER]
 
 [CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1 on Spigot, Paper and Folia. Works with WorldGuard 6 and 7, Vault, PlaceholderAPI and Geyser with Floodgate. Lag friendly with many orbs: no loops over every block.[/SIZE][/CENTER]
 
@@ -35,6 +35,48 @@
 [CENTER][SIZE=5][B]Auto harvest into a chest[/B][/SIZE][/CENTER]
 
 [CENTER]Put a chest next to the orb and turn auto harvest on (orb level 3 by default): ripe plants are harvested, replanted and stored. Is the chest full, the plants simply stay ripe. Pumpkins and melons are only taken from their stem, your decoration stays, and so do plants on land of others (GriefPrevention, Towny, Lands, PlotSquared).[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Harvest whole areas with a hoe[/B][/SIZE][/CENTER]
+
+[CENTER]Right click a ripe crop with a hoe: a wave runs over the field, everything ripe is harvested and replanted. 3x3 with an iron hoe, 5x5 with diamond, 7x7 with netherite, every size is in the config. Sneak to take one plant only.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Sow a whole field at once[/B][/SIZE][/CENTER]
+
+[CENTER]Sneak and plant a seed: the free farmland around it is planted from your inventory, up to 9x9 at once.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Auto planting from the chest[/B][/SIZE][/CENTER]
+
+[CENTER]Put seeds into the chest next to the orb and free farmland in the zone is planted by itself. It takes the same crop as next to it, and places beside melon and pumpkin stems stay free.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Golden crops[/B][/SIZE][/CENTER]
+
+[CENTER]Now and then a ripe plant turns golden and sparkles. Harvest it for three times the drops. Chance, factor and extra reward commands are in the config.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]All your farms in one menu[/B][/SIZE][/CENTER]
+
+[CENTER]/orb farms shows every farm you own or share, with full chests, missing seeds and empty fuel. Click to open the orb from anywhere, right click and a trail of light leads you there.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Effects over your farm[/B][/SIZE][/CENTER]
+
+[CENTER]Pulse, rain, spiral or blossoms: every owner picks the particle effect of his orb. Single effects can be a rank perk.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Setup menu for admins[/B][/SIZE][/CENTER]
+
+[CENTER]/orb setup changes the main options in the game, one click each, and keeps the comments in config.yml. After an update new features that change the game stay off until you turn them on there.[/CENTER]
 
 
 
@@ -82,6 +124,7 @@
 
 [LIST]
 [*][B]Plants[/B]: wheat, carrots, potatoes, beetroots, nether wart, melon and pumpkin stems with extra fruits, cocoa, sweet berries, sugar cane, cactus, bamboo, saplings.
+[*][B]Watering[/B]: farmland in zones stays wet without water.
 [*][B]Growth modes[/B]: HYBRID (default), EVENT (lightest) or TICKS (most vanilla like). Bone meal is not multiplied unless you want it.
 [*][B]Overlap rules[/B]: none, own zones, trusted zones or all, plus a minimum distance between zones of different owners.
 [*][B]WorldGuard[/B]: orbs only where the player may build, the whole zone area is checked, flags growthorb-place and growthorb-growth.
@@ -90,7 +133,7 @@
 [*][B]Fuel[/B] (optional): orbs only boost while they have fuel.
 [*][B]Bedrock[/B]: the orb menu as Floodgate forms.
 [*][B]PlaceholderAPI[/B]: zone owner, level, role, own orbs, top farmers; placeholders of other plugins in all texts.
-[*][B]Developers[/B]: API and seven events (place, pick up, upgrade, member, harvest, boost, remove).
+[*][B]Developers[/B]: API and eight events (place, pick up, upgrade, member, harvest, plant, boost, remove).
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, chat, action bar, title and sound per message, config auto update.
 [/LIST]
 
@@ -100,7 +143,7 @@
 
 [LIST]
 [*]Put GrowthOrb1653.jar into the plugins folder and restart.
-[*]Give orbs with /orb give <player>, or turn on the shop or the recipe in config.yml.
+[*]Give orbs with /orb give <player>, or turn on the shop or the recipe in /orb setup.
 [*]Optional: Vault for money upgrades, WorldGuard, PlaceholderAPI, Geyser with Floodgate. Run /orb reload after changes.
 [/LIST]
 
@@ -117,6 +160,9 @@
 [TR][TD]/orb untrust <player>[/TD][TD]Remove a member[/TD][TD]growthorb.members[/TD][/TR]
 [TR][TD]/orb upgrade [money|items][/TD][TD]Upgrade your orb[/TD][TD]growthorb.upgrade[/TD][/TR]
 [TR][TD]/orb autoharvest [on|off][/TD][TD]Harvest ripe plants into the chest next to your orb[/TD][TD]growthorb.autoharvest[/TD][/TR]
+[TR][TD]/orb autoplant [on|off][/TD][TD]Plant free farmland with seeds from the chest[/TD][TD]growthorb.autoplant[/TD][/TR]
+[TR][TD]/orb farms[/TD][TD]Menu with all your farms[/TD][TD]growthorb.farms[/TD][/TR]
+[TR][TD]/orb effect [name][/TD][TD]Effect of your orb[/TD][TD]growthorb.effect[/TD][/TR]
 [TR][TD]/orb border[/TD][TD]Show zone borders[/TD][TD]growthorb.border[/TD][/TR]
 [TR][TD]/orb buy [amount][/TD][TD]Buy orbs (optional shop)[/TD][TD]growthorb.buy[/TD][/TR]
 [TR][TD]/orb top[/TD][TD]Top farmers[/TD][TD]growthorb.top[/TD][/TR]
@@ -128,6 +174,7 @@
 [TR][TD]/orb tp <id>[/TD][TD]Teleport to an orb[/TD][TD]growthorb.admin.tp[/TD][/TR]
 [TR][TD]/orb setlevel <level> [id][/TD][TD]Set the level[/TD][TD]growthorb.admin.setlevel[/TD][/TR]
 [TR][TD]/orb listall [page][/TD][TD]All placed orbs[/TD][TD]growthorb.admin.list[/TD][/TR]
+[TR][TD]/orb setup[/TD][TD]Setup menu for the main options[/TD][TD]growthorb.admin.setup[/TD][/TR]
 [TR][TD]/orb reload[/TD][TD]Reload config and language[/TD][TD]growthorb.reload[/TD][/TR]
 [TR][TD]/orb dump[/TD][TD]Upload a diagnosis for bug reports (mclo.gs link)[/TD][TD]growthorb.dump[/TD][/TR]
 [/TABLE]
@@ -142,6 +189,8 @@ Aliases: /growthorb, /orbs, /growthorb1653
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
 [TR][TD]growthorb.player[/TD][TD]All player permissions (place, menu, upgrade, members, who, list, border, top, auto harvest, right click harvest, boosters)[/TD][TD]true[/TD][/TR]
 [TR][TD]growthorb.autoharvest / rightclick / booster[/TD][TD]Auto harvest, right click harvest, use boosters[/TD][TD]true[/TD][/TR]
+[TR][TD]growthorb.areaharvest / sow / autoplant[/TD][TD]Area harvest, sow fields, auto planting[/TD][TD]true[/TD][/TR]
+[TR][TD]growthorb.farms / effect[/TD][TD]Farms menu, choose effects (single ones: growthorb.effect.rain ...)[/TD][TD]true[/TD][/TR]
 [TR][TD]growthorb.limit.<number>[/TD][TD]Placed orb limit, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]growthorb.members.<number>[/TD][TD]Members per orb, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]growthorb.bypass[/TD][TD]Ignore the protection of all zones[/TD][TD]op[/TD][/TR]
@@ -163,6 +212,7 @@ Aliases: /growthorb, /orbs, /growthorb1653
 [TR][TD]%growthorb1653_zone_owner% / _level% / _growth% / _role%[/TD][TD]The zone the player stands in[/TD][/TR]
 [TR][TD]%growthorb1653_orb_<n>_level% / _x% / _y% / _z%[/TD][TD]Own orb number n[/TD][/TR]
 [TR][TD]%growthorb1653_zone_boost% / _boost_time% / _auto_harvest%[/TD][TD]Running boost and auto harvest (also orb_<n>_)[/TD][/TR]
+[TR][TD]%growthorb1653_zone_auto_plant% / _effect% / _golden%[/TD][TD]Auto planting, effect, golden crops (also orb_<n>_)[/TD][/TR]
 [TR][TD]%growthorb1653_server_boost% / _server_boost_time%[/TD][TD]Growth event for all zones[/TD][/TR]
 [TR][TD]%growthorb1653_total%[/TD][TD]Placed orbs on the server[/TD][/TR]
 [TR][TD]%growthorb1653_top_<n>_name% / _value%[/TD][TD]Top farmers[/TD][/TR]
@@ -198,6 +248,19 @@ auto-harvest:
   respect-claims: true
 right-click-harvest:
   enabled: true
+farm-tools:
+  area-harvest:
+    durability: PER_USE   # PER_USE, PER_PLANT, NONE
+  sow:
+    radius: 4
+auto-plant:
+  min-level: 2
+  choose: NEIGHBOR        # NEIGHBOR or CHEST
+golden-crops:
+  chance: 1.0
+  drops-factor: 3
+effects:
+  default: PULSE          # PULSE, RAIN, SPIRAL, BLOSSOM, NONE
 boosters:
   material: GLOWSTONE_DUST
   combine: HIGHEST        # HIGHEST or MULTIPLY
@@ -252,6 +315,17 @@ No. The plant stays ripe until there is room again, and the owner gets a message
 [B]How do I report a bug?[/B]
 
 Run /orb dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/GrowthOrb1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 
