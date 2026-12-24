@@ -1,8 +1,10 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/hero.png?v=7ece830a[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/hero.png?v=8aeb2a26[/IMG][/CENTER]
 
 
 
-[CENTER][SIZE=4]Reward playtime and know your community. Playtime rewards, a statistics menu with leaderboards, leaderboard signs, server analytics and where your players come from (GeoIP with VPN check), all in game.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Give players a reason to come back. Floating leaderboards, a podium with statues of the top 3, daily goals and a weekly contest that runs on its own, next to playtime rewards, a statistics menu and server analytics.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]No hologram, NPC or placeholder plugin needed: /playerstats setup, one click, done.[/SIZE][/CENTER]
 
 [CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1. Built in SQLite database, no setup needed.[/SIZE][/CENTER]
 
@@ -13,6 +15,36 @@
 
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Floating leaderboards[/B][/SIZE][/CENTER]
+
+[CENTER]Top lists as holograms, placed with one click in /playerstats setup. Several lists on one board take turns. Hit it to open the full list with your own place. No hologram plugin needed, on every version from 1.8.8.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Podium of the top 3[/B][/SIZE][/CENTER]
+
+[CENTER]Statues of your best players with their heads on three steps. They change on their own when somebody new makes it to the top.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Daily goals[/B][/SIZE][/CENTER]
+
+[CENTER]Three small tasks a day for every player: mine blocks, defeat mobs, travel, fish or play. The size fits how he or she plays. With a progress bar, XP or your own commands as reward, and a streak bonus.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Contests[/B][/SIZE][/CENTER]
+
+[CENTER]Who mines the most blocks this week? The contest starts, ends and pays the winners by itself, then the next one follows. /contest shows the standings, offline winners get their prize when they join.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Compare and share[/B][/SIZE][/CENTER]
+
+[CENTER]/statscompare puts you next to another player. Sneak and right click a player to see their statistics, right click one of your own to show it in chat. A message tells you when you pass somebody in a top list.[/CENTER]
 
 
 
@@ -89,6 +121,8 @@
 [CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
 
 [LIST]
+[*][B]Setup menu[/B]: /playerstats setup places leaderboards and podiums and switches goals, contests and messages on or off.
+[*][B]Rank messages[/B]: everybody sees who the new number 1 of a list is.
 [*][B]Import[/B]: /playerstats import takes over the playtime and statistics Minecraft already counted, so nobody starts at 0.
 [*][B]Hidden players[/B]: /playerstats hide leaves staff or test accounts out of every leaderboard and rank.
 [*][B]Player origins[/B]: /playerorigin shows where your players come from by country.
@@ -108,7 +142,8 @@
 
 [LIST]
 [*]Put PlayerStats1653.jar into your plugins folder and restart the server.
-[*]Data is collected from the first join on, no setup needed.
+[*]Run /playerstats setup and place a leaderboard or a podium at your spawn.
+[*]Data is collected from the first join on. Goals and contests run on their own; after an update from before 2.8.0 switch them on in the setup menu.
 [*]Give your staff the permissions for /playerinfo, /iplookup and /serverstats.
 [*]Adjust config.yml and the language file, then run /playerstats reload.
 [/LIST]
@@ -125,6 +160,14 @@
 [TR][TD]/playtimetop <today|week|month> [page][/TD][TD]Leaderboard for a period[/TD][TD]playerstats1653.playtimetop.period[/TD][/TR]
 [TR][TD]/stats [player][/TD][TD]Statistics menu with ranks, chat version for the console[/TD][TD]playerstats1653.stats[/TD][/TR]
 [TR][TD]/statstop <category> [page][/TD][TD]Top list: playtime, kills, deaths, mobkills, blocks, distance, jumps, fish[/TD][TD]playerstats1653.stats.top[/TD][/TR]
+[TR][TD]/goals[/TD][TD]Daily goals with progress, streak and rewards[/TD][TD]playerstats1653.goals[/TD][/TR]
+[TR][TD]/contest[/TD][TD]Running contest: standings, prizes, time left, last winners[/TD][TD]playerstats1653.contest[/TD][/TR]
+[TR][TD]/statscompare <player>[/TD][TD]Your statistics next to those of another player[/TD][TD]playerstats1653.stats.compare[/TD][/TR]
+[TR][TD]/playerstats setup[/TD][TD]Setup menu: leaderboards, podiums, goals, contest[/TD][TD]playerstats1653.board[/TD][/TR]
+[TR][TD]/playerstats board create <list,list,...|all>[/TD][TD]Floating leaderboard where you stand[/TD][TD]playerstats1653.board[/TD][/TR]
+[TR][TD]/playerstats board remove [id] | movehere <id> | list[/TD][TD]Manage floating leaderboards[/TD][TD]playerstats1653.board[/TD][/TR]
+[TR][TD]/playerstats podium create <list>[/TD][TD]Podium with statues of the top 3 in front of you[/TD][TD]playerstats1653.board[/TD][/TR]
+[TR][TD]/playerstats podium remove [id] | list[/TD][TD]Manage podiums[/TD][TD]playerstats1653.board[/TD][/TR]
 [TR][TD]/playtimerewards[/TD][TD]Playtime rewards with progress[/TD][TD]playerstats1653.rewards[/TD][/TR]
 [TR][TD]/playtimerewards reset <player> <reward|all>[/TD][TD]Forget the rewards a player already got[/TD][TD]playerstats1653.rewards.reset[/TD][/TR]
 [TR][TD]/playerstats import[/TD][TD]Import statistics and playtime from Minecraft[/TD][TD]playerstats1653.import[/TD][/TR]
@@ -138,7 +181,7 @@
 [TR][TD]/playerstats backup[/TD][TD]Copy the database to the backups folder[/TD][TD]playerstats1653.backup[/TD][/TR]
 [/TABLE]
 
-Aliases: /pinfo, /pi, /pt, /pttop, /topplaytime, /mystats, /topstats, /ptrewards, /ptr, /sstats, /serveranalytics, /porigin, /origins, /iplook, /geoip, /pstats, /ps1653, /ps
+Aliases: /dailygoals, /statscontest, /comparestats, /pinfo, /pi, /pt, /pttop, /topplaytime, /mystats, /topstats, /ptrewards, /ptr, /sstats, /serveranalytics, /porigin, /origins, /iplook, /geoip, /pstats, /ps1653, /ps
 
 
 
@@ -149,6 +192,11 @@ Aliases: /pinfo, /pi, /pt, /pttop, /topplaytime, /mystats, /topstats, /ptrewards
 [TR][TD]playerstats1653.playtime[/TD][TD]Own playtime[/TD][TD]true[/TD][/TR]
 [TR][TD]playerstats1653.playtimetop / .period[/TD][TD]Leaderboards[/TD][TD]true[/TD][/TR]
 [TR][TD]playerstats1653.stats / .stats.others / .stats.top[/TD][TD]Statistics menu, other players, top lists[/TD][TD]true[/TD][/TR]
+[TR][TD]playerstats1653.stats.compare[/TD][TD]Compare statistics (/statscompare)[/TD][TD]true[/TD][/TR]
+[TR][TD]playerstats1653.stats.share[/TD][TD]Show a statistic in chat (right click in /stats)[/TD][TD]true[/TD][/TR]
+[TR][TD]playerstats1653.goals[/TD][TD]Get and view daily goals[/TD][TD]true[/TD][/TR]
+[TR][TD]playerstats1653.contest[/TD][TD]View the contest[/TD][TD]true[/TD][/TR]
+[TR][TD]playerstats1653.board[/TD][TD]Floating leaderboards, podiums and the setup menu[/TD][TD]op[/TD][/TR]
 [TR][TD]playerstats1653.rewards[/TD][TD]Playtime rewards[/TD][TD]true[/TD][/TR]
 [TR][TD]playerstats1653.help[/TD][TD]Help and version[/TD][TD]true[/TD][/TR]
 [TR][TD]playerstats1653.rewards.reset[/TD][TD]Reset rewards of a player[/TD][TD]op[/TD][/TR]
@@ -184,6 +232,12 @@ Aliases: /pinfo, /pi, /pt, /pttop, /topplaytime, /mystats, /topstats, /ptrewards
 [TR][TD]%playerstats1653_playtime_active%[/TD][TD]Playtime without AFK time[/TD][/TR]
 [TR][TD]%playerstats1653_afk% / %playerstats1653_afk_time%[/TD][TD]true or false / all AFK time[/TD][/TR]
 [TR][TD]%playerstats1653_next_reward% / %playerstats1653_next_reward_time% / %playerstats1653_next_reward_percent%[/TD][TD]Next playtime reward: name, missing time, progress 0 to 100[/TD][/TR]
+[TR][TD]%playerstats1653_goals_done% / _goals_total%[/TD][TD]Reached and all daily goals[/TD][/TR]
+[TR][TD]%playerstats1653_goals_streak%[/TD][TD]Days in a row with all goals reached[/TD][/TR]
+[TR][TD]%playerstats1653_goal_<n>_name% / _progress% / _target% / _percent%[/TD][TD]Daily goal n[/TD][/TR]
+[TR][TD]%playerstats1653_contest_category% / _time_left%[/TD][TD]Running contest and its end[/TD][/TR]
+[TR][TD]%playerstats1653_contest_rank% / _score%[/TD][TD]Own place and score in the contest[/TD][/TR]
+[TR][TD]%playerstats1653_contest_top_<n>_name% / _value%[/TD][TD]Contest place n[/TD][/TR]
 [TR][TD]%playerstats1653_rewards_ready%[/TD][TD]Rewards ready to pick up[/TD][/TR]
 [TR][TD]%playerstats1653_stat_<statistic>%[/TD][TD]kills, deaths, mobkills, blocks, distance, jumps, fish; add _raw for the plain number (distance in meters)[/TD][/TR]
 [TR][TD]%playerstats1653_stat_kdr%[/TD][TD]Kills per death[/TD][/TR]
@@ -209,6 +263,16 @@ afk:
   count-as-playtime: true  # false = playtime stops while AFK
 menus:
   enabled: true            # false = answers in chat
+  click-players: true      # sneak and right click a player
+boards:
+  update-seconds: 30
+  rotate-seconds: 10       # boards with several lists
+  lines: 10
+podium:
+  statues: ARMOR_STAND     # MANNEQUIN = whole player, 1.21.9+
+rank-notice:
+  enabled: true
+  broadcast-first: true
 signs:
   update-seconds: 60
   heads: true
@@ -255,6 +319,18 @@ features:
 
 No. Everything is stored in a local SQLite file.
 
+[B]Do I need a hologram or NPC plugin?[/B]
+
+No. Leaderboards and podiums are built in.
+
+[B]How do I change goals, contests and prizes?[/B]
+
+Edit goals.yml and contests.yml: XP, console commands, categories, weekly or daily. Then /playerstats reload.
+
+[B]I updated and see no goals or contests?[/B]
+
+They are off after an update from before 2.8.0, so nothing changes without you. Switch them on in /playerstats setup.
+
 [B]How do I set up playtime rewards?[/B]
 
 Edit rewards.yml: a goal with at: 24h or a repeating reward with every: 1h, plus the commands to run. Then /playerstats reload. Goals without commands are milestones with a title and a sound.
@@ -278,6 +354,17 @@ With geoip-on-join (default on) the IP of every joining player is sent to ip-api
 [B]How long are IPs stored?[/B]
 
 The last IP per player, plus one activity log entry per join. New installs delete log entries after 90 days (data-retention.activity-log-days); older configs keep their value. Mention this in your privacy notice if your country requires it.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlayerStats1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 
