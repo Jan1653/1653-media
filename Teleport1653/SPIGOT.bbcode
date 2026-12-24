@@ -1,0 +1,265 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/hero.png?v=787ef26e[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=4]Every way to travel in one slim plugin: TPA requests, homes, random teleport, warps, player warps, spawn and back. One menu for everything, a safe landing every time, and every part can be switched off. A part that is off does not even register its commands, so other plugins keep them.[/SIZE][/CENTER]
+
+[CENTER][SIZE=4]Looking for a Simple TPA, BetterRTP, UltimateHomes or HuskHomes alternative? Random places are searched in the background before anybody needs them, and /teleport1653 import takes over homes, warps and spawn of EssentialsX. One jar for every version from 1.8.8 to 26.4.1 on Spigot, Paper and Folia.[/SIZE][/CENTER]
+
+
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]TPA without typing[/B][/SIZE][/CENTER]
+
+[CENTER]Accept with a click in the chat, in the menu or by sneaking twice. Friends can be accepted automatically, annoying players blocked, and requests switched off.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Homes with a menu[/B][/SIZE][/CENTER]
+
+[CENTER]Own name and icon for every home, limits per permission, the bed as an extra home. Share a home with friends or invite somebody once.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Random teleport without lag[/B][/SIZE][/CENTER]
+
+[CENTER]Safe places wait in a pool, so /rtp needs no search. No lava, no water, no leaves, no foreign claims. Choose world and biome, or travel together with friends.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Warps and player warps[/B][/SIZE][/CENTER]
+
+[CENTER]Server warps with categories, icons, prices and locks. Players open their own warps for shops and farms, ask a price and see how many visitors came.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Spawn and back[/B][/SIZE][/CENTER]
+
+[CENTER]Spawn for the server, for new players and for every world. /back brings you to your last place or to where you died.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Countdown, cooldown and price[/B][/SIZE][/CENTER]
+
+[CENTER]Own rules for every kind of teleport. Moving or damage stops the countdown. Money, levels or items are only taken after the arrival.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Your animals come along[/B][/SIZE][/CENTER]
+
+[CENTER]The horse you ride, animals on a lead and tamed pets next to you travel with you.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Fair and protected[/B][/SIZE][/CENTER]
+
+[CENTER]No escape from fights, no way into claims you may not enter, and no requests that reveal hidden staff.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
+
+[LIST]
+[*][B]Command conflicts[/B]: the console names every command another plugin has too, and the config decides who gets it.
+[*][B]Import[/B]: homes, warps and spawn of EssentialsX, homes and warps of HuskHomes (SQLite), homes of SetHome. First a preview, then the import.
+[*][B]Claims[/B]: GriefPrevention, Lands, Towny, PlotSquared and WorldGuard with own flags.
+[*][B]Combat[/B]: CombatLog1653, CombatLogX and PvPManager are asked too.
+[*][B]Random teleport[/B]: square or circle, smallest distance, own area per world, first join, respawn without bed.
+[*][B]Bedrock[/B]: menus as Floodgate forms.
+[*][B]PlaceholderAPI[/B]: homes, limits, cooldowns, top player warps and more; placeholders of other plugins in all messages.
+[*][B]Admins[/B]: see and visit homes of players, send players somewhere, automatic backups, status of all parts.
+[*][B]Developers[/B]: API and events for requests, start and end of a teleport and new homes.
+[*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, chat, action bar, title and sound per message, config auto update.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/sec_setup.png?v=be926dd3[/IMG][/CENTER]
+
+[LIST]
+[*]Put Teleport1653.jar into the plugins folder and restart.
+[*]Switch off what you do not need under modules in the config.yml.
+[*]Stand at your spawn and run /setspawn. Create warps with /setwarp <name>.
+[*]Coming from EssentialsX, HuskHomes or SetHome: run /teleport1653 import <plugin>.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/sec_commands.png?v=ebea557b[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/tpa <player>[/TD][TD]Ask to teleport to a player[/TD][TD]teleport1653.tpa[/TD][/TR]
+[TR][TD]/tpahere <player>[/TD][TD]Ask a player to come[/TD][TD]teleport1653.tpahere[/TD][/TR]
+[TR][TD]/tpaccept | /tpdeny [player][/TD][TD]Answer a request[/TD][TD]teleport1653.tpa.answer[/TD][/TR]
+[TR][TD]/tpcancel[/TD][TD]Take back a request or stop the countdown[/TD][TD]teleport1653.tpa.answer[/TD][/TR]
+[TR][TD]/tptoggle[/TD][TD]Requests on or off[/TD][TD]teleport1653.tpa.toggle[/TD][/TR]
+[TR][TD]/tpauto [player][/TD][TD]Accept a friend or everybody automatically[/TD][TD]teleport1653.tpa.auto[/TD][/TR]
+[TR][TD]/tpblock <player>[/TD][TD]No requests from this player[/TD][TD]teleport1653.tpa.block[/TD][/TR]
+[TR][TD]/home [name] | /homes[/TD][TD]Go home or open the menu[/TD][TD]teleport1653.home[/TD][/TR]
+[TR][TD]/sethome [name] | /delhome <name>[/TD][TD]Set or delete a home[/TD][TD]teleport1653.home.set, .delete[/TD][/TR]
+[TR][TD]/homeinvite | /homeshare <home> <player>[/TD][TD]Invite once or share[/TD][TD]teleport1653.home.invite, .share[/TD][/TR]
+[TR][TD]/rtp [world] [biome][/TD][TD]Random teleport[/TD][TD]teleport1653.rtp[/TD][/TR]
+[TR][TD]/rtp with <players>[/TD][TD]Random teleport with friends[/TD][TD]teleport1653.rtp.group[/TD][/TR]
+[TR][TD]/warp [name] | /warps[/TD][TD]Go to a warp or open the menu[/TD][TD]teleport1653.warp[/TD][/TR]
+[TR][TD]/pwarp [name][/TD][TD]Visit player warps[/TD][TD]teleport1653.playerwarp[/TD][/TR]
+[TR][TD]/setpwarp | /delpwarp | /editpwarp[/TD][TD]Own warps[/TD][TD]teleport1653.playerwarp.set[/TD][/TR]
+[TR][TD]/spawn | /back[/TD][TD]To the spawn or to your last place[/TD][TD]teleport1653.spawn, .back[/TD][/TR]
+[TR][TD]/setwarp | /delwarp | /editwarp[/TD][TD]Server warps[/TD][TD]teleport1653.admin.warps[/TD][/TR]
+[TR][TD]/setspawn [main|first|world][/TD][TD]Set the spawn[/TD][TD]teleport1653.admin.spawn[/TD][/TR]
+[TR][TD]/tpahereall[/TD][TD]Ask everybody to come[/TD][TD]teleport1653.tpahereall[/TD][/TR]
+[TR][TD]/teleport1653[/TD][TD]Menu with everything[/TD][TD]teleport1653.menu[/TD][/TR]
+[TR][TD]/teleport1653 send <player> <spawn|back|rtp|warp> [name][/TD][TD]Send a player somewhere[/TD][TD]teleport1653.admin.send[/TD][/TR]
+[TR][TD]/teleport1653 import <essentials|huskhomes|sethome>[/TD][TD]Take over other plugins[/TD][TD]teleport1653.import[/TD][/TR]
+[TR][TD]/teleport1653 status | backup | reload[/TD][TD]State, backup, reload[/TD][TD]teleport1653.status, .backup, .reload[/TD][/TR]
+[TR][TD]/teleport1653 dump[/TD][TD]Upload a diagnosis for bug reports (mclo.gs link)[/TD][TD]teleport1653.dump[/TD][/TR]
+[/TABLE]
+
+Aliases: /tp1653, /wild, /randomteleport, /tpask, /tpyes, /tpno, /pwarps. All names can be changed in the config.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/sec_permissions.png?v=5d3e9ff5[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]teleport1653.player[/TD][TD]All player permissions[/TD][TD]true[/TD][/TR]
+[TR][TD]teleport1653.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
+[TR][TD]teleport1653.limit.homes.<number>[/TD][TD]Homes, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]teleport1653.limit.pwarps.<number>[/TD][TD]Player warps, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]teleport1653.warmup.<n> / cooldown.<n>[/TD][TD]Seconds for a group, also per kind like cooldown.rtp.<n>[/TD][TD]none[/TD][/TR]
+[TR][TD]teleport1653.bypass.warmup / cooldown / cost / combat / claims[/TD][TD]Ignore one of the rules[/TD][TD]false[/TD][/TR]
+[TR][TD]teleport1653.warp.<warp>[/TD][TD]One locked warp[/TD][TD]none[/TD][/TR]
+[TR][TD]teleport1653.see-vanished[/TD][TD]Requests to hidden players[/TD][TD]op[/TD][/TR]
+[TR][TD]teleport1653.dump[/TD][TD]Diagnosis upload with /teleport1653 dump[/TD][TD]op[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/sec_placeholders.png?v=d7d8d5f4[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
+[TR][TD]%teleport1653_homes% / _homes_limit% / _homes_left%[/TD][TD]Homes of the player[/TD][/TR]
+[TR][TD]%teleport1653_pwarps% / _pwarps_limit%[/TD][TD]Player warps of the player[/TD][/TR]
+[TR][TD]%teleport1653_requests% / _tpa_status%[/TD][TD]Open requests, requests on or off[/TD][/TR]
+[TR][TD]%teleport1653_teleporting% / _countdown%[/TD][TD]Running countdown[/TD][/TR]
+[TR][TD]%teleport1653_cooldown_<kind>% / _cost_<kind>%[/TD][TD]For example cooldown_rtp or cost_home[/TD][/TR]
+[TR][TD]%teleport1653_back_available% / _back_world%[/TD][TD]Is there a last place[/TD][/TR]
+[TR][TD]%teleport1653_top_pwarp_<n>_name% / _owner% / _visits%[/TD][TD]Most visited player warps[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/sec_configuration.png?v=0a47d325[/IMG][/CENTER]
+
+[SPOILER="config.yml (short)"]
+[CODE=YAML]
+modules:                    # off = no commands, other plugins keep them
+  tpa: true
+  homes: true
+  rtp: true
+  warps: true
+  player-warps: true
+  spawn: true
+  back: true
+commands:
+  on-conflict: TAKE         # or LEAVE
+rules:
+  home: {warmup: 3, cooldown: 0, money: 0, xp-levels: 0, item: ""}
+  rtp: {warmup: 3, cooldown: 60, money: 0, xp-levels: 0, item: ""}
+combat:
+  block: true
+  seconds: 15
+tpa:
+  expire-seconds: 60
+  accept-by-sneaking: true
+homes:
+  limit: 3
+rtp:
+  worlds:
+    world:
+      shape: SQUARE         # or CIRCLE
+      min-distance: 500
+      max-distance: 5000
+      pool: 10              # safe places found in advance
+player-warps:
+  limit: 1
+  max-price: 10000
+back:
+  after-teleport: true
+  after-death: true
+[/CODE]
+[/SPOILER]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/sec_compatibility.png?v=b03dfa78[/IMG][/CENTER]
+
+[TABLE]
+[TR][TH][/TH][TH][/TH][/TR]
+[TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Folia[/TD][/TR]
+[TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
+[TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
+[TR][TD]Optional[/TD][TD]Vault, PlaceholderAPI, WorldGuard, GriefPrevention, Towny, Lands, PlotSquared, CombatLog1653, CombatLogX, PvPManager, Geyser with Floodgate[/TD][/TR]
+[/TABLE]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]Can I use it together with EssentialsX?[/B]
+
+Yes. Switch off the modules you want to keep in EssentialsX, or put single commands under commands.leave.
+
+[B]Does the random teleport lag?[/B]
+
+Places are searched in the background, a few chunks at a time, and the search pauses when the TPS drop. Spigot before 1.14 can only load chunks on the main thread, there the plugin loads two per second at most.
+
+[B]Can somebody teleport into my claim?[/B]
+
+Not if he may not enter it. Random teleports also keep a distance to every claim.
+
+[B]Do I lose money when a teleport fails?[/B]
+
+No. The price is taken after the arrival.
+
+[B]Can I import from UltimateHomes?[/B]
+
+No, its files are not documented. EssentialsX, HuskHomes with SQLite and SetHome work.
+
+[B]Is it lighter without some parts?[/B]
+
+Yes. A module that is off runs no tasks and registers no commands.
+
+[B]How do I report a bug?[/B]
+
+Run /teleport1653 dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/sec_support.png?v=43fc3537[/IMG][/CENTER]
+
+[CENTER]Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.[/CENTER]
+
+[CENTER][URL='https://discord.gg/55qXb5Rxeu'][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Teleport1653/img/btn_discord.png?v=e8952e24[/IMG][/URL][/CENTER]
+
+[CENTER][SIZE=2]bStats ID 0 · Made by Jan1653 · 1653 Studios[/SIZE][/CENTER]

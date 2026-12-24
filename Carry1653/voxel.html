@@ -1,0 +1,108 @@
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/hero.png?v=c48115d6" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:16px">Pick up chests, furnaces, animals and players with empty hands, carry them in front of you and put them down somewhere else. Sneak and right click to pick up, right click to put down. Chests keep every item, so nobody has to empty twenty chests to move a storage room anymore.</p>
+<p style="text-align:center;font-size:16px">Looking for a Carry On alternative without a mod? Players join with the normal Minecraft client and need no resource pack. One jar for every version from 1.8.8 to 26.4.1 on Spigot, Paper and Folia.</p>
+<br />
+<div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/btn_discord.png?v=e8952e24" style="max-width:45%" /></a></div>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/sec_features.png?v=62e5ec76" style="max-width:100%" /></div>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Move full chests</strong></p>
+<p style="text-align:center">Chests, double chests, barrels, furnaces, hoppers, shulker boxes, brewing stands, shelves and more. Items, names, locks and burn time stay in the block. The list is yours to change.</p>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Carry animals</strong></p>
+<p style="text-align:center">Cows, villagers, golems, fish and babies, held in front of the player for everyone to see. A left click throws them, without fall damage.</p>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Carry players, only if they agree</strong></p>
+<p style="text-align:center">The other player gets a question with two buttons and can get off at any time by sneaking. With /carry toggle everyone chooses who may pick him up: ask, friends, everyone or nobody.</p>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Stack them</strong></p>
+<p style="text-align:center">Right click another animal while you carry one and it sits on top. Build your own tower of animals.</p>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Made to survive a crash</strong></p>
+<p style="text-align:center">Everything carried is written to disk before the world changes. After a server crash the plugin compares its list with the world and puts things right.</p>
+<br />
+<p style="text-align:center;font-size:18px"><strong>The weight counts</strong></p>
+<p style="text-align:center">An empty chest is light, a full one slows you down. While carrying nobody sprints, flies or glides, unless you allow it.</p>
+<br />
+<p style="text-align:center;font-size:18px"><strong>Locks, shops and claims are safe</strong></p>
+<p style="text-align:center">Picking up counts as breaking and putting down as placing, so nobody steals a chest from a claim. Locked chests and shop chests can not be picked up at all.</p>
+<br />
+<p style="text-align:center;font-size:18px"><strong>And more</strong></p>
+<ul><li><strong>Spawners</strong> (off by default): carry them with their mob, with an own permission.</li><li><strong>Pets</strong>: only by their owner, by trusted players, everyone or nobody.</li><li><strong>Costs</strong> (optional): Vault money, XP levels or items, separate for blocks, animals and players.</li><li><strong>Limits</strong>: time and distance per permission, cooldown, permission per block and animal type, world lists.</li><li><strong>Quit, death, world change</strong>: put down nearby or back in the hands, your choice.</li><li><strong>WorldGuard</strong>: flags carry-blocks, carry-mobs and carry-players, blocked regions.</li><li><strong>Claims and locks</strong>: GriefPrevention, Lands, Towny, PlotSquared, LWC, Bolt, BlockLocker, ChestShop, QuickShop.</li><li><strong>Combat</strong>: no pick up in combat, with CombatLog1653, CombatLogX and PvPManager support.</li><li><strong>Bedrock</strong>: requests as Floodgate forms.</li><li><strong>PlaceholderAPI</strong>: what a player carries, for how long and who carries him.</li><li><strong>Developers</strong>: API and four events (pick up, put down, throw, request).</li><li><strong>Text</strong>: MiniMessage and legacy colors, 21 languages, chat, action bar, title and sound per message, config auto update.</li></ul>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/sec_setup.png?v=be926dd3" style="max-width:100%" /></div>
+<ul><li>Put Carry1653.jar into the plugins folder and restart.</li><li>Sneak and right click a chest or an animal with an empty hand.</li><li>Right click where you want to put it down. Left click throws an animal.</li><li>Optional: change the lists of blocks and animals in config.yml and use /carry reload.</li></ul>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/sec_commands.png?v=ebea557b" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Command</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Description</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Permission</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/carry player &lt;name&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Pick up a player next to you, he is asked first</td><td style="border:1px solid #ccc;padding:4px 8px">carry.players</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/carry accept | deny [player]</td><td style="border:1px solid #ccc;padding:4px 8px">Answer a request</td><td style="border:1px solid #ccc;padding:4px 8px">carry.be-carried</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/carry toggle [ask|friends|everyone|nobody]</td><td style="border:1px solid #ccc;padding:4px 8px">Who may pick you up</td><td style="border:1px solid #ccc;padding:4px 8px">carry.toggle</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/carry trust | untrust &lt;player&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Trusted players may pick you up at once</td><td style="border:1px solid #ccc;padding:4px 8px">carry.trust</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/carry trusted</td><td style="border:1px solid #ccc;padding:4px 8px">Your trusted players</td><td style="border:1px solid #ccc;padding:4px 8px">carry.trust</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/carry drop</td><td style="border:1px solid #ccc;padding:4px 8px">Put down what you carry</td><td style="border:1px solid #ccc;padding:4px 8px">carry.drop</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/carry info</td><td style="border:1px solid #ccc;padding:4px 8px">What you carry</td><td style="border:1px solid #ccc;padding:4px 8px">carry.info</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/carry list [page]</td><td style="border:1px solid #ccc;padding:4px 8px">Everything carried or kept</td><td style="border:1px solid #ccc;padding:4px 8px">carry.admin.list</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/carry rescue &lt;player&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Take over what is kept for a player</td><td style="border:1px solid #ccc;padding:4px 8px">carry.admin.rescue</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/carry test</td><td style="border:1px solid #ccc;padding:4px 8px">Check every block and animal on this server version</td><td style="border:1px solid #ccc;padding:4px 8px">carry.admin.test</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/carry reload</td><td style="border:1px solid #ccc;padding:4px 8px">Reload config and language</td><td style="border:1px solid #ccc;padding:4px 8px">carry.reload</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">/carry dump</td><td style="border:1px solid #ccc;padding:4px 8px">Upload a diagnosis for bug reports (mclo.gs link)</td><td style="border:1px solid #ccc;padding:4px 8px">carry.dump</td></tr></table>
+<p style="">Aliases: /carryon, /carry1653</p>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/sec_permissions.png?v=5d3e9ff5" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Permission</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Description</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Default</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">carry.player</td><td style="border:1px solid #ccc;padding:4px 8px">All player permissions (blocks, entities, players, be carried, throw, stack, toggle, trust, drop, info, help)</td><td style="border:1px solid #ccc;padding:4px 8px">true</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">carry.time.&lt;seconds&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Longest time, highest wins</td><td style="border:1px solid #ccc;padding:4px 8px">none</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">carry.distance.&lt;blocks&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Longest way, highest wins</td><td style="border:1px solid #ccc;padding:4px 8px">none</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">carry.stack.&lt;number&gt;</td><td style="border:1px solid #ccc;padding:4px 8px">Animals on top of each other, highest wins</td><td style="border:1px solid #ccc;padding:4px 8px">none</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">carry.spawners</td><td style="border:1px solid #ccc;padding:4px 8px">Pick up spawners (blocks.spawners must be on)</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">carry.monsters</td><td style="border:1px solid #ccc;padding:4px 8px">Pick up monsters</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">carry.bypass.protection / pets / consent / rules / costs / cooldown / limits / combat / worlds</td><td style="border:1px solid #ccc;padding:4px 8px">Ignore one of the rules</td><td style="border:1px solid #ccc;padding:4px 8px">false</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">carry.admin</td><td style="border:1px solid #ccc;padding:4px 8px">All admin permissions</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">carry.dump</td><td style="border:1px solid #ccc;padding:4px 8px">Diagnosis upload with /carry dump</td><td style="border:1px solid #ccc;padding:4px 8px">op</td></tr></table>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/sec_placeholders.png?v=d7d8d5f4" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Placeholder</th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2">Output</th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%carry1653_carrying%</td><td style="border:1px solid #ccc;padding:4px 8px">Player carries something</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%carry1653_name% / _type% / _kind%</td><td style="border:1px solid #ccc;padding:4px 8px">Name, type and kind of it</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%carry1653_time% / _slowness%</td><td style="border:1px solid #ccc;padding:4px 8px">Since when and how slow</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%carry1653_carried_by%</td><td style="border:1px solid #ccc;padding:4px 8px">Who carries this player</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%carry1653_setting% / _trusted% / _kept%</td><td style="border:1px solid #ccc;padding:4px 8px">Own setting, trusted players, things kept for him</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">%carry1653_active% / _pickups% / _throws%</td><td style="border:1px solid #ccc;padding:4px 8px">Server: carried right now, pick ups and throws since the start</td></tr></table>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/sec_configuration.png?v=0a47d325" style="max-width:100%" /></div>
+<details><summary>Spoiler: config.yml (short)</summary><pre>pickup:
+  sneak: true               # false = right click is enough
+  cooldown: 1
+blocks:
+  allowed: [CHEST, BARREL, FURNACE, HOPPER, &quot;*SHULKER_BOX&quot;]
+  denied: []
+  double-chests: BOTH       # BOTH, HALF, DENY
+  spawners: false
+entities:
+  allowed: [&quot;@ANIMALS&quot;, &quot;@VILLAGERS&quot;, &quot;@GOLEMS&quot;, &quot;@WATER&quot;, &quot;@MONSTERS&quot;]
+  babies: true
+  pets: OWNER               # OWNER, TRUSTED, EVERYONE, NOBODY
+  stacking:
+    max-height: 3
+players:
+  default-setting: ASK      # ASK, FRIENDS, EVERYONE, NOBODY
+throw:
+  entities: true
+  players: false
+weight:
+  mode: CONTENT             # CONTENT, FIXED, OFF
+  max-slowness: 3
+rules:
+  sprint: false
+  fly: false
+limits:
+  time: 0
+  distance: 0
+safety:
+  on-quit: PLACE            # PLACE or KEEP
+  on-death: PLACE
+  on-world-change: KEEP</pre></details>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/sec_compatibility.png?v=b03dfa78" style="max-width:100%" /></div>
+<table style="border-collapse:collapse;width:100%"><tr><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th><th style="border:1px solid #ccc;padding:4px 8px;background:#f2f2f2"></th></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Server</td><td style="border:1px solid #ccc;padding:4px 8px">Spigot, Paper, Purpur, Folia (carrying animals is experimental on Folia and off by default)</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Versions</td><td style="border:1px solid #ccc;padding:4px 8px">1.8.8 to 26.4.1, one jar (not 1.17.0, please use 1.17.1)</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Java</td><td style="border:1px solid #ccc;padding:4px 8px">8 or newer</td></tr><tr><td style="border:1px solid #ccc;padding:4px 8px">Optional</td><td style="border:1px solid #ccc;padding:4px 8px">Vault, PlaceholderAPI, WorldGuard, GriefPrevention, Towny, Lands, PlotSquared, LWC, Bolt, BlockLocker, ChestShop, QuickShop, CombatLog1653, CombatLogX, PvPManager, Geyser with Floodgate</td></tr></table>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/sec_faq.png?v=42adcc46" style="max-width:100%" /></div>
+<p style=""><strong>Do players need a mod or a resource pack?</strong></p>
+<p style="">No. Everything runs on the server and works with the normal Minecraft client.</p>
+<p style=""><strong>What happens when somebody leaves with a chest?</strong></p>
+<p style="">It is put down next to him. With on-quit: KEEP he has it in his hands again on the next join.</p>
+<p style=""><strong>Can somebody steal chests with it?</strong></p>
+<p style="">Not from claims, regions or locked chests. An unprotected chest can be carried away, just like it can be broken.</p>
+<p style=""><strong>Can I be picked up against my will?</strong></p>
+<p style="">No. You are asked first, you can turn it off with /carry toggle nobody and get off at any time by sneaking.</p>
+<p style=""><strong>Can I allow spawners?</strong></p>
+<p style="">Yes, set blocks.spawners to true and give carry.spawners. The spawner keeps its mob.</p>
+<p style=""><strong>Why can I not pick up animals on Folia?</strong></p>
+<p style="">It is experimental there and off by default. Set entities.on-folia to true to try it. Blocks and players work without it.</p>
+<p style=""><strong>What should I do before a Minecraft update?</strong></p>
+<p style="">Let everybody put down what they carry. A normal server stop does that by itself.</p>
+<p style=""><strong>How do I report a bug?</strong></p>
+<p style="">Run /carry dump and send the link in our Discord.</p>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/sec_license.png?v=62e8a02f" style="max-width:100%" /></div>
+<ul><li><strong>Allowed:</strong> look inside this plugin, decompile it and change it for your own server or network.</li><li><strong>Allowed:</strong> offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.</li><li><strong>Not allowed:</strong> present this plugin or a changed version of it as your own work, or sell it.</li><li>The source code is not published at the moment. Bundled third-party libraries keep their own licenses.</li></ul>
+<br />
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/sec_support.png?v=43fc3537" style="max-width:100%" /></div>
+<p style="text-align:center">Questions, bugs or ideas? Join our Discord and open a post in the support forum of this plugin. Please do not use the review section for support.</p>
+<div style="text-align:center"><a href="https://discord.gg/55qXb5Rxeu"><img src="https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/btn_discord.png?v=e8952e24" style="max-width:45%" /></a></div>
+<p style="text-align:center">[SIZE=2]bStats ID 0 · Made by Jan1653 · 1653 Studios[/SIZE]</p>
