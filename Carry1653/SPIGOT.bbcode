@@ -20,23 +20,31 @@
 
 [CENTER]Chests, double chests, barrels, furnaces, hoppers, shulker boxes, brewing stands, shelves and more. Items, names, locks and burn time stay in the block. The list is yours to change.[/CENTER]
 
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/chest.gif?v=851fbf17[/IMG][/CENTER]
+
 
 
 [CENTER][SIZE=5][B]Carry animals[/B][/SIZE][/CENTER]
 
 [CENTER]Cows, villagers, golems, fish and babies, held in front of the player for everyone to see. A left click throws them, without fall damage.[/CENTER]
 
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/animals.gif?v=580348c8[/IMG][/CENTER]
+
 
 
 [CENTER][SIZE=5][B]Carry players, only if they agree[/B][/SIZE][/CENTER]
 
-[CENTER]The other player gets a question with two buttons and can get off at any time by sneaking. With /carry toggle everyone chooses who may pick him up: ask, friends, everyone or nobody.[/CENTER]
+[CENTER]The other player gets a question with two buttons and can get off at any time by sneaking. With /carry toggle everyone chooses who may pick them up: ask, friends, everyone or nobody.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/player.gif?v=c5227cb7[/IMG][/CENTER]
 
 
 
 [CENTER][SIZE=5][B]Stack them[/B][/SIZE][/CENTER]
 
 [CENTER]Right click another animal while you carry one and it sits on top. Build your own tower of animals.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Carry1653/img/stack.gif?v=3174555e[/IMG][/CENTER]
 
 
 
@@ -70,7 +78,7 @@
 [*][B]Claims and locks[/B]: GriefPrevention, Lands, Towny, PlotSquared, LWC, Bolt, BlockLocker, ChestShop, QuickShop.
 [*][B]Combat[/B]: no pick up in combat, with CombatLog1653, CombatLogX and PvPManager support.
 [*][B]Bedrock[/B]: requests as Floodgate forms.
-[*][B]PlaceholderAPI[/B]: what a player carries, for how long and who carries him.
+[*][B]PlaceholderAPI[/B]: what a player carries, for how long and who is carrying.
 [*][B]Developers[/B]: API and four events (pick up, put down, throw, request).
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, chat, action bar, title and sound per message, config auto update.
 [/LIST]
@@ -92,7 +100,7 @@
 
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
-[TR][TD]/carry player <name>[/TD][TD]Pick up a player next to you, he is asked first[/TD][TD]carry.players[/TD][/TR]
+[TR][TD]/carry player <name>[/TD][TD]Pick up a player next to you, they are asked first[/TD][TD]carry.players[/TD][/TR]
 [TR][TD]/carry accept | deny [player][/TD][TD]Answer a request[/TD][TD]carry.be-carried[/TD][/TR]
 [TR][TD]/carry toggle [ask|friends|everyone|nobody][/TD][TD]Who may pick you up[/TD][TD]carry.toggle[/TD][/TR]
 [TR][TD]/carry trust | untrust <player>[/TD][TD]Trusted players may pick you up at once[/TD][TD]carry.trust[/TD][/TR]
@@ -135,7 +143,7 @@ Aliases: /carryon, /carry1653
 [TR][TD]%carry1653_name% / _type% / _kind%[/TD][TD]Name, type and kind of it[/TD][/TR]
 [TR][TD]%carry1653_time% / _slowness%[/TD][TD]Since when and how slow[/TD][/TR]
 [TR][TD]%carry1653_carried_by%[/TD][TD]Who carries this player[/TD][/TR]
-[TR][TD]%carry1653_setting% / _trusted% / _kept%[/TD][TD]Own setting, trusted players, things kept for him[/TD][/TR]
+[TR][TD]%carry1653_setting% / _trusted% / _kept%[/TD][TD]Own setting, trusted players, things kept for you[/TD][/TR]
 [TR][TD]%carry1653_active% / _pickups% / _throws%[/TD][TD]Server: carried right now, pick ups and throws since the start[/TD][/TR]
 [/TABLE]
 
@@ -202,7 +210,7 @@ No. Everything runs on the server and works with the normal Minecraft client.
 
 [B]What happens when somebody leaves with a chest?[/B]
 
-It is put down next to him. With on-quit: KEEP he has it in his hands again on the next join.
+It is put down next to the player. With on-quit: KEEP it is back in their hands on the next join.
 
 [B]Can somebody steal chests with it?[/B]
 
