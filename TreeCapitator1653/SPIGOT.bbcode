@@ -46,6 +46,36 @@
 
 
 
+[CENTER][SIZE=5][B]Player menu[/B][/SIZE][/CENTER]
+
+[CENTER]Every player opens /treecap menu and makes TreeCap his own: fell always, only while sneaking or only while standing, plus tree info, leaves, falling trees, replanting and logs straight into the inventory. The choice is saved across restarts.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Setup in a minute[/B][/SIZE][/CENTER]
+
+[CENTER]Admins open /treecap setup and click a preset: Classic, Fast, Cinematic or Survival. The main options sit below as switches. Every click is saved in config.yml and active at once, your comments and own values stay.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Huge nether fungi[/B][/SIZE][/CENTER]
+
+[CENTER]Crimson and warped fungi fall like trees on 1.16 and newer: stem, wart blocks and shroomlights together. A small fungus is planted again and the nylium below it is restored.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Nothing left floating[/B][/SIZE][/CENTER]
+
+[CENTER]Mangrove roots, bee nests with their bees and creaking hearts come down with the tree. Loose leaves decay within seconds, also in the big crowns.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Tree info[/B][/SIZE][/CENTER]
+
+[CENTER]On 1.9 and newer: hit a trunk and the action bar shows the kind of tree, how many logs will fall and what it costs your axe. If the tree would not fall, it says why.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Bonus drops[/B][/SIZE][/CENTER]
 
 [CENTER]Reward lumberjacks with extra items or console commands: chance per tree or per log, amount ranges, own names and lore, only for the trees you choose.[/CENTER]
@@ -97,6 +127,7 @@
 [LIST]
 [*]Put TreeCapitator1653.jar into your plugins folder and restart the server.
 [*]Take an axe and break the bottom log of a tree.
+[*]Run /treecap setup and pick a preset.
 [*]Optional: switch on the enchantment or the recipe in config.yml.
 [*]Adjust config.yml and the language file, then run /treecap reload.
 [/LIST]
@@ -107,6 +138,8 @@
 
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/treecap menu[/TD][TD]Own settings: activation, tree info, leaves, animation, replanting[/TD][TD]treecap.menu[/TD][/TR]
+[TR][TD]/treecap setup [preset][/TD][TD]Presets and main switches for admins[/TD][TD]treecap.setup[/TD][/TR]
 [TR][TD]/treecap toggle[/TD][TD]TreeCap on or off for yourself[/TD][TD]treecap.toggle[/TD][/TR]
 [TR][TD]/treecap toggle <player>[/TD][TD]TreeCap on or off for another player[/TD][TD]treecap.toggle.others[/TD][/TR]
 [TR][TD]/treecap help[/TD][TD]List the commands you can use[/TD][TD][/TD][/TR]
@@ -126,6 +159,10 @@
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
 [TR][TD]treecap.use[/TD][TD]Fell trees[/TD][TD]true[/TD][/TR]
 [TR][TD]treecap.toggle[/TD][TD]Use /treecap toggle[/TD][TD]true[/TD][/TR]
+[TR][TD]treecap.menu[/TD][TD]Use /treecap menu[/TD][TD]true[/TD][/TR]
+[TR][TD]treecap.setup[/TD][TD]Use /treecap setup[/TD][TD]op[/TD][/TR]
+[TR][TD]treecap.netherfungi[/TD][TD]Fell huge nether fungi[/TD][TD]true[/TD][/TR]
+[TR][TD]treecap.treeinfo[/TD][TD]See the tree info[/TD][TD]true[/TD][/TR]
 [TR][TD]treecap.replant / fastdecay[/TD][TD]Replant and fast leaf decay[/TD][TD]true[/TD][/TR]
 [TR][TD]treecap.command[/TD][TD]Admin command[/TD][TD]op[/TD][/TR]
 [TR][TD]treecap.startfromleaves[/TD][TD]Start felling from leaves[/TD][TD]op[/TD][/TR]
@@ -158,6 +195,8 @@
 [TR][TD]%treecap_can_use% / %treecap_world_enabled%[/TD][TD]Player can fell here, world allowed[/TD][/TR]
 [TR][TD]%treecap_logs_felled_<player>% / %treecap_toggled_on_<player>%[/TD][TD]Values of another online player[/TD][/TR]
 [TR][TD]%treecap_treecap_level% / %treecap_replant_level%[/TD][TD]Enchantment levels of the held tool[/TD][/TR]
+[TR][TD]%treecap_activation%[/TD][TD]When TreeCap fells for this player[/TD][/TR]
+[TR][TD]%treecap_setting_<info|leaves|animation|replant|inventory>%[/TD][TD]Own switches from the menu[/TD][/TR]
 [TR][TD]%treecap_tool_can_treecap%[/TD][TD]Held tool can fell trees[/TD][/TR]
 [/TABLE]
 
@@ -173,6 +212,18 @@ tool:
   mode: "AXE_ONLY"         # AXE_ONLY, ANY_ITEM, MATERIAL_LIST
 break-order:
   mode: "ALL_AT_ONCE"
+tree:
+  giant-mushrooms:
+    enabled: true
+  nether-fungi:
+    enabled: true          # 1.16+
+  mangrove-roots: true
+  bee-nests: true
+tree-info:
+  enabled: true
+menu:
+  enabled: true            # /treecap menu
+  player-activation: true  # players choose when it fells
 replant:
   enabled: true
   protect-seconds: 5       # new saplings cannot be broken
@@ -226,13 +277,28 @@ Look at it and run /treecap check: it tells the reason (build, too big, no natur
 
 Yes, since 2.7.0. Break the stem with an axe. Turn it off with tree.giant-mushrooms.enabled.
 
+[B]Does it cut huge nether fungi?[/B]
+
+Yes, since 2.8.0 on Minecraft 1.16 and newer. Servers that update switch it on in /treecap setup.
+
 [B]Can I require sneaking?[/B]
 
-Yes. Set trigger.sneak-mode to REQUIRE_SNEAK.
+Yes. Set trigger.sneak-mode to REQUIRE_SNEAK, or let every player choose in /treecap menu.
 
 [B]How do I report a bug?[/B]
 
 Run /treecap dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/TreeCapitator1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 

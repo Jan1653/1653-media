@@ -16,6 +16,36 @@
 
 
 
+[CENTER][SIZE=5][B]Redstone menu for every plot[/B][/SIZE][/CENTER]
+
+[CENTER]Type /redstone and see the load of your plot live: a load bar, a chart of the last minute, hoppers, boost and every machine with its share of the load.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]A switch for every machine[/B][/SIZE][/CENTER]
+
+[CENTER]Turn a single machine or the whole plot off and on with one click. Nothing breaks, the machine runs on where it stopped, even after a server restart.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Only the lag machine stops[/B][/SIZE][/CENTER]
+
+[CENTER]When a plot reaches its limit, the lock can stop just the machines that cause the load. Farms, doors and lights on the same plot run on.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Live view[/B][/SIZE][/CENTER]
+
+[CENTER]Type /redstone view and every active redstone part glows in green, yellow or red by its load. Only you can see it.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Setup in game[/B][/SIZE][/CENTER]
+
+[CENTER]Admins type /plotredstone setup, pick strict, balanced or relaxed, change limits by click and save. No file editing needed.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Live load in the BossBar[/B][/SIZE][/CENTER]
 
 [CENTER]Players see the redstone load of their plot at any time, with colors from green to red. During a lock the bar runs down with the time left.[/CENTER]
@@ -71,6 +101,8 @@
 [CENTER][SIZE=5][B]And more[/B][/SIZE][/CENTER]
 
 [LIST]
+[*][B]Load display[/B]: every player chooses boss bar, action bar or hidden.
+[*][B]Farms run on[/B]: redstone can keep running for some seconds after the last member left the plot.
 [*][B]Merged plots[/B]: the budget grows with the plot size, up to a set factor.
 [*][B]Hard cap[/B]: a lock never lasts longer than the configured time.
 [*][B]Pistons[/B]: piston clocks and flying machines are measured per pushed block and stopped on locked and empty plots.
@@ -84,7 +116,7 @@
 [*][B]Messages[/B]: every text can go to chat, action bar or title, play a sound, or be switched off.
 [*][B]Diagnostics[/B]: status, inspect, a live debug view and /plotredstone dump for bug reports.
 [*][B]Tab completion[/B]: plot arguments suggest the plot you stand on and the locked, exempt or custom limit plots.
-[*][B]Developers[/B]: API with lock and unlock events, including the spots that caused a lock.
+[*][B]Developers[/B]: API with lock, unlock and machine events, including the spots that caused a lock.
 [*][B]Folia[/B]: ready, needs a PlotSquared build that runs on Folia.
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, versioned config migration with backups.
 [/LIST]
@@ -96,8 +128,9 @@
 [LIST]
 [*]Install the PlotSquared version that fits your server.
 [*]Put PlotRedstone1653.jar into your plugins folder and restart the server.
+[*]Type /plotredstone setup in game, pick a preset and save.
 [*]Give players plotredstone.boost if they may boost their plot, and ranks plotredstone.limit.<number> for a higher limit.
-[*]Adjust config.yml and the language file, then run /plotredstone reload.
+[*]For everything else adjust config.yml and the language file, then run /plotredstone reload.
 [/LIST]
 
 
@@ -106,6 +139,12 @@
 
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/redstone[/TD][TD]Redstone menu of your plot[/TD][TD]plotredstone.menu[/TD][/TR]
+[TR][TD]/redstone off | on[/TD][TD]Switch all redstone on the plot[/TD][TD]plotredstone.machines[/TD][/TR]
+[TR][TD]/redstone stop | start [all][/TD][TD]Switch the machine you look at[/TD][TD]plotredstone.machines[/TD][/TR]
+[TR][TD]/redstone view[/TD][TD]Live view of the load, only for you[/TD][TD]plotredstone.menu[/TD][/TR]
+[TR][TD]/redstone display <bossbar|actionbar|off>[/TD][TD]Where you see the load[/TD][TD]plotredstone.menu[/TD][/TR]
+[TR][TD]/plotredstone setup [preset][/TD][TD]Settings menu[/TD][TD]plotredstone.setup[/TD][/TR]
 [TR][TD]/redstoneboost[/TD][TD]Boost the plot you stand on[/TD][TD]plotredstone.boost[/TD][/TR]
 [TR][TD]/redstoneload[/TD][TD]Load of your plot, hoppers used and where the load comes from[/TD][TD]plotredstone.load[/TD][/TR]
 [TR][TD]/plotredstone top[/TD][TD]Plots with the highest load[/TD][TD]plotredstone.top[/TD][/TR]
@@ -121,7 +160,7 @@
 [TR][TD]/plotredstone reload[/TD][TD]Reload config and language[/TD][TD]plotredstone.reload[/TD][/TR]
 [/TABLE]
 
-Aliases: /pr1653, /plotload
+Aliases: /pr1653, /plotload, /redstonemenu, /plotmachines
 
 
 
@@ -129,6 +168,10 @@ Aliases: /pr1653, /plotload
 
 [TABLE]
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]plotredstone.menu[/TD][TD]Redstone menu on own plots, live view, load display[/TD][TD]everyone[/TD][/TR]
+[TR][TD]plotredstone.machines[/TD][TD]Switch machines on own plots[/TD][TD]everyone[/TD][/TR]
+[TR][TD]plotredstone.machines.others[/TD][TD]Switch machines on every plot[/TD][TD]op[/TD][/TR]
+[TR][TD]plotredstone.setup[/TD][TD]Settings menu[/TD][TD]op[/TD][/TR]
 [TR][TD]plotredstone.boost[/TD][TD]Boost with the default quota[/TD][TD]op[/TD][/TR]
 [TR][TD]plotredstone.boost.<number>[/TD][TD]Boosts per time window, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]plotredstone.load[/TD][TD]See the load of the plot and its source on own plots[/TD][TD]everyone[/TD][/TR]
@@ -164,10 +207,20 @@ restart:
   enabled: true
   afterEmptyPlot: true
 lock:
+  mode: MACHINE
+  maxMachines: 3
   allowLevers: true
   blockPistons: true
   warnAtPercent: 90
   notifyStaff: false
+machines:
+  enabled: true
+  access: MEMBERS
+emptyPlot:
+  keepRunningSeconds: 30
+display:
+  default: BOSSBAR
+  playerChoice: true
 bossbar:
   lockBar: COUNTDOWN
   thresholds:
@@ -197,7 +250,7 @@ hopperLimit:
 [TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
 [TR][TD]Required[/TD][TD]PlotSquared legacy 3.x, v4, v5, v6 or v7[/TD][/TR]
-[TR][TD]BossBar[/TD][TD]1.9+, on 1.8.8 messages go to chat[/TD][/TR]
+[TR][TD]BossBar[/TD][TD]1.9+, on 1.8.8 the action bar can show the load[/TD][/TR]
 [TR][TD]Glowing spots[/TD][TD]1.19.4+, flames on older versions[/TD][/TR]
 [/TABLE]
 
@@ -212,6 +265,10 @@ No. Only the plot over its budget is paused, every other plot keeps running.
 [B]Can I give big builders more room?[/B]
 
 Yes. Give the rank a permission like plotredstone.limit.4000, set a custom limit with /plotredstone setlimit or exempt the plot.
+
+[B]Does the update change how plots are locked?[/B]
+
+No. Existing servers keep locking the whole plot. Switch to single machines with /plotredstone setup when you want it.
 
 [B]How do I find the machine that causes the lag?[/B]
 
@@ -232,6 +289,17 @@ No. Piston moves are measured and stopped during a lock, and a merged or unlinke
 [B]How do I report a bug?[/B]
 
 Run /plotredstone dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotRedstone1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 

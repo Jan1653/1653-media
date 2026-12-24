@@ -32,6 +32,30 @@
 
 
 
+[CENTER][SIZE=5][B]Title menu[/B][/SIZE][/CENTER]
+
+[CENTER]Change texts, colors, sound, animation, bar and particles in one menu with /plotlook menu. Right click tries a look before you choose it.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Title bar[/B][/SIZE][/CENTER]
+
+[CENTER]The title stays at the top of the screen as long as a player is on the plot. 7 colors with /plotlook bar, or one for the whole server.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Say goodbye[/B][/SIZE][/CENTER]
+
+[CENTER]A farewell for players who leave your plot, set with /p farewell. Shown as action bar, title or chat line.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Entry particles[/B][/SIZE][/CENTER]
+
+[CENTER]Hearts, flames, notes or magic rise around everyone who walks in. 9 are included, add your own in the config.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Styles for your title[/B][/SIZE][/CENTER]
 
 [CENTER]Pick a ready color style like gold, ocean, neon or rainbow with /plotlook style. 9 are included, add your own in the config.[/CENTER]
@@ -66,6 +90,18 @@
 
 
 
+[CENTER][SIZE=5][B]Copy to your other plots[/B][/SIZE][/CENTER]
+
+[CENTER]One title for all your plots: /plotlook copy on the first plot, /plotlook paste on the next one, with texts and look.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Settings by click[/B][/SIZE][/CENTER]
+
+[CENTER]Admins change display mode, times, limits, default title and more with /plottitle1653 settings. No file editing, comments stay.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Admin tools and word filter[/B][/SIZE][/CENTER]
 
 [CENTER]List, inspect, set and remove titles of any plot, also from the console. The word filter also catches look-alike letters and leetspeak.[/CENTER]
@@ -81,8 +117,9 @@
 [*][B]Placeholders[/B]: {player}, {owner}, {plot} and {world} in titles, PlaceholderAPI with permission.
 [*][B]Limits[/B]: maximum length and a cooldown between changes.
 [*][B]Cleanup[/B]: titles of deleted, unclaimed, sold or given away plots are removed right away (PlotSquared v6/v7).
-[*][B]Costs[/B]: optional Vault prices for titles, styles, sounds and effects. The same choice again is free.
-[*][B]Merged plots[/B]: titles stay after plots are merged.
+[*][B]Costs[/B]: optional Vault prices for titles, farewells and every part of the look. The same choice again is free.
+[*][B]Merged and moved plots[/B]: titles stay after merges and follow /plot move and /plot swap.
+[*][B]PlotSquared title[/B]: the title of PlotSquared is held back where your own title shows (PlotSquared v6/v7).
 [*][B]Worlds[/B]: no titles in disabled worlds.
 [*][B]Subcommands[/B]: add your own words for /p title in the config.
 [*][B]Text[/B]: MiniMessage and legacy colors, 22 languages, config auto update.
@@ -110,24 +147,30 @@
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
 [TR][TD]/plottitle <text|clear>[/TD][TD]Set or remove the plot title[/TD][TD]plottitle1653.use[/TD][/TR]
 [TR][TD]/plotsubtitle <text|clear>[/TD][TD]Set or remove the subtitle[/TD][TD]plottitle1653.use[/TD][/TR]
-[TR][TD]/p title | /p subtitle[/TD][TD]Same inside PlotSquared[/TD][TD]plottitle1653.use[/TD][/TR]
+[TR][TD]/plotfarewell <text|clear>[/TD][TD]Text for players who leave[/TD][TD]plottitle1653.farewell[/TD][/TR]
+[TR][TD]/p title | subtitle | farewell[/TD][TD]Same inside PlotSquared[/TD][TD]plottitle1653.use[/TD][/TR]
+[TR][TD]/plotlook menu[/TD][TD]Everything in one menu[/TD][TD]plottitle1653.menu[/TD][/TR]
 [TR][TD]/plottitle preview[/TD][TD]Show the title of this plot[/TD][TD]plottitle1653.preview[/TD][/TR]
 [TR][TD]/plottitle toggle[/TD][TD]Hide or show plot titles[/TD][TD]plottitle1653.toggle[/TD][/TR]
 [TR][TD]/plotlook style [name|none][/TD][TD]Color style of your title[/TD][TD]plottitle1653.style[/TD][/TR]
 [TR][TD]/plotlook sound [name|none][/TD][TD]Sound for visitors[/TD][TD]plottitle1653.sound[/TD][/TR]
 [TR][TD]/plotlook effect [name|none][/TD][TD]Typewriter, shine or decode[/TD][TD]plottitle1653.effect[/TD][/TR]
-[TR][TD]/plotlook reset[/TD][TD]Remove style, sound and effect[/TD][TD]one of these[/TD][/TR]
+[TR][TD]/plotlook bar [color|none][/TD][TD]Title at the top of the screen[/TD][TD]plottitle1653.bar[/TD][/TR]
+[TR][TD]/plotlook particles [name|none][/TD][TD]Particles for visitors[/TD][TD]plottitle1653.particles[/TD][/TR]
+[TR][TD]/plotlook copy | paste[/TD][TD]Title and look for another plot[/TD][TD]plottitle1653.copy[/TD][/TR]
+[TR][TD]/plotlook reset[/TD][TD]Remove the whole look[/TD][TD]one of these[/TD][/TR]
 [TR][TD]/plottitle1653 info [world/x;y][/TD][TD]Title, owner and look of a plot[/TD][TD]plottitle1653.admin[/TD][/TR]
 [TR][TD]/plottitle1653 remove [world/x;y][/TD][TD]Remove a title[/TD][TD]plottitle1653.admin[/TD][/TR]
 [TR][TD]/plottitle1653 list [page][/TD][TD]All plots with a title[/TD][TD]plottitle1653.admin[/TD][/TR]
-[TR][TD]/plottitle1653 set <world/x;y> <title|subtitle> <text>[/TD][TD]Set a title on any plot[/TD][TD]plottitle1653.admin[/TD][/TR]
-[TR][TD]/plottitle1653 set <world/x;y> <style|sound|effect> <name>[/TD][TD]Set the look of any plot[/TD][TD]plottitle1653.admin[/TD][/TR]
+[TR][TD]/plottitle1653 set <world/x;y> <title|subtitle|farewell> <text>[/TD][TD]Set a title on any plot[/TD][TD]plottitle1653.admin[/TD][/TR]
+[TR][TD]/plottitle1653 set <world/x;y> <style|sound|effect|bar|particles> <name>[/TD][TD]Set the look of any plot[/TD][TD]plottitle1653.admin[/TD][/TR]
+[TR][TD]/plottitle1653 settings[/TD][TD]Change the settings in a menu[/TD][TD]plottitle1653.settings[/TD][/TR]
 [TR][TD]/plottitle1653 reload[/TD][TD]Reload config and language[/TD][TD]plottitle1653.reload[/TD][/TR]
 [TR][TD]/plottitle1653 dump[/TD][TD]Upload a diagnostic report, link for support[/TD][TD]plottitle1653.dump[/TD][/TR]
 [TR][TD]/plottitle1653 help | version[/TD][TD]Commands and version[/TD][TD]none[/TD][/TR]
 [/TABLE]
 
-Aliases: /pt, /pst, /ptl and /p look, /ptadmin and /plottitleadmin, /ptreload
+Aliases: /pt, /pst, /ptf, /ptl and /p look, /ptadmin and /plottitleadmin, /ptreload
 
 
 
@@ -140,14 +183,20 @@ Aliases: /pt, /pst, /ptl and /p look, /ptadmin and /plottitleadmin, /ptreload
 [TR][TD]plottitle1653.toggle[/TD][TD]Hide titles for yourself[/TD][TD]true[/TD][/TR]
 [TR][TD]plottitle1653.sound[/TD][TD]Entry sound of own plots[/TD][TD]true[/TD][/TR]
 [TR][TD]plottitle1653.effect[/TD][TD]Title effect of own plots[/TD][TD]true[/TD][/TR]
+[TR][TD]plottitle1653.bar[/TD][TD]Title bar of own plots[/TD][TD]true[/TD][/TR]
+[TR][TD]plottitle1653.particles[/TD][TD]Entry particles of own plots[/TD][TD]true[/TD][/TR]
+[TR][TD]plottitle1653.farewell[/TD][TD]Farewell of own plots[/TD][TD]true[/TD][/TR]
+[TR][TD]plottitle1653.copy[/TD][TD]Copy and paste titles[/TD][TD]true[/TD][/TR]
+[TR][TD]plottitle1653.menu[/TD][TD]Open the title menu[/TD][TD]true[/TD][/TR]
 [TR][TD]plottitle1653.style[/TD][TD]Color style of own titles (VIP)[/TD][TD]op[/TD][/TR]
-[TR][TD]plottitle1653.style.<name>[/TD][TD]Single styles, optional (also sound and effect)[/TD][TD]op[/TD][/TR]
+[TR][TD]plottitle1653.style.<name>[/TD][TD]Single styles, optional (also sound, effect, bar, particles)[/TD][TD]op[/TD][/TR]
 [TR][TD]plottitle1653.colors[/TD][TD]Legacy color codes in titles[/TD][TD]false[/TD][/TR]
 [TR][TD]plottitle1653.placeholders[/TD][TD]PlaceholderAPI in own titles[/TD][TD]op[/TD][/TR]
 [TR][TD]plottitle1653.filter.bypass[/TD][TD]Skip the word filter[/TD][TD]op[/TD][/TR]
 [TR][TD]plottitle1653.cooldown.bypass[/TD][TD]No cooldowns[/TD][TD]op[/TD][/TR]
 [TR][TD]plottitle1653.cost.bypass[/TD][TD]Titles and looks are free (Vault costs)[/TD][TD]op[/TD][/TR]
 [TR][TD]plottitle1653.limit.<n>[/TD][TD]Longer titles for this player[/TD][TD]none[/TD][/TR]
+[TR][TD]plottitle1653.settings[/TD][TD]Settings menu[/TD][TD]op[/TD][/TR]
 [TR][TD]plottitle1653.reload[/TD][TD]Reload config and language[/TD][TD]op[/TD][/TR]
 [TR][TD]plottitle1653.dump[/TD][TD]Diagnostic report (/plottitle1653 dump)[/TD][TD]op[/TD][/TR]
 [TR][TD]plottitle1653.admin[/TD][TD]Any plot, MiniMessage and RGB, admin commands[/TD][TD]op[/TD][/TR]
@@ -162,6 +211,7 @@ Aliases: /pt, /pst, /ptl and /p look, /ptadmin and /plottitleadmin, /ptreload
 [TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
 [TR][TD]%plottitle_title%[/TD][TD]Title of the current plot[/TD][/TR]
 [TR][TD]%plottitle_subtitle%[/TD][TD]Subtitle of the current plot[/TD][/TR]
+[TR][TD]%plottitle_farewell%[/TD][TD]Farewell of the current plot[/TD][/TR]
 [TR][TD]%plottitle_owner%[/TD][TD]Owner of the current plot[/TD][/TR]
 [TR][TD]%plottitle_plot%[/TD][TD]ID of the current plot[/TD][/TR]
 [TR][TD]%plottitle_world%[/TD][TD]World of the current plot[/TD][/TR]
@@ -169,6 +219,8 @@ Aliases: /pt, /pst, /ptl and /p look, /ptadmin and /plottitleadmin, /ptreload
 [TR][TD]%plottitle_style%[/TD][TD]Style of the current plot title[/TD][/TR]
 [TR][TD]%plottitle_sound%[/TD][TD]Entry sound of the current plot[/TD][/TR]
 [TR][TD]%plottitle_effect%[/TD][TD]Title effect of the current plot[/TD][/TR]
+[TR][TD]%plottitle_bar%[/TD][TD]Bar color of the current plot[/TD][/TR]
+[TR][TD]%plottitle_particles%[/TD][TD]Entry particles of the current plot[/TD][/TR]
 [TR][TD]%plottitle_has_title%[/TD][TD]true if the current plot has a title[/TD][/TR]
 [TR][TD]%plottitle_is_owner%[/TD][TD]true if the player owns the current plot[/TD][/TR]
 [TR][TD]%plottitle_on_plot%[/TD][TD]true if the player stands on a plot[/TD][/TR]
@@ -178,7 +230,7 @@ Aliases: /pt, /pst, /ptl and /p look, /ptadmin and /plottitleadmin, /ptreload
 [TR][TD]%plottitle_max_length%[/TD][TD]Characters the player may use[/TD][/TR]
 [TR][TD]%plottitle_count%[/TD][TD]Number of plots with a title[/TD][/TR]
 [TR][TD]%plottitle_cost_title%[/TD][TD]Price to set a title (Vault)[/TD][/TR]
-[TR][TD]%plottitle_cost_style%[/TD][TD]Price of a style (also sound, effect)[/TD][/TR]
+[TR][TD]%plottitle_cost_style%[/TD][TD]Price of a style (also sound, effect, bar, particles)[/TD][/TR]
 [TR][TD]%any_papi_placeholder%[/TD][TD]Other plugins work in all messages and the default title[/TD][/TR]
 [/TABLE]
 
@@ -209,6 +261,12 @@ look:
       bell: "minecraft:block.note_block.bell"
   effects:
     default: none  # typewriter, shine or decode
+  bars:
+    default: none  # or a color
+farewell:
+  mode: actionbar  # title, actionbar or chat
+menu:
+  open-without-text: true
 default-title:
   enabled: false
   title: "<gray>{owner}'s plot"
@@ -249,6 +307,14 @@ Yes. Give plottitle1653.style to a rank, turn on one permission per style, or se
 
 From Minecraft 1.11 on, in title and action bar mode. Older versions show the title normally.
 
+[B]Which version does the title bar need?[/B]
+
+Minecraft 1.9 or newer.
+
+[B]PlotSquared shows its own title over mine. What can I do?[/B]
+
+Turn on hide-plotsquared-title in /plottitle1653 settings (PlotSquared v6 or v7).
+
 [B]Will titles spam players who walk back and forth?[/B]
 
 No. The same plot shows its title again only after reshow-cooldown seconds.
@@ -256,6 +322,17 @@ No. The same plot shows its title again only after reshow-cooldown seconds.
 [B]How do I report a bug?[/B]
 
 Run /plottitle1653 dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/PlotTitle1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 
