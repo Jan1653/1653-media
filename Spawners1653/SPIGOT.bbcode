@@ -32,11 +32,41 @@
 
 
 
+[CENTER][SIZE=5][B]Loot storage without mobs[/B][/SIZE][/CENTER]
+
+[CENTER]Switch a spawner to storage mode and it collects drops and experience itself. No mobs appear. Take the loot out by click, let a hopper below the spawner empty it or sell everything at once with Vault. Drops and prices per mob are in one file.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]All your spawners in one menu[/B][/SIZE][/CENTER]
+
+[CENTER]/spawners list shows every spawner you own. Open the ones near you, follow a particle trail to the others, switch all on or off, collect all experience and sell all loot with one click.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Upgrades for speed, amount and range[/B][/SIZE][/CENTER]
 
 [CENTER]Right click opens the menu. Five levels by default, paid with money or items, the player chooses. Any number of levels, prices, XP costs and permissions in the config.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Spawners1653/img/upgrade.gif?v=dc9e5ea8[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Spawner boosters[/B][/SIZE][/CENTER]
+
+[CENTER]Booster items make one spawner faster for some time, great for crates, votes and shops. One command speeds up all spawners of the server for an event.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]See the range[/B][/SIZE][/CENTER]
+
+[CENTER]One click shows with particles where mobs appear and how close a player has to be. Only you see it. Perfect for building a mob farm.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Set it up in the game[/B][/SIZE][/CENTER]
+
+[CENTER]/spawners settings changes the 14 most important options by click. All comments in your config stay.[/CENTER]
 
 
 
@@ -62,7 +92,7 @@
 
 [CENTER][SIZE=5][B]Protected against dupes[/B][/SIZE][/CENTER]
 
-[CENTER]Tested with hard server kills in the middle of placing, mining and stacking: no spawner was doubled. Names and lore from an anvil change nothing, the data on the item can not be faked by players.[/CENTER]
+[CENTER]Every change is written to disk before a player gets an item, and after a crash the blocks are compared with it. Names and lore from an anvil change nothing, the data on the item can not be faked by players.[/CENTER]
 
 
 
@@ -83,9 +113,9 @@
 [*][B]WorldGuard[/B]: flags spawners-place and spawners-mine. Other protection plugins count too, because they stop the normal place and break events.
 [*][B]WorldEdit[/B]: a stack removed by accident comes back complete with //undo.
 [*][B]More options[/B]: crafting recipe, one item for a whole stack, merging nearby, mobs without AI, world list.
-[*][B]Bedrock[/B]: the spawner menu as Floodgate forms.
-[*][B]PlaceholderAPI[/B]: own spawners, limit, levels, top list; placeholders of other plugins in messages and menus.
-[*][B]Developers[/B]: API and five cancellable events (place, take, stack, upgrade, mob change).
+[*][B]Bedrock[/B]: spawner menu, loot storage and your spawners as Floodgate forms.
+[*][B]PlaceholderAPI[/B]: own spawners, limit, levels, stored loot, boosts, top list; placeholders of other plugins in messages and menus.
+[*][B]Developers[/B]: API and seven cancellable events (place, take, stack, upgrade, mob change, loot, sell).
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages with mob names, chat, action bar, title and sound per message, config auto update.
 [/LIST]
 
@@ -107,7 +137,9 @@
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
 [TR][TD]/spawners [menu][/TD][TD]Menu of the spawner you look at[/TD][TD]spawners.use[/TD][/TR]
 [TR][TD]/spawners info[/TD][TD]Values, owner and why it does not spawn[/TD][TD]spawners.info[/TD][/TR]
-[TR][TD]/spawners list[/TD][TD]Your placed spawners[/TD][TD]spawners.list[/TD][/TR]
+[TR][TD]/spawners list[/TD][TD]Menu with your placed spawners[/TD][TD]spawners.list[/TD][/TR]
+[TR][TD]/spawners storage[/TD][TD]Loot storage of the spawner[/TD][TD]spawners.storage[/TD][/TR]
+[TR][TD]/spawners range[/TD][TD]Show the range with particles[/TD][TD]spawners.info[/TD][/TR]
 [TR][TD]/spawners upgrade [money|items][/TD][TD]Upgrade the spawner[/TD][TD]spawners.upgrade[/TD][/TR]
 [TR][TD]/spawners trust <player>[/TD][TD]Add a member[/TD][TD]spawners.members[/TD][/TR]
 [TR][TD]/spawners untrust <player>[/TD][TD]Remove a member[/TD][TD]spawners.members[/TD][/TR]
@@ -123,6 +155,9 @@
 [TR][TD]/spawners remove [id] [give][/TD][TD]Remove a spawner[/TD][TD]spawners.admin.remove[/TD][/TR]
 [TR][TD]/spawners tp <id>[/TD][TD]Teleport to a spawner[/TD][TD]spawners.admin.tp[/TD][/TR]
 [TR][TD]/spawners listall [page][/TD][TD]All placed spawners[/TD][TD]spawners.admin.list[/TD][/TR]
+[TR][TD]/spawners booster <player|*> <percent> <minutes> [amount][/TD][TD]Give boosters (200 = twice as fast)[/TD][TD]spawners.admin.boost[/TD][/TR]
+[TR][TD]/spawners boostall <percent> <minutes>[/TD][TD]Boost all spawners of the server[/TD][TD]spawners.admin.boost[/TD][/TR]
+[TR][TD]/spawners settings[/TD][TD]Change options by click[/TD][TD]spawners.admin.settings[/TD][/TR]
 [TR][TD]/spawners reload[/TD][TD]Reload config and language[/TD][TD]spawners.reload[/TD][/TR]
 [TR][TD]/spawners dump[/TD][TD]Upload a diagnosis for bug reports (mclo.gs link)[/TD][TD]spawners.dump[/TD][/TR]
 [/TABLE]
@@ -135,10 +170,12 @@ Aliases: /spawner, /spawners1653
 
 [TABLE]
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
-[TR][TD]spawners.player[/TD][TD]All player permissions (place, mine, take, stack, egg, menu, switch, upgrade, members, transfer, info, list, buy, sell, top)[/TD][TD]true[/TD][/TR]
+[TR][TD]spawners.player[/TD][TD]All player permissions (place, mine, take, stack, egg, menu, switch, upgrade, members, transfer, storage, booster, info, list, buy, sell, top)[/TD][TD]true[/TD][/TR]
 [TR][TD]spawners.limit.<number>[/TD][TD]Most placed spawners, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]spawners.stack.<number>[/TD][TD]Most spawners in one block, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]spawners.chance.<number>[/TD][TD]Better drop chance in percent, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]spawners.sell-bonus.<number>[/TD][TD]More money for loot in percent, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]spawners.remote[/TD][TD]Menus of own spawners from everywhere[/TD][TD]false[/TD][/TR]
 [TR][TD]spawners.mine.<mob> / spawners.egg.<mob>[/TD][TD]Only with permission-per-mob in the config[/TD][TD]none[/TD][/TR]
 [TR][TD]spawners.bypass.limit / cost / cooldown[/TD][TD]No limits, free, no cooldown[/TD][TD]false[/TD][/TR]
 [TR][TD]spawners.admin.manage[/TD][TD]Use, change and mine every spawner[/TD][TD]op[/TD][/TR]
@@ -156,6 +193,8 @@ Aliases: /spawner, /spawners1653
 [TR][TD]%spawners1653_highest_level%[/TD][TD]Highest level of own spawners[/TD][/TR]
 [TR][TD]%spawners1653_total% / _total_amount%[/TD][TD]Placed spawners on the server, with stacks[/TD][/TR]
 [TR][TD]%spawners1653_spawner_<n>_mob% / _amount% / _level% / _state%[/TD][TD]Own spawner number n (also members, world, x, y, z, min, max, count, range)[/TD][/TR]
+[TR][TD]%spawners1653_stored_items% / _stored_xp%[/TD][TD]Loot and experience in all own spawners[/TD][/TR]
+[TR][TD]%spawners1653_boost% / _boost_time%[/TD][TD]Server boost and its time[/TD][/TR]
 [TR][TD]%spawners1653_top_<n>_name% / _value%[/TD][TD]Players with the most spawners[/TD][/TR]
 [/TABLE]
 
@@ -189,6 +228,11 @@ upgrades:
   pay-mode: CHOICE        # CHOICE or ALL
 eggs:
   enabled: true
+storage:
+  enabled: true           # false after an update from 2.7
+  default-mode: MOBS      # MOBS or STORAGE
+  hopper: true
+  sell: false             # prices in loot.yml
 limits:
   per-player: 0           # 0 = no limit
   per-chunk: 16
@@ -231,6 +275,14 @@ Not in normal play: every change is written before a player gets an item. Only a
 
 No. A stack never spawns more than stack.max-mobs-per-spawn at once and stops at stack.max-nearby mobs around it.
 
+[B]I updated, where is the loot storage?[/B]
+
+It is off after an update so your server keeps its gameplay. Turn it on with /spawners settings, then every owner picks the mode of a spawner in its menu.
+
+[B]Does the loot storage work while nobody is near?[/B]
+
+No. Like a normal spawner it needs a player in range. Light and space do not matter.
+
 [B]My spawner does not spawn anything?[/B]
 
 Open its menu or use /spawners info, it shows the reason.
@@ -242,6 +294,17 @@ Yes. The own mob stacks are off by default.
 [B]How do I report a bug?[/B]
 
 Run /spawners dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Spawners1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 
