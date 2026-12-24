@@ -24,6 +24,24 @@
 
 
 
+[CENTER][SIZE=5][B]Hammer, drill, excavator and harvester[/B][/SIZE][/CENTER]
+
+[CENTER]Craftable mining tools that work without sneaking: a 3x3 hammer, a drill for walkable tunnels, an excavator for dirt and sand, and a harvester for whole fields. Sneak to break a single block. Recipes in /vm tools, add your own tools in config.yml.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Mining levels[/B][/SIZE][/CENTER]
+
+[CENTER]Every vein mined block counts. Each level lets players mine bigger veins, with a progress bar, a level up title and reward commands you choose.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Set up everything by click[/B][/SIZE][/CENTER]
+
+[CENTER]Admins open /vm settings: change the most used options, switch block groups and edit them. Click a block in your inventory to add it to a group or to make a new one. No config editing needed.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Preview outline[/B][/SIZE][/CENTER]
 
 [CENTER]Start hitting an ore and the whole vein glows, even the part hidden behind stone, as long as you keep mining. Only you see it, no client mod. Particles on versions before 1.19.4 and for Bedrock players.[/CENTER]
@@ -38,6 +56,18 @@
 
 
 
+[CENTER][SIZE=5][B]Switch patterns while mining[/B][/SIZE][/CENTER]
+
+[CENTER]Sneak and press F: the next pattern is chosen and its outline shows at once. No command, no client mod.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Torches and lava guard[/B][/SIZE][/CENTER]
+
+[CENTER]Torches from the inventory or off hand light up your tunnels where it is dark. Blocks that hold back lava stay, so nobody digs into a lava lake by surprise.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Harvest and replant whole fields[/B][/SIZE][/CENTER]
 
 [CENTER]Break one ripe plant with a hoe and all connected ripe plants follow. Each one is planted again for one seed from its drops, and holding the mouse button does not break the new plants. Wheat, carrots, potatoes, beetroots and nether wart.[/CENTER]
@@ -46,7 +76,7 @@
 
 [CENTER][SIZE=5][B]Settings menu[/B][/SIZE][/CENTER]
 
-[CENTER]Players open /vm menu and click: vein mining on or off, start mode, pattern, outline and every block group.[/CENTER]
+[CENTER]Players open /vm menu and click: vein mining on or off, start mode, pattern, outline, drops, torches and every block group.[/CENTER]
 
 
 
@@ -60,7 +90,7 @@
 
 [CENTER][SIZE=5][B]Drops where you want them[/B][/SIZE][/CENTER]
 
-[CENTER]Natural drops, all at the first block, or straight into the inventory. Optional auto smelt and experience at the player for Mending.[/CENTER]
+[CENTER]Natural drops, all at the first block, or straight into the inventory. Players choose with /vm drops. Optional auto smelt and experience at the player for Mending.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/inventory.gif?v=fcb8f2bb[/IMG][/CENTER]
 
@@ -88,11 +118,11 @@
 [*][B]No lag[/B]: large veins are spread over several ticks, blocks per tick and active veins are limited.
 [*][B]Costs[/B]: hunger, experience points or Vault money per block, partial veins when money runs out, refunds for unbroken blocks.
 [*][B]Fair[/B]: no vein when the first block would drop nothing, reserved blocks, no duplication with auto pickup plugins.
-[*][B]Groups[/B]: block names for old and new versions, block tags, edit groups in game with /vm blocks.
+[*][B]Groups[/B]: block names for old and new versions, block tags, edit groups in game with /vm settings or /vm blocks.
 [*][B]Statistics[/B]: vein mined blocks per player, /vm top and placeholders for leaderboards.
 [*][B]Folia[/B]: every block on the thread of its region.
 [*][B]Text[/B]: MiniMessage and legacy colors, 21 languages, action bar, title and sound messages, config auto update.
-[*][B]Developers[/B]: API and three events (before, per block, after).
+[*][B]Developers[/B]: API and events (before, per block, after, level up).
 [/LIST]
 
 
@@ -102,7 +132,7 @@
 [LIST]
 [*]Put VeinMiner1653.jar into your plugins folder and restart the server.
 [*]Sneak and mine an ore with a pickaxe.
-[*]Adjust groups, limits, costs and drops in config.yml, then run /vm reload.
+[*]Open /vm settings to change limits, drops, tools, levels and block groups. More options are in config.yml.
 [/LIST]
 
 
@@ -115,12 +145,17 @@
 [TR][TD]/vm menu[/TD][TD]Your settings in a menu[/TD][TD]veinminer.menu[/TD][/TR]
 [TR][TD]/vm mode <sneak|stand|always>[/TD][TD]How vein mining starts for you[/TD][TD]veinminer.mode[/TD][/TR]
 [TR][TD]/vm pattern <pattern>[/TD][TD]vein, tunnel, tunnel_1x2, tunnel_3x3, wall_3x3, stairs_up, stairs_down[/TD][TD]veinminer.pattern[/TD][/TR]
+[TR][TD]/vm tools[/TD][TD]Mining tools and recipes[/TD][TD]veinminer.tools[/TD][/TR]
+[TR][TD]/vm drops <natural|origin|inventory>[/TD][TD]Where your drops go[/TD][TD]veinminer.drops[/TD][/TR]
+[TR][TD]/vm torches [on|off][/TD][TD]Torches in your tunnels[/TD][TD]veinminer.torches[/TD][/TR]
 [TR][TD]/vm preview [on|off][/TD][TD]Outline on or off[/TD][TD]veinminer.preview[/TD][/TR]
 [TR][TD]/vm info[/TD][TD]Your settings, limit and costs[/TD][TD]veinminer.info[/TD][/TR]
 [TR][TD]/vm groups[/TD][TD]What can be vein mined[/TD][TD]veinminer.groups[/TD][/TR]
 [TR][TD]/vm stats [player][/TD][TD]Vein mining statistics[/TD][TD]veinminer.stats[/TD][/TR]
 [TR][TD]/vm top[/TD][TD]Top vein miners[/TD][TD]veinminer.top[/TD][/TR]
 [TR][TD]/vm toggle [group] <player>[/TD][TD]Toggle for another player[/TD][TD]veinminer.toggle.others[/TD][/TR]
+[TR][TD]/vm settings[/TD][TD]Server settings and groups in a menu[/TD][TD]veinminer.settings[/TD][/TR]
+[TR][TD]/vm tools give <tool> [player] [amount][/TD][TD]Give a mining tool[/TD][TD]veinminer.tools.give[/TD][/TR]
 [TR][TD]/vm blocks <group> <list|add|remove> [block|hand][/TD][TD]Edit a group in game[/TD][TD]veinminer.blocks[/TD][/TR]
 [TR][TD]/vm reload[/TD][TD]Reload config and language[/TD][TD]veinminer.reload[/TD][/TR]
 [TR][TD]/vm version[/TD][TD]Version and hooks[/TD][TD]veinminer.version[/TD][/TR]
@@ -139,8 +174,10 @@ Aliases: /veinminer, /veinminer1653, /veinmine
 [TR][TD]veinminer.use[/TD][TD]Vein mining[/TD][TD]true[/TD][/TR]
 [TR][TD]veinminer.group.<group>[/TD][TD]Vein mining of one group[/TD][TD]true[/TD][/TR]
 [TR][TD]veinminer.pattern.<pattern>[/TD][TD]Use one digging pattern[/TD][TD]true[/TD][/TR]
+[TR][TD]veinminer.tool.<tool>[/TD][TD]Craft and use one mining tool[/TD][TD]true[/TD][/TR]
 [TR][TD]veinminer.menu[/TD][TD]Settings menu[/TD][TD]true[/TD][/TR]
 [TR][TD]veinminer.limit.<number>[/TD][TD]Max blocks per vein, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]veinminer.settings[/TD][TD]Server settings menu[/TD][TD]op[/TD][/TR]
 [TR][TD]veinminer.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]veinminer.bypass.cost / cooldown[/TD][TD]No costs, no cooldown[/TD][TD]none[/TD][/TR]
 [TR][TD]veinminer.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
@@ -156,6 +193,8 @@ Aliases: /veinminer, /veinminer1653, /veinmine
 [TR][TD]%veinminer_mode% / _pattern%[/TD][TD]Activation mode and pattern[/TD][/TR]
 [TR][TD]%veinminer_pattern_id%[/TD][TD]Pattern name like tunnel_3x3[/TD][/TR]
 [TR][TD]%veinminer_blocks% / _veins%[/TD][TD]Vein mined blocks and veins[/TD][/TR]
+[TR][TD]%veinminer_level% / _level_next%[/TD][TD]Mining level, blocks to the next level[/TD][/TR]
+[TR][TD]%veinminer_level_progress%[/TD][TD]Progress in percent[/TD][/TR]
 [TR][TD]%veinminer_last_vein%[/TD][TD]Size of the last vein[/TD][/TR]
 [TR][TD]%veinminer_cooldown_left%[/TD][TD]Seconds until the next vein[/TD][/TR]
 [TR][TD]%veinminer_max_blocks%[/TD][TD]Max blocks per vein[/TD][/TR]
@@ -179,6 +218,20 @@ patterns:
   allowed: [VEIN, TUNNEL, TUNNEL_1X2, TUNNEL_3X3, WALL_3X3, STAIRS_UP, STAIRS_DOWN]
   length: 5             # blocks forward
   ores-as-vein: true    # patterns for stone, ores as a vein
+tools:
+  only-with-tool: false # true: vein mining only with mining tools
+  items:
+    hammer:
+      item: DIAMOND_PICKAXE
+      pattern: WALL_3X3
+      recipe: ["DBD", " S ", " S "]
+levels:
+  first-level: 200
+  bonus-blocks: 4       # more blocks per vein for each level
+  rewards:
+    5: ["give {player} diamond 3"]
+safety:
+  lava: PATTERNS        # NONE, PATTERNS, ALL
 durability:
   per-block: 1          # 0 free, 1 vanilla, 2 double
   protect-tool: true
@@ -232,17 +285,36 @@ The 1x1 tunnel stops at ores and is at most 12 blocks long. The bigger patterns 
 
 Yes. Remove the pattern from patterns.allowed in config.yml or deny veinminer.pattern.tunnel_3x3.
 
+[B]Can vein mining need a special tool?[/B]
+
+Yes. Set only-with-tool to true and only the mining tools vein mine, normal pickaxes break one block.
+
+[B]Where are the new features after an update?[/B]
+
+Mining tools, levels, quick switch and the lava guard are added switched off, so nothing changes by itself. Turn them on in /vm settings.
+
 [B]Does it work with claims and regions?[/B]
 
 Yes. Every block fires its own BlockBreakEvent, protected blocks stay.
 
 [B]Can I vein mine logs, gravel or clay?[/B]
 
-Yes. The groups are included and can be switched on in config.yml.
+Yes. The groups are included, switch them on in /vm settings.
 
 [B]How do I report a bug?[/B]
 
 Run /vm dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/VeinMiner1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 
