@@ -2,7 +2,7 @@
 
 
 
-[CENTER][SIZE=4]Welcome new players in style. Titles, join messages, fireworks, a starter kit and a spawn point, newbie protection, a welcome button in chat and rewards for everyone who says hello. Returning players get a welcome back. A first join plugin that gives the kit exactly once: after a rejoin, a crash, on every server of a Velocity or BungeeCord network and against alt accounts.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Welcome new players in style, set up in one menu. A server tour, rules to accept, starter kits to choose, join and quit messages, titles, fireworks, a spawn point, newbie protection, a welcome button in chat and rewards for everyone who says hello. Returning players get a welcome back. A first join plugin that gives the kit exactly once: after a rejoin, a crash, on every server of a Velocity or BungeeCord network and against alt accounts.[/SIZE][/CENTER]
 
 [CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1. Works on plain Spigot, PlaceholderAPI optional, every feature can be switched off.[/SIZE][/CENTER]
 
@@ -13,6 +13,36 @@
 
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/sec_features.png?v=62e5ec76[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Setup in one menu[/B][/SIZE][/CENTER]
+
+[CENTER]/np setup shows all features on one page. Switch them on and off, edit the texts, pick your language and preview the first join. No files needed.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Server tour[/B][/SIZE][/CENTER]
+
+[CENTER]Take new players to your spawn, shop and mines, with a title at each stop. Build it in the game in a minute. Sneak goes on, and everyone comes back safely, also after a crash.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Rules to accept[/B][/SIZE][/CENTER]
+
+[CENTER]New players read your rules in a menu and accept them before they can walk, chat or build. Rules changed? Raise the version and everyone is asked again.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Starter kits to choose[/B][/SIZE][/CENTER]
+
+[CENTER]Offer a warrior, a miner and a builder kit. New players look inside and pick one, exactly once.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Join and quit messages[/B][/SIZE][/CENTER]
+
+[CENTER]Own messages for every rank instead of the grey default text. Players choose between all messages they have.[/CENTER]
 
 
 
@@ -115,9 +145,9 @@
 
 [LIST]
 [*]Put NewPlayer1653.jar into your plugins folder and restart the server.
-[*]Switch on the features you want in config.yml.
-[*]Stand at your spawn point and run /np setspawn.
-[*]Run /np reload, then /np test to see the result.
+[*]Join and type /np setup, pick your language and the features you want.
+[*]Click the star in the menu to see what a new player sees.
+[*]Optional: walk to your best places and build the tour with /np tour edit.
 [/LIST]
 
 
@@ -126,10 +156,17 @@
 
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/newplayer1653 setup[/TD][TD]Open the setup menu[/TD][TD]newplayer1653.setup[/TD][/TR]
+[TR][TD]/newplayer1653 tour[/TD][TD]Take the server tour, tour stop ends it[/TD][TD]newplayer1653.tour[/TD][/TR]
+[TR][TD]/newplayer1653 tour edit[/TD][TD]Build the server tour in a menu[/TD][TD]newplayer1653.tour.admin[/TD][/TR]
+[TR][TD]/newplayer1653 tour start <player>[/TD][TD]Start the tour for a player[/TD][TD]newplayer1653.tour.admin[/TD][/TR]
+[TR][TD]/newplayer1653 rules[/TD][TD]Read the server rules[/TD][TD]newplayer1653.rules[/TD][/TR]
+[TR][TD]/newplayer1653 kit[/TD][TD]Choose the starter kit[/TD][TD]newplayer1653.kit[/TD][/TR]
+[TR][TD]/newplayer1653 joinmessage[/TD][TD]Choose your join message[/TD][TD]newplayer1653.joinmessage[/TD][/TR]
 [TR][TD]/newplayer1653 test [player][/TD][TD]Preview the first join[/TD][TD]newplayer1653.test[/TD][/TR]
 [TR][TD]/newplayer1653 setspawn[/TD][TD]Set the new player spawn here[/TD][TD]newplayer1653.setspawn[/TD][/TR]
-[TR][TD]/newplayer1653 setkit [clear][/TD][TD]Save your inventory as the starter kit[/TD][TD]newplayer1653.setkit[/TD][/TR]
-[TR][TD]/newplayer1653 givekit <player>[/TD][TD]Give the starter kit to a player[/TD][TD]newplayer1653.givekit[/TD][/TR]
+[TR][TD]/newplayer1653 setkit [name] [clear][/TD][TD]Save your inventory as the starter kit, with a name as a kit to choose[/TD][TD]newplayer1653.setkit[/TD][/TR]
+[TR][TD]/newplayer1653 givekit <player> [kit][/TD][TD]Give a starter kit to a player[/TD][TD]newplayer1653.givekit[/TD][/TR]
 [TR][TD]/newplayer1653 welcome [player][/TD][TD]Greet the newest player, like the button[/TD][TD]newplayer1653.welcome[/TD][/TR]
 [TR][TD]/newplayer1653 info[/TD][TD]Plugin information[/TD][TD]newplayer1653.admin[/TD][/TR]
 [TR][TD]/newplayer1653 help[/TD][TD]Help[/TD][TD]newplayer1653.admin[/TD][/TR]
@@ -146,12 +183,19 @@ Aliases: /np1653, /np
 
 [TABLE]
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
+[TR][TD]newplayer1653.tour[/TD][TD]Take the server tour[/TD][TD]true[/TD][/TR]
+[TR][TD]newplayer1653.rules[/TD][TD]Read the rules[/TD][TD]true[/TD][/TR]
+[TR][TD]newplayer1653.kit[/TD][TD]Choose the starter kit later[/TD][TD]true[/TD][/TR]
+[TR][TD]newplayer1653.joinmessage[/TD][TD]Open the menu with the join messages[/TD][TD]true[/TD][/TR]
+[TR][TD]newplayer1653.joinmessage.<format>[/TD][TD]Use this join message, for ranks[/TD][TD]op[/TD][/TR]
+[TR][TD]newplayer1653.setup[/TD][TD]Open the setup menu[/TD][TD]op[/TD][/TR]
+[TR][TD]newplayer1653.tour.admin[/TD][TD]Build the tour and start it for players[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.welcome[/TD][TD]See and use the welcome button[/TD][TD]true[/TD][/TR]
 [TR][TD]newplayer1653.welcomereward[/TD][TD]Get the reward for greeting[/TD][TD]true[/TD][/TR]
 [TR][TD]newplayer1653.unprotect[/TD][TD]End the own new player protection[/TD][TD]true[/TD][/TR]
 [TR][TD]newplayer1653.unprotect.others[/TD][TD]End the protection of other players[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.bypass.altlimit[/TD][TD]Not limited by alt-limit[/TD][TD]op[/TD][/TR]
-[TR][TD]newplayer1653.admin[/TD][TD]Admin commands, includes setspawn, setkit, givekit and test[/TD][TD]op[/TD][/TR]
+[TR][TD]newplayer1653.admin[/TD][TD]Admin commands, includes setup, tour.admin, setspawn, setkit, givekit and test[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.setspawn[/TD][TD]Set the spawn[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.setkit[/TD][TD]Save the starter kit[/TD][TD]op[/TD][/TR]
 [TR][TD]newplayer1653.givekit[/TD][TD]Give the starter kit to a player[/TD][TD]op[/TD][/TR]
@@ -181,6 +225,9 @@ Aliases: /np1653, /np
 [TR][TD]%newplayer_welcomed_by%[/TD][TD]PlaceholderAPI: players who greeted this player[/TD][/TR]
 [TR][TD]%newplayer_away%[/TD][TD]PlaceholderAPI: time away before this session (_days: full days)[/TD][/TR]
 [TR][TD]%newplayer_next_milestone%[/TD][TD]PlaceholderAPI: number of the next player milestone[/TD][/TR]
+[TR][TD]%newplayer_rules_accepted%[/TD][TD]PlaceholderAPI: true if the player accepted the rules[/TD][/TR]
+[TR][TD]%newplayer_tour_done%[/TD][TD]PlaceholderAPI: true if the player saw the whole tour[/TD][/TR]
+[TR][TD]%newplayer_kit%[/TD][TD]PlaceholderAPI: name of the chosen starter kit[/TD][/TR]
 [TR][TD]%any_papi_placeholder%[/TD][TD]Other plugins work in all texts when PlaceholderAPI is installed[/TD][/TR]
 [/TABLE]
 
@@ -192,10 +239,22 @@ Aliases: /np1653, /np
 [CODE=YAML]
 welcome-message:
   enabled: true
-  messages:
-    - "&a&lWelcome to the server, &e{player}&a&l!"
+  messages: []   # text of your language file
+rules:
+  enabled: false
+  players: NEW
+  mode: MENU
+tour:
+  first-join: OFFER
+join-quit-messages:
+  enabled: true
+  formats:
+    default:
+      join: ["&8[&a+&8] &7{player}"]
+      quit: ["&8[&c-&8] &7{player}"]
 starter-kit:
   enabled: false
+  choose: true
   items:
     - material: WOODEN_SWORD
       amount: 1
@@ -240,6 +299,22 @@ welcome-reward:
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
 
+[B]Do I have to edit files?[/B]
+
+No. /np setup changes everything in the game, config.yml is there if you want the details.
+
+[B]What happens if a player leaves during the tour?[/B]
+
+He is back at his old place on his next join, also after a crash or restart.
+
+[B]Do the rules work with login plugins?[/B]
+
+Yes. Login and register commands work before accepting, you can add more in rules.allowed-commands.
+
+[B]Does my server look different after the update?[/B]
+
+No. The new look and the join messages are only on for new installations.
+
 [B]Do I need a second account to test it?[/B]
 
 No. /np test plays the whole first join on you or another player.
@@ -252,9 +327,9 @@ No. Features set to first join only run once per player, also after a crash.
 
 Not with the network mode: point all servers to the same shared folder and a player is new only once.
 
-[B]Can the kit have enchanted items or a rules book?[/B]
+[B]Can the kits have enchanted items or a rules book?[/B]
 
-Yes. Put everything into your inventory and run /np setkit.
+Yes. Put everything into your inventory and run /np setkit, or /np setkit <name> for a kit to choose.
 
 [B]Can players farm the starter kit with alt accounts?[/B]
 
@@ -267,6 +342,17 @@ By default the attack is blocked and he sees a hint how to end his protection. W
 [B]How do I report a bug?[/B]
 
 Run /newplayer1653 dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/NewPlayer1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 

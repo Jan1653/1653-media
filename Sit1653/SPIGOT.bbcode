@@ -16,6 +16,30 @@
 
 
 
+[CENTER][SIZE=5][B]Pose menu[/B][/SIZE][/CENTER]
+
+[CENTER]Sneak and press F, or type /sit menu: sit, lie down, bellyflop, crawl, spin, all emotes and your own settings with one click. No commands to remember, works for Bedrock players too.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Seats for furniture[/B][/SIZE][/CENTER]
+
+[CENTER]Look at any block and type /sit1653 seat. Set height, position and direction in a menu while you sit on it, then use it for the whole row. Perfect for benches, sofas and furniture made of barriers or custom blocks.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Change seats without standing up[/B][/SIZE][/CENTER]
+
+[CENTER]Right click another chair while sitting, or press A and D to slide along a bench, a cinema row or a train on 1.21.2 and newer.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Rest at the campfire[/B][/SIZE][/CENTER]
+
+[CENTER]Sit or lie down near a burning campfire and heal slowly. The more players rest at the same fire, the faster it goes. Radius, blocks and healing are up to you.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Chairs and seats[/B][/SIZE][/CENTER]
 
 [CENTER]Right click stairs, slabs, carpets or any block from your list. The seat height comes from the real block shape and you face away from the backrest. Sneak to stand up.[/CENTER]
@@ -62,6 +86,24 @@
 
 
 
+[CENTER][SIZE=5][B]Dance together[/B][/SIZE][/CENTER]
+
+[CENTER]Repeat an emote with /emote dance loop. Players nearby see an invite and join in with /emote join or in the menu, everyone plays it in step.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Speech bubbles and small games[/B][/SIZE][/CENTER]
+
+[CENTER]Laugh, think, shocked and sing show a bubble above the head. Roll the dice, dance a tango or play rock paper scissors against another player. Use bubbles in your own emotes.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Setup in the game[/B][/SIZE][/CENTER]
+
+[CENTER]/sit1653 setup changes the most used options with one click, adds the block in your hand as a seat and switches the language. Your config.yml keeps its comments.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Emote menu[/B][/SIZE][/CENTER]
 
 [CENTER]/emote opens a menu with every emote the player may use. Set the icon of each emote in config.yml. Works for Bedrock players too.[/CENTER]
@@ -84,7 +126,7 @@
 
 [LIST]
 [*][B]No sliding[/B]: display entity seats without physics on 1.19.4 and newer, marker armor stands before.
-[*][B]Protection[/B]: WorldGuard flags sit, pose, crawl, playersit and emote (same names as GSit), GriefPrevention claims, world whitelist or blacklist.
+[*][B]Protection[/B]: WorldGuard flags sit, pose, crawl, playersit and emote (same names as GSit), GriefPrevention claims, PlotSquared plots, world whitelist or blacklist.
 [*][B]Combat[/B]: CombatLog1653, CombatLogX and PvPManager or the own combat timer. Damage makes players stand up.
 [*][B]Comfort[/B]: regeneration while sitting, maximum sitting time, sounds, cooldowns, per player toggles.
 [*][B]Bedrock[/B]: Geyser and Floodgate players get armor stand seats and safe poses.
@@ -100,7 +142,7 @@
 [LIST]
 [*]Put Sit1653.jar into your plugins folder and restart the server.
 [*]Right click a stair with an empty hand and sneak to stand up again.
-[*]Want player sit? Set player-sit.enabled to true.
+[*]Type /sit1653 setup to change the most used options in a menu.
 [*]Fine tune config.yml and the language file, then run /sit1653 reload.
 [/LIST]
 
@@ -111,6 +153,7 @@
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
 [TR][TD]/sit[/TD][TD]Sit down where you stand[/TD][TD]sit1653.sit[/TD][/TR]
+[TR][TD]/sit menu[/TD][TD]Pose menu, also with sneak and F[/TD][TD]sit1653.menu[/TD][/TR]
 [TR][TD]/sit toggle[/TD][TD]Right click sitting on or off[/TD][TD]sit1653.toggle[/TD][/TR]
 [TR][TD]/sit players [on|off][/TD][TD]Allow others to sit on you[/TD][TD]sit1653.toggle[/TD][/TR]
 [TR][TD]/sit eject[/TD][TD]Throw off everyone on you[/TD][TD]sit1653.playersit[/TD][/TR]
@@ -120,9 +163,13 @@
 [TR][TD]/spin[/TD][TD]Spin around[/TD][TD]sit1653.spin[/TD][/TR]
 [TR][TD]/emote[/TD][TD]Open the emote menu[/TD][TD]sit1653.emote.menu[/TD][/TR]
 [TR][TD]/emote <name>[/TD][TD]Play an emote[/TD][TD]sit1653.emote[/TD][/TR]
-[TR][TD]/emote <name> [player][/TD][TD]Emote for two: hug, highfive, handshake[/TD][TD]sit1653.emote.partner[/TD][/TR]
+[TR][TD]/emote <name> loop[/TD][TD]Repeat an emote until you stop it[/TD][TD]sit1653.emote.loop[/TD][/TR]
+[TR][TD]/emote join [player][/TD][TD]Join the emote of another player[/TD][TD]sit1653.emote[/TD][/TR]
+[TR][TD]/emote <name> [player][/TD][TD]Emote for two: hug, highfive, handshake, rps, tango[/TD][TD]sit1653.emote.partner[/TD][/TR]
 [TR][TD]/emote accept / deny[/TD][TD]Answer a request[/TD][TD]sit1653.emote.partner[/TD][/TR]
 [TR][TD]/emote requests [on|off][/TD][TD]Allow others to ask you[/TD][TD]sit1653.toggle[/TD][/TR]
+[TR][TD]/sit1653 setup[/TD][TD]Change the most used options in a menu[/TD][TD]sit1653.admin.setup[/TD][/TR]
+[TR][TD]/sit1653 seat [remove][/TD][TD]Make the block you look at a seat[/TD][TD]sit1653.admin.seat[/TD][/TR]
 [TR][TD]/sit1653 info [player][/TD][TD]Pose and toggles of a player[/TD][TD]sit1653.admin.info[/TD][/TR]
 [TR][TD]/sit1653 standup <player|all>[/TD][TD]Make players stand up[/TD][TD]sit1653.admin.standup[/TD][/TR]
 [TR][TD]/sit1653 force <player> <pose>[/TD][TD]Put a player into a pose[/TD][TD]sit1653.admin.force[/TD][/TR]
@@ -141,6 +188,8 @@ Aliases: /seat, /chair, /lie, /prone, /emotes, /sitadmin
 [TR][TD]sit1653.player[/TD][TD]All player permissions[/TD][TD]true[/TD][/TR]
 [TR][TD]sit1653.sit.click[/TD][TD]Right click sitting[/TD][TD]true[/TD][/TR]
 [TR][TD]sit1653.crawl.doublesneak[/TD][TD]Crawl by sneaking twice[/TD][TD]true[/TD][/TR]
+[TR][TD]sit1653.menu[/TD][TD]Pose menu[/TD][TD]true[/TD][/TR]
+[TR][TD]sit1653.emote.loop[/TD][TD]Repeat emotes[/TD][TD]true[/TD][/TR]
 [TR][TD]sit1653.emote.partner[/TD][TD]Emotes with another player[/TD][TD]true[/TD][/TR]
 [TR][TD]sit1653.emote.menu[/TD][TD]Emote menu[/TD][TD]true[/TD][/TR]
 [TR][TD]sit1653.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
@@ -159,6 +208,8 @@ Aliases: /seat, /chair, /lie, /prone, /emotes, /sitadmin
 [TR][TD]%sit1653_sitting% / _crawling% / _laying%[/TD][TD]Yes or no per pose[/TD][/TR]
 [TR][TD]%sit1653_time%[/TD][TD]Seconds in the current pose[/TD][/TR]
 [TR][TD]%sit1653_emote% / _emote_partner%[/TD][TD]Running emote and the other player[/TD][/TR]
+[TR][TD]%sit1653_emote_group%[/TD][TD]Players in the same emote[/TD][/TR]
+[TR][TD]%sit1653_campfire%[/TD][TD]Yes or no: resting at a campfire[/TD][/TR]
 [TR][TD]%sit1653_resting%[/TD][TD]Yes or no: lying down with /lay[/TD][/TR]
 [TR][TD]%sit1653_requests%[/TD][TD]Others may ask the player for emotes[/TD][/TR]
 [TR][TD]%sit1653_toggle% / _playertoggle%[/TD][TD]Player toggles[/TD][/TR]
@@ -179,7 +230,16 @@ sit:
     max-distance: 3.0
     face-stair-direction: true
     skip-staircases: false  # true = steps of a staircase are no seats
+  switch-seats: CLICK_AND_KEYS  # or CLICK, NONE
   stand-up-location: SEAT   # SEAT or START
+menu:
+  sneak-swap: true          # sneak and F opens the pose menu
+campfire:
+  enabled: true
+  radius: 4
+  health: 1.0
+  interval-seconds: 5
+  company-percent: 25       # faster with every other player
 lay:
   fallback: BELLYFLOP       # before 1.21.9
   counts-as-sleeping: true  # lying players do not block the night
@@ -193,6 +253,10 @@ player-sit:
   enabled: false
   max-stack: 3
 emotes:
+  loop:
+    max-seconds: 60
+  join:
+    distance: 10.0
   partner:
     request-seconds: 30     # 0 = starts without asking
   list:
@@ -216,10 +280,12 @@ protection:
 [TR][TH][/TH][TH][/TH][/TR]
 [TR][TD]Server[/TD][TD]Spigot, Paper, Purpur, Leaf, Folia[/TD][/TR]
 [TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
+[TR][TD]Pose menu key[/TD][TD]Sneak and F on 1.9 and newer, /sit menu everywhere[/TD][/TR]
+[TR][TD]Changing seats[/TD][TD]Right click everywhere, A and D on 1.21.2 and newer[/TD][/TR]
 [TR][TD]Snoring letters[/TD][TD]1.19.4 and newer, small clouds before[/TD][/TR]
 [TR][TD]Poses[/TD][TD]Crawl and bellyflop 1.14 and newer, lay and spin 1.21.9 and newer[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
-[TR][TD]Optional[/TD][TD]WorldGuard 7, GriefPrevention, PlaceholderAPI, CombatLog1653, CombatLogX, PvPManager, Geyser and Floodgate[/TD][/TR]
+[TR][TD]Optional[/TD][TD]WorldGuard 7, GriefPrevention, PlotSquared, PlaceholderAPI, CombatLog1653, CombatLogX, PvPManager, Geyser and Floodgate[/TD][/TR]
 [/TABLE]
 
 
@@ -258,9 +324,28 @@ Set sit.click.skip-staircases to true. Steps of a staircase are no seats then, s
 
 Yes. Each player with /emote requests off or in the menu, the whole server with emotes.partner.enabled: false.
 
+[B]How do players sit on my furniture?[/B]
+
+Look at the block and type /sit1653 seat. Set height and direction in the menu, then use it for the whole row.
+
+[B]I updated. Where are the campfire and the menu key?[/B]
+
+Off on existing servers, so nothing changes by itself. Turn them on in /sit1653 setup.
+
 [B]How do I report a bug?[/B]
 
 Run /sit1653 dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Sit1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 

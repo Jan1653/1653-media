@@ -2,7 +2,7 @@
 
 
 
-[CENTER][SIZE=4]Anti combat logging for PvP servers. A player who logs out in a fight leaves a stand-in NPC with his items behind, or dies right away. Combat tag, blocked escapes, safe zone walls, newbie, spawn and loot protection, PvP toggle and mace cooldown in one jar, a CombatLogX alternative without extra expansions.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Anti combat logging for PvP servers. A player who logs out in a fight leaves a stand-in NPC with his items behind, or dies right away. Combat tag, combat menu, item history, death recap, kill effects, safe zone walls, newbie, spawn and loot protection and PvP toggle in one jar, a CombatLogX alternative without extra expansions.[/SIZE][/CENTER]
 
 [CENTER][SIZE=4]One jar for every version from 1.8.8 to 26.4.1 and for Velocity and BungeeCord. Works on plain Spigot, no NMS, Citizens optional.[/SIZE][/CENTER]
 
@@ -26,9 +26,45 @@
 
 [CENTER][SIZE=5][B]Stand-in NPC[/B][/SIZE][/CENTER]
 
-[CENTER]Log out in combat and a stand-in with your name, head, armor and health stays for 15 seconds. Citizens installed: a real player NPC with skin. Kill it and the items drop, the player dies at his next join.[/CENTER]
+[CENTER]Log out in combat and a stand-in with your name, head, armor and health stays for 15 seconds, time and health left are shown over its head. Citizens installed: a real player NPC with skin. Kill it and the items drop, the player dies at his next join.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/npc.gif?v=eac1edf2[/IMG] [IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/npckill.gif?v=d0966d71[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Combat menu[/B][/SIZE][/CENTER]
+
+[CENTER]/combatlog opens a menu with combat status, statistics, top lists, PvP toggle and last death. Every player hides boss bar, action bar, sidebar or sounds for himself.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Give lost items back[/B][/SIZE][/CENTER]
+
+[CENTER]Every combat log is kept with its items, place, enemy and result. Admins open /combatlog history and give everything back with two clicks. A red warning shows if the player still has the items.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Setup in the game[/B][/SIZE][/CENTER]
+
+[CENTER]/combatlog setup changes 26 settings by click and has four presets: Survival, Hardcore, KitPvP and Light. Comments in the config stay, a preset saves your old file first.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Death recap[/B][/SIZE][/CENTER]
+
+[CENTER]After a lost fight you see who killed you, how much health he had left, the damage per attacker and the last hits with weapon and distance.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Kill effects[/B][/SIZE][/CENTER]
+
+[CENTER]Lightning, firework, blood, flames, hearts, totem, souls or ender where the enemy falls. Players pick their own in the menu, one permission per effect, no damage.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Arrow to the enemy[/B][/SIZE][/CENTER]
+
+[CENTER]The action bar points to your enemy and shows the distance. Sneaking, invisible and vanished players are never revealed.[/CENTER]
 
 
 
@@ -50,7 +86,7 @@
 
 [CENTER][SIZE=5][B]Safe zone wall[/B][/SIZE][/CENTER]
 
-[CENTER]Tagged players can not run into PvP free areas of WorldGuard, GriefPrevention, Lands, Towny or PlotSquared. A glass or particle wall shows the border, only for them.[/CENTER]
+[CENTER]Tagged players can not run or ride into PvP free areas of WorldGuard, GriefPrevention, Lands, Towny or PlotSquared. A glass or particle wall shows the border, only for them.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/wall.gif?v=e6a0966e[/IMG][/CENTER]
 
@@ -113,7 +149,7 @@
 [LIST]
 [*]Put CombatLog1653.jar into the plugins folder of every game server and restart.
 [*]Network: put the same jar into the Velocity or BungeeCord plugins folder and set storage.type to MYSQL.
-[*]Adjust config.yml and the language file, then run /combatlog reload.
+[*]Run /combatlog setup in the game, or edit config.yml and the language file and run /combatlog reload.
 [/LIST]
 
 
@@ -122,6 +158,10 @@
 
 [TABLE]
 [TR][TH]Command[/TH][TH]Description[/TH][TH]Permission[/TH][/TR]
+[TR][TD]/combatlog menu[/TD][TD]Status, statistics, displays, kill effect[/TD][TD]combatlog.menu[/TD][/TR]
+[TR][TD]/combatlog recap[/TD][TD]How your last fight ended[/TD][TD]combatlog.recap[/TD][/TR]
+[TR][TD]/combatlog setup[/TD][TD]Settings and presets in a menu[/TD][TD]combatlog.setup[/TD][/TR]
+[TR][TD]/combatlog history [player][/TD][TD]Past combat logs, give items back[/TD][TD]combatlog.history[/TD][/TR]
 [TR][TD]/combatlog status [player][/TD][TD]Combat time left and enemy[/TD][TD]combatlog.status[/TD][/TR]
 [TR][TD]/combatlog stats [player][/TD][TD]Kills, deaths, K/D, combat logs[/TD][TD]combatlog.stats[/TD][/TR]
 [TR][TD]/combatlog top <stat>[/TD][TD]Top 10 players[/TD][TD]combatlog.top[/TD][/TR]
@@ -152,6 +192,9 @@ Aliases: /cl, /combat, /ct, /combattag, /togglepvp
 [TR][TD]combatlog.bypass.restrictions / commands / cooldowns[/TD][TD]Nothing blocked in combat[/TD][TD]false[/TD][/TR]
 [TR][TD]combatlog.bypass.loot[/TD][TD]Pick up drops reserved for the killer[/TD][TD]false[/TD][/TR]
 [TR][TD]combatlog.duration.<seconds>[/TD][TD]Own combat duration, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]combatlog.effect.<name>[/TD][TD]Pick this kill effect[/TD][TD]true[/TD][/TR]
+[TR][TD]combatlog.setup[/TD][TD]Setup menu[/TD][TD]op[/TD][/TR]
+[TR][TD]combatlog.history / .restore[/TD][TD]See combat logs / give items back[/TD][TD]op[/TD][/TR]
 [TR][TD]combatlog.dump[/TD][TD]Diagnosis upload with /combatlog dump[/TD][TD]op[/TD][/TR]
 [TR][TD]combatlog.npcs[/TD][TD]List standing stand-ins with /combatlog npcs[/TD][TD]op[/TD][/TR]
 [TR][TD]combatlog.update[/TD][TD]Update message on join[/TD][TD]op[/TD][/TR]
@@ -166,6 +209,8 @@ Aliases: /cl, /combat, /ct, /combattag, /togglepvp
 [TR][TD]%combatlog_in_combat%[/TD][TD]yes or no[/TD][/TR]
 [TR][TD]%combatlog_time_left%[/TD][TD]Combat time left[/TD][/TR]
 [TR][TD]%combatlog_enemy% / _enemy_health%[/TD][TD]Last enemy and his health[/TD][/TR]
+[TR][TD]%combatlog_enemy_direction% / _enemy_distance%[/TD][TD]Arrow to the enemy and distance[/TD][/TR]
+[TR][TD]%combatlog_kill_effect%[/TD][TD]Kill effect of the player[/TD][/TR]
 [TR][TD]%combatlog_kills% / _deaths% / _kdr% / _logs%[/TD][TD]Statistics[/TD][/TR]
 [TR][TD]%combatlog_streak% / _best_streak%[/TD][TD]Kill streaks[/TD][/TR]
 [TR][TD]%combatlog_newbie_time_left%[/TD][TD]Newbie protection left[/TD][/TR]
@@ -202,6 +247,14 @@ restrictions:
     list: [spawn, home, tpa, warp, hub, server]
   elytra: true
   riptide: true
+display:
+  enemy-tracker: true
+death-recap:
+  enabled: true
+kill-effects:
+  default: BLOOD
+history:
+  keep-days: 30
 spawn-protection:
   enabled: false
   respawn-seconds: 5
@@ -228,7 +281,7 @@ storage:
 [TR][TD]Proxy[/TD][TD]Velocity, BungeeCord, Waterfall (same jar)[/TD][/TR]
 [TR][TD]Versions[/TD][TD]1.8.8 to 26.4.1, one jar[/TD][/TR]
 [TR][TD]Java[/TD][TD]8 or newer[/TD][/TR]
-[TR][TD]Optional[/TD][TD]Vault, PlaceholderAPI, Citizens, WorldGuard, GriefPrevention, Lands, Towny, PlotSquared[/TD][/TR]
+[TR][TD]Optional[/TD][TD]Vault, PlaceholderAPI, Citizens, WorldGuard, GriefPrevention, Lands, Towny, PlotSquared, HuskSync[/TD][/TR]
 [TR][TD]Boss bar, action bar, glowing[/TD][TD]1.9 and newer, sidebar timer on 1.8[/TD][/TR]
 [/TABLE]
 
@@ -250,7 +303,11 @@ The stand-in is stored before it matters. At the next join the player dies (npc.
 
 [B]Does it work with graves or HuskSync?[/B]
 
-Yes. The stand-in dies with an empty inventory, only its loot drops. For HuskSync set network.inventory-synced and use Redis.
+Yes. The stand-in dies with an empty inventory, only its loot drops. For HuskSync set network.inventory-synced and use Redis, punishments wait until the synced inventory is loaded.
+
+[B]Can I give a player his items back?[/B]
+
+Yes. /combatlog history <player>, open the combat log and click twice on Give items back. The player must be online.
 
 [B]Are kicks punished?[/B]
 
@@ -259,6 +316,17 @@ Admin kicks and server stops are not. Kicks with anti cheat words like fly or ha
 [B]How do I report a bug?[/B]
 
 Run /combatlog dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CombatLog1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 

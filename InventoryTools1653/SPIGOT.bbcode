@@ -1,8 +1,8 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/hero.png?v=0339381c[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/hero.png?v=cb593501[/IMG][/CENTER]
 
 
 
-[CENTER][SIZE=4]Every inventory stays tidy. Chests sort with a double click, /unload puts loot into the right chests and the best tool is ready when you start mining.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Every inventory stays tidy. Chests sort with a double click, /storage shows all chests around you in one menu, /unload puts loot into the right chests and the best tool is ready when you start mining.[/SIZE][/CENTER]
 
 [CENTER][SIZE=4]The successor of ChestSort, InvUnload and BestTools. One jar for every version from 1.8.8 to 26.4.1, Spigot, Paper and Folia, with PlaceholderAPI support and protection plugins respected.[/SIZE][/CENTER]
 
@@ -37,6 +37,48 @@
 [CENTER]Put items into nearby chests that already hold them, or everything into chests with space. Particles show where it went.[/CENTER]
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/unload.gif?v=5b552d94[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Storage menu[/B][/SIZE][/CENTER]
+
+[CENTER]/storage shows the items of all chests around you in one menu. Click to take a stack, one item or all that fits, click an item in your inventory to store it. /storage iron shows only what you need.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Drop-off chest[/B][/SIZE][/CENTER]
+
+[CENTER]Name a chest Drop-off or use /dropoff. Put your loot in and close it: every item moves into the nearby chest that already holds it.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Restock[/B][/SIZE][/CENTER]
+
+[CENTER]/restock fills up the stacks in your hotbar and off hand from the chests around you.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Window clicks[/B][/SIZE][/CENTER]
+
+[CENTER]Click next to an open chest: left puts in the items it already holds, right takes out what you already carry, twice moves everything.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Pickup filter[/B][/SIZE][/CENTER]
+
+[CENTER]Choose items that stay on the ground with /pickupfilter. No more cobblestone in your pockets. Sneak to pick them up anyway.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Sort styles[/B][/SIZE][/CENTER]
+
+[CENTER]Every player picks the order: by category, by name, by amount or in columns.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Setup menu for admins[/B][/SIZE][/CENTER]
+
+[CENTER]/invtools setup switches features, starting values and the language with a click. No config editing needed.[/CENTER]
 
 
 
@@ -87,7 +129,7 @@
 [LIST]
 [*][B]Sort order[/B]: categories like tools, weapons, armor, food and ores in categories.yml.
 [*][B]Items stay intact[/B]: names, enchantments and NBT are never changed.
-[*][B]Protection aware[/B]: /unload, quick deposit and /finditem only use chests the player may open (WorldGuard, GriefPrevention, PlotSquared, Lands, Towny, LWC).
+[*][B]Protection aware[/B]: /unload, /storage, /restock, quick deposit and /finditem only use chests the player may open (WorldGuard, GriefPrevention, PlotSquared, Lands, Towny, LWC).
 [*][B]Other plugins[/B]: menus and backpacks of other plugins are never sorted.
 [*][B]Dupe safe[/B]: every action runs in one step on the right thread.
 [*][B]Paper[/B]: best tool uses the real break speed including enchantments.
@@ -96,7 +138,7 @@
 [*][B]Messages your way[/B]: any message in chat, action bar or title, with an optional sound.
 [*][B]PlaceholderAPI[/B]: own placeholders for every setting, placeholders of other plugins in all messages and the menu.
 [*][B]Per rank[/B]: bigger /unload radius with inventorytools.unload.radius.<n>, cooldown bypass for staff.
-[*][B]For developers[/B]: API and cancellable events for sorting, unloading, refill and tool switches.
+[*][B]For developers[/B]: API and cancellable events for sorting, unloading, taking items out, refill and tool switches.
 [/LIST]
 
 
@@ -106,7 +148,7 @@
 [LIST]
 [*]Put InventoryTools1653.jar into your plugins folder and restart the server.
 [*]Double click an empty slot in a chest to sort it, or type /unload near your chests.
-[*]Set the starting values for new players under defaults in config.yml.
+[*]Run /invtools setup to switch features and the starting values for new players.
 [*]Adjust config.yml, categories.yml and the language file, then run /invtools reload.
 [/LIST]
 
@@ -127,18 +169,25 @@
 [TR][TD]/dump [radius][/TD][TD]Into all nearby chests[/TD][TD]inventorytools.dump[/TD][/TR]
 [TR][TD]Sneak + punch a chest[/TD][TD]Quick deposit into this chest[/TD][TD]inventorytools.quickdeposit[/TD][/TR]
 [TR][TD]/finditem [item] [radius][/TD][TD]Which nearby chests hold the item or enchantment (no item: the one in your hand)[/TD][TD]inventorytools.find[/TD][/TR]
+[TR][TD]/storage [item] [radius][/TD][TD]Items of all nearby chests in one menu[/TD][TD]inventorytools.storage[/TD][/TR]
+[TR][TD]/restock [radius][/TD][TD]Fill up hotbar stacks from nearby chests[/TD][TD]inventorytools.restock[/TD][/TR]
+[TR][TD]/dropoff[/TD][TD]Make the chest you look at a drop-off chest (1.11+)[/TD][TD]inventorytools.dropoff[/TD][/TR]
+[TR][TD]Click next to an open chest[/TD][TD]Left puts in, right takes out, twice moves everything[/TD][TD]inventorytools.windowclicks[/TD][/TR]
+[TR][TD]/pickupfilter [add|remove|clear|on|off] [item][/TD][TD]Items you do not pick up[/TD][TD]inventorytools.pickupfilter[/TD][/TR]
+[TR][TD]/invtools style [name][/TD][TD]Your sort style: category, name, amount, columns[/TD][TD]any sort permission[/TD][/TR]
 [TR][TD]/lockslots[/TD][TD]Lock slots of your inventory[/TD][TD]inventorytools.lockslots[/TD][/TR]
 [TR][TD]/refill [on|off][/TD][TD]Refill on or off[/TD][TD]inventorytools.refill[/TD][/TR]
 [TR][TD]/besttools [on|off][/TD][TD]Best tool on or off[/TD][TD]inventorytools.besttools[/TD][/TR]
 [TR][TD]/besttools weapon [on|off][/TD][TD]Best weapon on or off[/TD][TD]inventorytools.besttools.weapon[/TD][/TR]
 [TR][TD]/invtools toggle <setting> <on|off> <player>[/TD][TD]Switch a setting of another player (also console)[/TD][TD]inventorytools.toggle.others[/TD][/TR]
 [TR][TD]/invtools status <player>[/TD][TD]Show the settings of another player (also console)[/TD][TD]inventorytools.toggle.others[/TD][/TR]
+[TR][TD]/invtools setup[/TD][TD]Menu for features and starting values[/TD][TD]inventorytools.setup[/TD][/TR]
 [TR][TD]/invtools reload[/TD][TD]Reload config, categories and language[/TD][TD]inventorytools.reload[/TD][/TR]
 [TR][TD]/invtools version[/TD][TD]Plugin and server version[/TD][TD]inventorytools.help[/TD][/TR]
 [TR][TD]/invtools dump[/TD][TD]Upload a diagnosis for bug reports (mclo.gs link)[/TD][TD]inventorytools.debugdump[/TD][/TR]
 [/TABLE]
 
-Aliases: /inventorytools, /inventorytools1653, /it1653, /chestsort, /isort, /bt, /besttool, /searchitem, /itemfind, /lockslot, /slotlock
+Aliases: /inventorytools, /inventorytools1653, /it1653, /chestsort, /isort, /bt, /besttool, /searchitem, /itemfind, /lockslot, /slotlock, /nearstorage, /nearchests, /resupply, /dropoffchest, /itemfilter
 
 
 
@@ -152,11 +201,16 @@ Aliases: /inventorytools, /inventorytools1653, /it1653, /chestsort, /isort, /bt,
 [TR][TD]inventorytools.refill[/TD][TD]Refill[/TD][TD]true[/TD][/TR]
 [TR][TD]inventorytools.besttools / besttools.weapon[/TD][TD]Best tool and weapon[/TD][TD]true[/TD][/TR]
 [TR][TD]inventorytools.quickdeposit / lockslots / find[/TD][TD]Quick deposit, locked slots, /finditem[/TD][TD]true[/TD][/TR]
+[TR][TD]inventorytools.storage / restock / dropoff[/TD][TD]/storage, /restock, drop-off chests[/TD][TD]true[/TD][/TR]
+[TR][TD]inventorytools.windowclicks / pickupfilter[/TD][TD]Window clicks, pickup filter[/TD][TD]true[/TD][/TR]
 [TR][TD]inventorytools.help / settings[/TD][TD]Help and settings menu[/TD][TD]true[/TD][/TR]
 [TR][TD]inventorytools.admin[/TD][TD]All permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]inventorytools.unload.radius.<n>[/TD][TD]Radius up to n (max. 64)[/TD][TD]false[/TD][/TR]
 [TR][TD]inventorytools.find.radius.<n>[/TD][TD]/finditem radius up to n (max. 64)[/TD][TD]false (op: 64)[/TD][/TR]
 [TR][TD]inventorytools.find.nocooldown[/TD][TD]No /finditem cooldown[/TD][TD]op[/TD][/TR]
+[TR][TD]inventorytools.storage.radius.<n>[/TD][TD]/storage and /restock radius up to n (max. 64)[/TD][TD]false (op: 64)[/TD][/TR]
+[TR][TD]inventorytools.storage.nocooldown[/TD][TD]No /storage and /restock cooldown[/TD][TD]op[/TD][/TR]
+[TR][TD]inventorytools.setup[/TD][TD]Setup menu[/TD][TD]op[/TD][/TR]
 [TR][TD]inventorytools.unload.anyradius[/TD][TD]Radius up to 64[/TD][TD]op[/TD][/TR]
 [TR][TD]inventorytools.unload.nocooldown[/TD][TD]No /unload and /dump cooldown[/TD][TD]op[/TD][/TR]
 [TR][TD]inventorytools.toggle.others / sort.inventory.others[/TD][TD]Settings and sorting of other players[/TD][TD]op[/TD][/TR]
@@ -171,12 +225,15 @@ Aliases: /inventorytools, /inventorytools1653, /it1653, /chestsort, /isort, /bt,
 
 [TABLE]
 [TR][TH]Placeholder[/TH][TH]Output[/TH][/TR]
-[TR][TD]%inventorytools_<setting>%[/TD][TD]true or false: autosort, clicksort, invclicksort, refill, besttools, weapon, quickdeposit[/TD][/TR]
+[TR][TD]%inventorytools_<setting>%[/TD][TD]true or false: autosort, clicksort, invclicksort, refill, besttools, weapon, quickdeposit, windowclicks, pickupfilter[/TD][/TR]
 [TR][TD]%inventorytools_<setting>_status%[/TD][TD]ON or OFF text from the language file[/TD][/TR]
 [TR][TD]%inventorytools_unload_cooldown%[/TD][TD]Seconds until /unload works again[/TD][/TR]
 [TR][TD]%inventorytools_unload_max_radius%[/TD][TD]Highest /unload radius of the player[/TD][/TR]
 [TR][TD]%inventorytools_locked_slots%[/TD][TD]Number of slots the player locked[/TD][/TR]
 [TR][TD]%inventorytools_find_cooldown%[/TD][TD]Seconds until /finditem works again[/TD][/TR]
+[TR][TD]%inventorytools_storage_cooldown%[/TD][TD]Seconds until /storage and /restock work again[/TD][/TR]
+[TR][TD]%inventorytools_sort_style%[/TD][TD]Sort style of the player[/TD][/TR]
+[TR][TD]%inventorytools_filter_items%[/TD][TD]Number of items on the pickup filter[/TD][/TR]
 [TR][TD]%inventorytools_version%[/TD][TD]Plugin version[/TD][/TR]
 [/TABLE]
 
@@ -192,6 +249,8 @@ defaults:
   refill: true
   best-tools: false
   quick-deposit: true
+  window-clicks: true
+  sort-style: category
 sorting:
   enabled: true
   click:
@@ -208,6 +267,12 @@ search:
   max-radius: 24
   shulker-boxes: 300
   only-visible: true
+storage:
+  default-radius: 8
+  max-radius: 16
+  only-visible: true
+drop-off:
+  radius: 8
 refill:
   blocks: true
   tools: true
@@ -254,6 +319,14 @@ Run /lockslots and click their slots. Nothing is taken out of a locked slot.
 
 No. It only shows chests the player may open and has in sight. Set search.only-visible to false to search through walls, for servers where every chest is protected.
 
+[B]/storage, /restock or the window clicks do nothing after the update?[/B]
+
+On servers updated from an older version they start switched off. Run /invtools setup and click them on.
+
+[B]Can players steal with /storage?[/B]
+
+It only uses chests the player may open and has in sight. Glass, bars and doors count as walls.
+
 [B]Quick deposit does nothing after the update?[/B]
 
 On servers updated from an older version it starts switched off. Players turn it on in /invtools settings, or set defaults.quick-deposit to true.
@@ -261,6 +334,17 @@ On servers updated from an older version it starts switched off. Players turn it
 [B]How do I report a bug?[/B]
 
 Run /invtools dump and send the link in our Discord. It uploads versions, the plugin list, config.yml, the language file and the plugin errors from the log, with passwords and IPs masked. No player data.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/InventoryTools1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 

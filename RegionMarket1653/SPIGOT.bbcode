@@ -24,6 +24,18 @@
 
 
 
+[CENTER][SIZE=5][B]Region auctions[/B][/SIZE][/CENTER]
+
+[CENTER]Put a region up for auction and let players bid by sign, menu or command. Bids are paid at once and paid back when outbid. Late bids move the end, so nobody wins in the last second.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Setup menu for admins[/B][/SIZE][/CENTER]
+
+[CENTER]Run /rm setup, click your WorldGuard regions, choose rent or buy, price and period, and create up to 200 market regions at once. /rm edit changes every setting of a region by clicking.[/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Extend, refund and resell[/B][/SIZE][/CENTER]
 
 [CENTER]Extend a rent up to a maximum time, end it early with a refund, sell back to the server or resell to other players.[/CENTER]
@@ -43,6 +55,24 @@
 [CENTER][SIZE=5][B]Region menu[/B][/SIZE][/CENTER]
 
 [CENTER]Rent, buy, extend, manage members, teleport or end a rent in one menu. Open it with /rm menu, in the browser or by sneaking and right clicking a market sign.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Pay several periods at once[/B][/SIZE][/CENTER]
+
+[CENTER]Rent or extend for a week or a month with one click. The menu shows the time and the total price before you pay.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Make it your own[/B][/SIZE][/CENTER]
+
+[CENTER]Owners name their region, greet visitors with a title and set their own teleport point. A new owner sees the border rise around the region.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Transfer and waiting list[/B][/SIZE][/CENTER]
+
+[CENTER]Give a rent or a bought region to another player, who has to accept. Wait for a taken region and get a message when it is available again.[/CENTER]
 
 
 
@@ -118,15 +148,23 @@
 [TR][TD]/rm gui [mine][/TD][TD]Region browser[/TD][TD]regionmarket.gui[/TD][/TR]
 [TR][TD]/rm menu [region][/TD][TD]Region menu[/TD][TD]regionmarket.menu[/TD][/TR]
 [TR][TD]/rm show [region][/TD][TD]Show the region border[/TD][TD]regionmarket.border[/TD][/TR]
-[TR][TD]/rm list [free|rent|buy|mine|all] [page][/TD][TD]List regions[/TD][TD]regionmarket.list[/TD][/TR]
+[TR][TD]/rm list [free|rent|buy|auction|mine|all] [page][/TD][TD]List regions[/TD][TD]regionmarket.list[/TD][/TR]
 [TR][TD]/rm info [region][/TD][TD]Region details, owners see their refund right now[/TD][TD]regionmarket.info[/TD][/TR]
-[TR][TD]/rm rent | buy [region][/TD][TD]Rent or buy a region[/TD][TD]regionmarket.rent / buy[/TD][/TR]
-[TR][TD]/rm extend | unrent [region][/TD][TD]Extend or end a rent[/TD][TD]regionmarket.extend / unrent[/TD][/TR]
+[TR][TD]/rm rent | extend [region] [periods][/TD][TD]Rent or extend, also several periods at once[/TD][TD]regionmarket.rent / extend[/TD][/TR]
+[TR][TD]/rm buy | unrent [region][/TD][TD]Buy a region or end a rent[/TD][TD]regionmarket.buy / unrent[/TD][/TR]
+[TR][TD]/rm bid [region] [amount][/TD][TD]Bid in an auction[/TD][TD]regionmarket.bid[/TD][/TR]
+[TR][TD]/rm auction <region> <start price|cancel> [duration][/TD][TD]Auction a region[/TD][TD]regionmarket.auction / auction.own[/TD][/TR]
+[TR][TD]/rm transfer <region> <player>[/TD][TD]Give your region to a player[/TD][TD]regionmarket.transfer[/TD][/TR]
+[TR][TD]/rm watch [region][/TD][TD]Get told when a region is available again[/TD][TD]regionmarket.watch[/TD][/TR]
+[TR][TD]/rm name | welcome <region> <text|reset>[/TD][TD]Region name and welcome title[/TD][TD]regionmarket.name[/TD][/TR]
+[TR][TD]/rm sethome [region] [remove][/TD][TD]Own teleport point in your region[/TD][TD]regionmarket.sethome[/TD][/TR]
 [TR][TD]/rm sell [region][/TD][TD]Sell to the server[/TD][TD]regionmarket.sell[/TD][/TR]
 [TR][TD]/rm resell <region> <price|cancel>[/TD][TD]Offer to other players[/TD][TD]regionmarket.resell[/TD][/TR]
 [TR][TD]/rm member <add|remove> <region> <player>[/TD][TD]Manage members[/TD][TD]regionmarket.member[/TD][/TR]
 [TR][TD]/rm autoextend <region> <on|off>[/TD][TD]Automatic extension[/TD][TD]regionmarket.autoextend[/TD][/TR]
 [TR][TD]/rm tp [region][/TD][TD]Teleport to a region[/TD][TD]regionmarket.teleport[/TD][/TR]
+[TR][TD]/rm setup[/TD][TD]Offer many WorldGuard regions at once[/TD][TD]regionmarket.create[/TD][/TR]
+[TR][TD]/rm edit [region][/TD][TD]All settings of a region in a menu[/TD][TD]regionmarket.set[/TD][/TR]
 [TR][TD]/rm wand | pos1 | pos2 | create[/TD][TD]Create cuboid market regions[/TD][TD]regionmarket.create[/TD][/TR]
 [TR][TD]/rm set <region> <setting> <value>[/TD][TD]Price (100, 2/m2, +10%), period, group and more[/TD][TD]regionmarket.set[/TD][/TR]
 [TR][TD]/rm set group:<group> <setting> <value>[/TD][TD]Same setting for a whole region group[/TD][TD]regionmarket.set[/TD][/TR]
@@ -151,6 +189,7 @@ Aliases: /regionmarket, /regionmarket1653
 [TR][TD]regionmarket.exempt.inactivity[/TD][TD]Never freed for inactivity[/TD][TD]false[/TD][/TR]
 [TR][TD]regionmarket.admin[/TD][TD]All permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]regionmarket.create / delete / set / settp[/TD][TD]Create and edit regions[/TD][TD]op[/TD][/TR]
+[TR][TD]regionmarket.auction[/TD][TD]Auction free regions, cancel every auction[/TD][TD]op[/TD][/TR]
 [TR][TD]regionmarket.forcefree / setowner[/TD][TD]Free or give regions[/TD][TD]op[/TD][/TR]
 [TR][TD]regionmarket.limit.bypass[/TD][TD]No region limits[/TD][TD]op[/TD][/TR]
 [TR][TD]regionmarket.teleport.all / teleport.free[/TD][TD]Teleport anywhere, without cost[/TD][TD]op[/TD][/TR]
@@ -169,6 +208,8 @@ Aliases: /regionmarket, /regionmarket1653
 [TR][TD]%regionmarket_total%[/TD][TD]All market regions[/TD][/TR]
 [TR][TD]%regionmarket_region_<name>_time%[/TD][TD]Time left of a region[/TD][/TR]
 [TR][TD]%regionmarket_region_<name>_owner% / _price% / _status%[/TD][TD]Owner, price and status[/TD][/TR]
+[TR][TD]%regionmarket_region_<name>_bid% / _bidder% / _auctiontime%[/TD][TD]Running auction of a region[/TD][/TR]
+[TR][TD]%regionmarket_auctions%[/TD][TD]Running auctions[/TD][/TR]
 [TR][TD]%regionmarket_here% / _here_<field>%[/TD][TD]Region the player stands in, and its price, owner, status ...[/TD][/TR]
 [TR][TD]%regionmarket_next_expiry% / _next_expiry_region%[/TD][TD]Rent of the player that ends first[/TD][/TR]
 [TR][TD]%regionmarket_member% / _rented%[/TD][TD]Member regions of the player, rented regions[/TD][/TR]
@@ -194,6 +235,11 @@ rent:
 buy:
   sell-back-percent: 50
   allow-resell: true
+auction:
+  enabled: true
+  players: true           # owners auction bought regions
+  min-raise-percent: 5
+  extend-seconds: 60      # late bids move the end
 expiry:
   reminders: [3d, 1d, 1h, 10m]
   offline-notices: true   # messages for offline owners on their next join
@@ -236,6 +282,14 @@ Keep AreaShop installed, run /rm import areashop and check the report. Its files
 
 No. Players can pay with an item like emeralds, and free regions always work.
 
+[B]What happens to my money when I am outbid?[/B]
+
+You get it back at once, also while you are offline.
+
+[B]Can I forbid trading between players?[/B]
+
+Yes. With buy.allow-resell: false bought regions can not be resold, auctioned or transferred.
+
 [B]What if the economy plugin fails?[/B]
 
 Nothing is taken without success. A failed payout is logged as PAYOUT_FAILED with player and amount, and the player is told.
@@ -243,6 +297,17 @@ Nothing is taken without success. A failed payout is logged as PAYOUT_FAILED wit
 [B]How do I report a bug?[/B]
 
 Run /rm dump and send the link in our Discord.
+
+
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/RegionMarket1653/img/sec_license.png?v=62e8a02f[/IMG][/CENTER]
+
+[LIST]
+[*][B]Allowed:[/B] look inside this plugin, decompile it and change it for your own server or network.
+[*][B]Allowed:[/B] offer your changed version as a download, as long as it is free and clearly credits Jan1653 with a link to this page.
+[*][B]Not allowed:[/B] present this plugin or a changed version of it as your own work, or sell it.
+[*]The source code is not published at the moment. Bundled third-party libraries keep their own licenses.
+[/LIST]
 
 
 
