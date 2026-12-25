@@ -1,8 +1,8 @@
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CropOrbs1653/img/hero.png?v=6743f07e[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CropOrbs1653/img/hero.png?v=5f36efe1[/IMG][/CENTER]
 
 
 
-[CENTER][SIZE=4]Place a crop orb at your field, press Start and it plants the free farmland around it by itself. Every crop has its own orb: wheat, carrots, potatoes, beetroots, melons, pumpkins, nether wart, cocoa and sweet berries. After ten minutes the orb rests, then you can start it again. Radius, duration and cooldown are up to you.[/SIZE][/CENTER]
+[CENTER][SIZE=4]Place a crop orb at your field, it floats above the ground, press Start and it plants the free farmland around it by itself. Every crop has its own orb: wheat, carrots, potatoes, beetroots, melons, pumpkins, nether wart, cocoa and sweet berries. After ten minutes the orb rests, then you can start it again. Players expand the area of their orb in a menu, every side on its own. Radius, duration and cooldown are up to you.[/SIZE][/CENTER]
 
 [CENTER][SIZE=4]Server orbs for spawn farms, farm worlds and prison fields belong to nobody and plant all the time. One jar for every version from 1.8.8 to 26.4.1 on Spigot, Paper and Folia.[/SIZE][/CENTER]
 
@@ -20,7 +20,21 @@
 
 [CENTER]The orb looks for free places in its radius and plants them one after the other, from the orb outward, with a small effect and a quiet sound. The hologram shows the time left. Quick start: sneak and right click the orb.[/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CropOrbs1653/img/start.gif?v=47c4515a[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CropOrbs1653/img/start.gif?v=242c42a0[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Orbs float above the field[/B][/SIZE][/CENTER]
+
+[CENTER]The orb turns and floats in the air like in SkyBlock games, and the place below it stays free for plants. Height, turning and moving up and down are options for each type. You like a block on the ground more? One option.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Expand the area to each side[/B][/SIZE][/CENTER]
+
+[CENTER]North, south, west, east, up and down: the owner makes the orb bigger exactly where the field is. Paid with money, experience levels or items, every step a bit dearer. The size stays with the orb when it is picked up. Admins expand server orbs for free.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CropOrbs1653/img/expand.gif?v=14f916dd[/IMG][/CENTER]
 
 
 
@@ -28,15 +42,15 @@
 
 [CENTER]A wheat orb only plants wheat, a cocoa orb only cocoa on the sides of jungle logs. Put several orbs next to each other, no place is planted twice. A mixed orb for several crops is included and off by default.[/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CropOrbs1653/img/types.gif?v=607db04b[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CropOrbs1653/img/types.gif?v=80018a4a[/IMG][/CENTER]
 
 
 
 [CENTER][SIZE=5][B]A menu for the owner[/B][/SIZE][/CENTER]
 
-[CENTER]Start, own title, hologram on or off, particles on or off, show the area, pick up. Title, running time and cooldown stay with the orb when it is picked up, so nobody skips the cooldown by placing it again.[/CENTER]
+[CENTER]Start, own title, hologram on or off, particles on or off, expand and show the area, pick up. Title, running time and cooldown stay with the orb when it is picked up, so nobody skips the cooldown by placing it again.[/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CropOrbs1653/img/menu.gif?v=2b8700a8[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CropOrbs1653/img/menu.gif?v=27269710[/IMG][/CENTER]
 
 
 
@@ -44,7 +58,7 @@
 
 [CENTER]Created by command only. They belong to nobody, plant without a break and players can not break them, pick them up or change them. Made for public farms.[/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CropOrbs1653/img/server.gif?v=0a58d019[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/CropOrbs1653/img/server.gif?v=d9b214bc[/IMG][/CENTER]
 
 
 
@@ -78,13 +92,13 @@
 [*][B]No doubled orbs[/B]: every orb has its own number, a copied item is removed when its orb already stands somewhere.
 [*][B]Protection[/B]: orbs plant only where their owner may build: WorldGuard, GriefPrevention, Towny, Lands, PlotSquared.
 [*][B]WorldGuard 7 flags[/B]: croporbs-place and croporbs-plant.
-[*][B]GrowthOrb1653[/B]: works next to it, respects its zones, holograms do not cover each other. It is not needed.
+[*][B]GrowthOrb1653[/B]: the growth orb stands on the ground, the crop orb floats above the field. It respects the zones, and it is not needed.
 [*][B]Getting orbs[/B]: admin give, /croporb buy shop (Vault), crafting recipe for each type.
 [*][B]Limits[/B]: placed orbs per player and per type, more with permissions.
 [*][B]Offline time[/B]: choose if duration and cooldown go on while the owner is offline.
 [*][B]Bedrock[/B]: menus as Floodgate forms.
 [*][B]PlaceholderAPI[/B]: own placeholders, and placeholders of other plugins in the texts.
-[*][B]Developers[/B]: API and five events (place, start, plant, pick up, remove).
+[*][B]Developers[/B]: API and six events (place, start, expand, plant, pick up, remove).
 [*][B]Text[/B]: MiniMessage and legacy colors, chat, action bar, title and sound per message, 21 languages, config auto update.
 [/LIST]
 
@@ -107,6 +121,7 @@
 [TR][TD]/croporb menu [number][/TD][TD]Menu of your orb[/TD][TD]croporbs.use[/TD][/TR]
 [TR][TD]/croporb start [number|all][/TD][TD]Start planting[/TD][TD]croporbs.start[/TD][/TR]
 [TR][TD]/croporb list[/TD][TD]Your placed orbs[/TD][TD]croporbs.list[/TD][/TR]
+[TR][TD]/croporb expand [number][/TD][TD]Expand the area of your orb[/TD][TD]croporbs.expand[/TD][/TR]
 [TR][TD]/croporb title <text|reset>[/TD][TD]Title of your orb[/TD][TD]croporbs.title[/TD][/TR]
 [TR][TD]/croporb hologram [number][/TD][TD]Hide or show the hologram[/TD][TD]croporbs.hologram[/TD][/TR]
 [TR][TD]/croporb particles [number][/TD][TD]Planting particles on or off[/TD][TD]croporbs.particles[/TD][/TR]
@@ -134,11 +149,11 @@ Aliases: /croporbs, /corb, /croporbs1653
 
 [TABLE]
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
-[TR][TD]croporbs.player[/TD][TD]All player permissions (place, menu, start, pick up, title, hologram, particles, border, list, buy, craft, help)[/TD][TD]true[/TD][/TR]
+[TR][TD]croporbs.player[/TD][TD]All player permissions (place, menu, start, expand, pick up, title, hologram, particles, border, list, buy, craft, help)[/TD][TD]true[/TD][/TR]
 [TR][TD]croporbs.title.color[/TD][TD]Color codes in titles[/TD][TD]op[/TD][/TR]
 [TR][TD]croporbs.limit.<number>[/TD][TD]Placed orb limit, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]croporbs.limit.<type>.<number>[/TD][TD]Limit for one type[/TD][TD]none[/TD][/TR]
-[TR][TD]croporbs.bypass.limit / cooldown / cost / overlap[/TD][TD]No limit, no cooldown, free shop, ignore overlap rules[/TD][TD]false[/TD][/TR]
+[TR][TD]croporbs.bypass.limit / cooldown / cost / overlap[/TD][TD]No limit, no cooldown, free shop and upgrades, ignore overlap rules[/TD][TD]false[/TD][/TR]
 [TR][TD]croporbs.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
 [TR][TD]croporbs.admin.manage[/TD][TD]Open, change and pick up the orbs of others[/TD][TD]op[/TD][/TR]
 [TR][TD]croporbs.update[/TD][TD]Message when a new version is out[/TD][TD]op[/TD][/TR]
@@ -154,7 +169,7 @@ Aliases: /croporbs, /corb, /croporbs1653
 [TR][TD]%croporbs1653_count_<type>%[/TD][TD]Placed orbs of one type[/TD][/TR]
 [TR][TD]%croporbs1653_ready% / _active%[/TD][TD]Orbs that are ready or planting[/TD][/TR]
 [TR][TD]%croporbs1653_planted%[/TD][TD]Plants of all placed orbs of the player[/TD][/TR]
-[TR][TD]%croporbs1653_orb_<n>_title% / _type% / _status% / _time%[/TD][TD]Own orb number n (also planted, world, x, y, z)[/TD][/TR]
+[TR][TD]%croporbs1653_orb_<n>_title% / _type% / _status% / _time%[/TD][TD]Own orb number n (also radius, size, steps, planted, world, x, y, z)[/TD][/TR]
 [TR][TD]%croporbs1653_here_title% / _type% / _owner% / _status%[/TD][TD]The orb whose area the player stands in[/TD][/TR]
 [TR][TD]%croporbs1653_total% / _server_total%[/TD][TD]Player orbs and server orbs on the server[/TD][/TR]
 [/TABLE]
@@ -182,6 +197,17 @@ planting:
   amount: 1
   seeds: FREE             # FREE or CHEST
   server-orb-seeds: FREE
+floating:
+  enabled: true           # false = a block on the ground
+  height: 2.0
+expand:
+  sides:
+    blocks: 1
+    steps: 8
+  cost:
+    type: AUTO            # AUTO, MONEY, LEVELS, ITEM, FREE
+    money: 1000
+    factor: 1.25
 hologram:
   enabled: true
 options:
@@ -217,6 +243,10 @@ recipe:
 [B]What is the difference to GrowthOrb1653?[/B]
 
 GrowthOrb1653 protects a farm and makes plants grow faster. CropOrbs1653 plants. You can use one of them or both.
+
+[B]Can the orb stand on the ground?[/B]
+
+Yes. Set floating.enabled to false in orbs/<type>.yml and run /croporb reload. Placed orbs change at once.
 
 [B]Does it till the ground or harvest?[/B]
 
