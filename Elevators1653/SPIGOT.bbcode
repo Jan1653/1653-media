@@ -32,6 +32,34 @@
 
 
 
+[CENTER][SIZE=5][B]Three ways to get elevators[/B][/SIZE][/CENTER]
+
+[CENTER]Crafting: /elevator recipe shows every recipe as a menu, the standard one is 8 wool of one color around an ender pearl. Shop: /elevator shop sells them for Vault money. Command: /elevator give <player> [type] [color] [amount]. Every way has its own permission.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Elevator types with their own range[/B][/SIZE][/CENTER]
+
+[CENTER]A short and cheap elevator for 16 blocks, the standard one for 64, a long range one for 128: every type has its own block, recipe, price and permissions. Add as many types as you like in the config and decide if different types connect in one shaft.[/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Custom heads as elevators[/B][/SIZE][/CENTER]
+
+[CENTER]An elevator type can be a player head with any texture. Put the texture value of your head into the config and players ride on it like on every other elevator, with cabins, camouflage and full protection.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/head.gif?v=6ccf954c[/IMG][/CENTER]
+
+
+
+[CENTER][SIZE=5][B]Elevator shop[/B][/SIZE][/CENTER]
+
+[CENTER]/elevator shop opens a menu with every type and its price. Left click buys one, right click eight. Money is taken through Vault, Bedrock players get a form.[/CENTER]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/shop.gif?v=94ab251d[/IMG][/CENTER]
+
+
+
 [CENTER][SIZE=5][B]Floor menu with names[/B][/SIZE][/CENTER]
 
 [CENTER]Right click an elevator to see all floors of the shaft and click the one you want. Name floors in the menu, with a command or in an anvil.[/CENTER]
@@ -113,6 +141,7 @@
 [LIST]
 [*][B]Plain block elevators[/B]: iron blocks or combinations of up to 5 blocks without item and owner, with an own permission per type.
 [*][B]Costs per ride[/B] (optional): Vault money, XP levels or items. Own elevators are free.
+[*][B]Permissions per elevator type[/B]: place, use, craft and buy, each with a permission of your choice.
 [*][B]Rules[/B]: longest and shortest way, solid blocks in between, cooldown, warmup, limits per permission, worlds.
 [*][B]WorldGuard[/B]: flags elevators-use and elevators-place.
 [*][B]Claims[/B]: GriefPrevention, Lands, Towny and PlotSquared.
@@ -130,7 +159,7 @@
 [LIST]
 [*]Put Elevators1653.jar into the plugins folder and restart.
 [*]Run /elevator setup to choose the important options in a menu.
-[*]Craft elevators (8 wool of one color around an ender pearl) or use /elevator give <player>.
+[*]Get elevators: craft them (8 wool of one color around an ender pearl, all recipes with /elevator recipe), buy them with /elevator shop or use /elevator give <player>.
 [*]Place one on every floor, exactly above each other. Jump to go up, sneak to go down.
 [*]Coming from Simple Elevators or Iron Elevators: run /elevator import, remove the old plugin and restart.
 [/LIST]
@@ -145,6 +174,8 @@
 [TR][TD]/elevator floor <number>[/TD][TD]Ride straight to this floor[/TD][TD]elevators.menu[/TD][/TR]
 [TR][TD]/elevator pick[/TD][TD]Choose a floor with the mouse wheel[/TD][TD]elevators.picker[/TD][/TR]
 [TR][TD]/elevator up | down[/TD][TD]Ride one floor, also from a horse or boat[/TD][TD]elevators.use[/TD][/TR]
+[TR][TD]/elevator recipe [type][/TD][TD]Crafting recipes as a menu[/TD][TD]elevators.craft[/TD][/TR]
+[TR][TD]/elevator shop[/TD][TD]Buy elevators[/TD][TD]elevators.shop[/TD][/TR]
 [TR][TD]/elevator settings[/TD][TD]Settings of your elevator[/TD][TD]elevators.settings[/TD][/TR]
 [TR][TD]/elevator name [text][/TD][TD]Name of this floor[/TD][TD]elevators.settings[/TD][/TR]
 [TR][TD]/elevator access <public|members|private> [all][/TD][TD]Who may use it[/TD][TD]elevators.settings[/TD][/TR]
@@ -158,7 +189,7 @@
 [TR][TD]/elevator info[/TD][TD]Owner, floor and access[/TD][TD]elevators.info[/TD][/TR]
 [TR][TD]/elevator list [player][/TD][TD]Placed elevators[/TD][TD]elevators.list[/TD][/TR]
 [TR][TD]/elevator setup[/TD][TD]Important options as a menu[/TD][TD]elevators.admin.setup[/TD][/TR]
-[TR][TD]/elevator give <player> [color] [amount][/TD][TD]Give elevators[/TD][TD]elevators.admin.give[/TD][/TR]
+[TR][TD]/elevator give <player> [type] [color] [amount][/TD][TD]Give elevators of every type[/TD][TD]elevators.admin.give[/TD][/TR]
 [TR][TD]/elevator create [color][/TD][TD]Turn the block below you into an elevator[/TD][TD]elevators.admin.create[/TD][/TR]
 [TR][TD]/elevator remove [x y z world][/TD][TD]Remove an elevator without item[/TD][TD]elevators.admin.remove[/TD][/TR]
 [TR][TD]/elevator tp <x> <y> <z> [world][/TD][TD]Teleport to an elevator[/TD][TD]elevators.admin.tp[/TD][/TR]
@@ -175,10 +206,18 @@ Aliases: /elevators, /lift, /elevators1653
 
 [TABLE]
 [TR][TH]Permission[/TH][TH]Description[/TH][TH]Default[/TH][/TR]
-[TR][TD]elevators.player[/TD][TD]All player permissions (use, place, craft, menu, picker, settings, cabin, effect, label, dye, camouflage, info, list, help)[/TD][TD]true[/TD][/TR]
+[TR][TD]elevators.player[/TD][TD]All player permissions below[/TD][TD]true[/TD][/TR]
+[TR][TD]elevators.use[/TD][TD]Ride elevators[/TD][TD]true[/TD][/TR]
+[TR][TD]elevators.place[/TD][TD]Place elevators[/TD][TD]true[/TD][/TR]
+[TR][TD]elevators.craft[/TD][TD]Craft elevators and see the recipes[/TD][TD]true[/TD][/TR]
+[TR][TD]elevators.shop[/TD][TD]Buy elevators in the shop[/TD][TD]true[/TD][/TR]
+[TR][TD]elevators.menu / picker[/TD][TD]Floor menu and floor picker[/TD][TD]true[/TD][/TR]
+[TR][TD]elevators.settings / dye / camouflage / cabin / effect / label[/TD][TD]Change own elevators[/TD][TD]true[/TD][/TR]
+[TR][TD]elevators.info / list / help[/TD][TD]Information commands[/TD][TD]true[/TD][/TR]
+[TR][TD]Per elevator type[/TD][TD]Own permission to place, use, craft and buy a type, set in the config, for example elevators.type.long.use[/TD][TD]everyone[/TD][/TR]
 [TR][TD]elevators.effect.<name>[/TD][TD]One ride effect, only needed if effects need a permission in the config[/TD][TD]op[/TD][/TR]
 [TR][TD]elevators.limit.<number>[/TD][TD]Placed elevators, highest wins[/TD][TD]none[/TD][/TR]
-[TR][TD]elevators.distance.<number>[/TD][TD]Longest way between two floors, highest wins[/TD][TD]none[/TD][/TR]
+[TR][TD]elevators.distance.<number>[/TD][TD]Longest way between two floors of the standard elevator, highest wins[/TD][TD]none[/TD][/TR]
 [TR][TD]elevators.name.color[/TD][TD]Colors in floor names[/TD][TD]op[/TD][/TR]
 [TR][TD]elevators.bypass.limit / distance / cooldown / cost / combat / access[/TD][TD]Ignore one of the rules[/TD][TD]false[/TD][/TR]
 [TR][TD]elevators.admin[/TD][TD]All admin permissions[/TD][TD]op[/TD][/TR]
@@ -198,6 +237,7 @@ Aliases: /elevators, /lift, /elevators1653
 [TR][TD]%elevators1653_floor_name% / _up_name% / _down_name%[/TD][TD]Names of this floor and the next ones[/TD][/TR]
 [TR][TD]%elevators1653_cabin% / _effect% / _picked_floor%[/TD][TD]Cabin size, ride effect, floor chosen in the picker[/TD][/TR]
 [TR][TD]%elevators1653_owner% / _access%[/TD][TD]Owner and access of the elevator[/TD][/TR]
+[TR][TD]%elevators1653_type% / _range%[/TD][TD]Type and range of the elevator[/TD][/TR]
 [/TABLE]
 
 
@@ -212,6 +252,22 @@ elevator:
 recipe:
   enabled: true
   amount: 2
+elevator-types:
+  enabled: true             # more elevators besides the standard one
+  connect: ALL              # ALL or SAME_TYPE
+  mixed-range: SHORTER      # SHORTER or LONGER
+  types:
+    long:
+      material: "{COLOR}_STAINED_GLASS"
+      max-distance: 128
+      price: 1000
+    arrow:
+      material: PLAYER_HEAD   # custom head
+      texture: "eyJ0ZXh0dXJlcy..."
+      max-distance: 64
+      price: 500
+shop:
+  enabled: true
 block-elevators:
   enabled: false            # plain blocks without item
   types:
@@ -269,6 +325,22 @@ protection:
 
 
 [CENTER][IMG]https://raw.githubusercontent.com/Jan1653/1653-media/main/Elevators1653/img/sec_faq.png?v=42adcc46[/IMG][/CENTER]
+
+[B]How do players get elevators?[/B]
+
+They craft them, /elevator recipe shows how. They buy them with /elevator shop. Or you hand them out with /elevator give. Permissions: elevators.craft, elevators.shop and elevators.admin.give.
+
+[B]Can elevators have different ranges?[/B]
+
+Yes. Every elevator type has its own range, the included ones reach 16, 64 and 128 blocks. You add your own types in the config.
+
+[B]Can I use custom heads?[/B]
+
+Yes. Add an elevator type with material PLAYER_HEAD and the texture value of your head.
+
+[B]I updated and see no shop and no new elevator types?[/B]
+
+They are off after an update, so nothing changes on your server. Turn them on in /elevator setup.
 
 [B]Do I need an open shaft?[/B]
 
